@@ -1,0 +1,12 @@
+{
+  "native_reopened_from_disk": true,
+  "parts": 56,
+  "invalid": [],
+  "volume_mm3": 7009445.97443949,
+  "source_volume_mm3": 7009445.9744394235,
+  "relative_volume_difference": 9.433541971623113e-15,
+  "native_sha256": "bb3f3feb4d7981328aa9961caa84ea55dd6e025811441671fa3fd56c381d079c",
+  "fully_parametric_native_feature_history": false,
+  "assembly_ready": false,
+  "ISO_conformance_established": false
+}

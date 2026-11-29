@@ -1,0 +1,1479 @@
+{
+  "schema": "engineering-3d-modeling.project_validation.v1",
+  "project": "D:\\Codex\\Projects\\3D_Printer\\Open-Pull-Profile-v0.3\\profile\\single3030-v0.5",
+  "generated_at": "2026-11-29T08:16:13.802626Z",
+  "phase": {
+    "value": "draft_review",
+    "source": "spec.lifecycle.phase"
+  },
+  "step_requirement": {
+    "required": true,
+    "reason": "--require-step"
+  },
+  "status": "pass",
+  "checks": [
+    {
+      "check": "dir:spec",
+      "status": "pass"
+    },
+    {
+      "check": "dir:inputs",
+      "status": "pass"
+    },
+    {
+      "check": "dir:source",
+      "status": "pass"
+    },
+    {
+      "check": "dir:outputs/step",
+      "status": "pass"
+    },
+    {
+      "check": "dir:validation",
+      "status": "pass"
+    },
+    {
+      "check": "dir:review",
+      "status": "pass"
+    },
+    {
+      "check": "dir:previous",
+      "status": "pass"
+    },
+    {
+      "check": "file:AGENTS.md",
+      "status": "pass"
+    },
+    {
+      "check": "file:brief.md",
+      "status": "pass"
+    },
+    {
+      "check": "file:spec/current.yaml",
+      "status": "pass"
+    },
+    {
+      "check": "file:parameters.yaml",
+      "status": "pass"
+    },
+    {
+      "check": "file:source/model.py",
+      "status": "pass"
+    },
+    {
+      "check": "file:review/index.html",
+      "status": "pass"
+    },
+    {
+      "check": "file:review/manifest.json",
+      "status": "pass"
+    },
+    {
+      "check": "file:review/annotations.json",
+      "status": "pass"
+    },
+    {
+      "check": "file:review/parameter_patch.json",
+      "status": "pass"
+    },
+    {
+      "check": "source-direct-run-no-step-export",
+      "status": "pass"
+    },
+    {
+      "check": "source-interface:load_parameters",
+      "status": "pass"
+    },
+    {
+      "check": "source-interface:build_model",
+      "status": "pass"
+    },
+    {
+      "check": "source-interface:write_step",
+      "status": "pass"
+    },
+    {
+      "check": "schema:review/manifest.json",
+      "status": "pass"
+    },
+    {
+      "check": "schema:review/annotations.json",
+      "status": "pass"
+    },
+    {
+      "check": "schema:review/parameter_patch.json",
+      "status": "pass"
+    },
+    {
+      "check": "domain:review/parameter_patch.json",
+      "status": "pass"
+    },
+    {
+      "check": "step-output",
+      "status": "pass"
+    },
+    {
+      "check": "step-manifest-state",
+      "status": "pass",
+      "state": "exported"
+    },
+    {
+      "check": "geometry-smoke:base_length_mm",
+      "status": "pass"
+    },
+    {
+      "check": "geometry-smoke:spine_length_mm",
+      "status": "pass"
+    },
+    {
+      "check": "geometry-smoke:force_axis_z_mm",
+      "status": "pass"
+    },
+    {
+      "check": "geometry-smoke:rail_length_mm",
+      "status": "pass"
+    },
+    {
+      "check": "review-parameter-audit:basic",
+      "status": "pass"
+    },
+    {
+      "check": "spec-coverage-audit",
+      "status": "pass"
+    },
+    {
+      "check": "review-preview-stability",
+      "status": "warn",
+      "trust": "warning"
+    },
+    {
+      "check": "preview-mesh",
+      "status": "pass"
+    }
+  ],
+  "warnings": [
+    "review preview preview_mesh_nonmanifold_edges: preview mesh has 3609 non-manifold edges by coordinate-key topology",
+    "review preview assembly_rendering_bbox_overlap: assembly preview has overlapping part bounding boxes; this is rendering risk, not proof of CAD collision",
+    "review preview assembly_rendering_large_reference_group: large imported/reference preview groups may skip detailed edge sorting"
+  ],
+  "errors": [],
+  "step_files": [
+    "outputs\\step\\single3030-iso-tensile-tester.step"
+  ],
+  "snapshot": {
+    "generated_at": "2026-11-29T08:16:13.802626Z",
+    "phase": {
+      "value": "draft_review",
+      "source": "spec.lifecycle.phase"
+    },
+    "files": {
+      "spec": {
+        "path": "spec\\current.yaml",
+        "sha256": "94f62660aa6fec00d520affff5c1e3800d7b4a9a1e6a7e404f92dda26442a3ca"
+      },
+      "parameters": {
+        "path": "parameters.yaml",
+        "sha256": "0c66f3b81ff0e2390d7b4ca6d2858f4f95eb464302211380524b775bf11fe345"
+      },
+      "source": {
+        "path": "source\\model.py",
+        "sha256": "fd3b567e9028b61023b773b79fd8bc103e7179a8d920ead8a26a4c2ccb08cca5"
+      },
+      "manifest": {
+        "path": "review\\manifest.json",
+        "sha256": "c6d507b129d23969a577cec17d46728f50abcbbbd5d0f2952aebd201188c8811"
+      },
+      "step_manifest": {
+        "path": "outputs\\step\\manifest.json",
+        "sha256": "972acbb45330522418c7cfecfbc65c580c597927e529dde1366af3e231b714bc"
+      },
+      "mesh": {
+        "path": "review\\cache\\assembly.json",
+        "sha256": "d813083cc630f494c93e59e2c5cbfbcd6b13b8e0bd403d798a13fe9e745bdc4f"
+      }
+    },
+    "step_files": [
+      {
+        "path": "outputs\\step\\single3030-iso-tensile-tester.step",
+        "sha256": "d1f30e2398ec789dbc8dbdd19f9fc91ac9facce61a4cc6edfc2b22ca79b326d8"
+      }
+    ],
+    "warnings": []
+  },
+  "source_interface": {
+    "status": "pass",
+    "source": "source\\model.py",
+    "warnings": [],
+    "errors": []
+  },
+  "step_manifest": {
+    "schema": "engineering-3d-modeling.step_manifest.v1",
+    "state": "exported",
+    "generated_for_phase": "draft_review",
+    "generated_at": "2026-11-29T08:16:04.332016Z",
+    "updated_at": "2026-11-29T08:16:04.332016Z",
+    "generated_by": "scripts/export_step.py",
+    "promoted_by": null,
+    "stale": false,
+    "stale_reason": "",
+    "previous_state": "exported",
+    "source_hash": "fd3b567e9028b61023b773b79fd8bc103e7179a8d920ead8a26a4c2ccb08cca5",
+    "parameters_hash": "0c66f3b81ff0e2390d7b4ca6d2858f4f95eb464302211380524b775bf11fe345",
+    "spec_hash": "94f62660aa6fec00d520affff5c1e3800d7b4a9a1e6a7e404f92dda26442a3ca",
+    "review_mesh_hash": "d813083cc630f494c93e59e2c5cbfbcd6b13b8e0bd403d798a13fe9e745bdc4f",
+    "step_files": [
+      {
+        "path": "outputs\\step\\single3030-iso-tensile-tester.step",
+        "sha256": "d1f30e2398ec789dbc8dbdd19f9fc91ac9facce61a4cc6edfc2b22ca79b326d8"
+      }
+    ],
+    "export_kind": "direct_step",
+    "script_version": "export_step.v1",
+    "validation_summary": {
+      "step_files": [
+        {
+          "path": "outputs\\step\\single3030-iso-tensile-tester.step",
+          "sha256": "d1f30e2398ec789dbc8dbdd19f9fc91ac9facce61a4cc6edfc2b22ca79b326d8",
+          "bytes": 2650623,
+          "readable": true,
+          "looks_like_step": true
+        }
+      ],
+      "geometry": {
+        "status": "pass",
+        "signature": [
+          [
+            -10.0,
+            -80.0,
+            -27.0
+          ],
+          [
+            1000.0,
+            190.0,
+            235.0
+          ],
+          [
+            1010.0,
+            270.0,
+            262.0
+          ],
+          7009445.974439,
+          1339192.630929
+        ],
+        "bbox_min": [
+          -10.0,
+          -80.0,
+          -27.0
+        ],
+        "bbox_max": [
+          1000.0,
+          190.0,
+          235.0
+        ],
+        "bbox_size": [
+          1010.0,
+          270.0,
+          262.0
+        ],
+        "volume": 7009445.974439,
+        "area": 1339192.630929
+      }
+    }
+  },
+  "review_parameter_audit_mode": "basic",
+  "review_parameter_audit": {
+    "schema": "engineering-3d-modeling.review_parameter_audit.v1",
+    "project": "D:\\Codex\\Projects\\3D_Printer\\Open-Pull-Profile-v0.3\\profile\\single3030-v0.5",
+    "mode": "basic",
+    "status": "pass",
+    "valid_preview_parameters": [],
+    "disabled_parameters": [],
+    "new_candidates": [],
+    "warnings": [],
+    "checks": []
+  },
+  "review_preview": {
+    "schema": "engineering-3d-modeling.review_preview_diagnostic.v1",
+    "generated_at": "2026-11-29T08:16:11.158950Z",
+    "project": "D:\\Codex\\Projects\\3D_Printer\\Open-Pull-Profile-v0.3\\profile\\single3030-v0.5",
+    "status": "warn",
+    "trust": {
+      "preview": "warning",
+      "reason": "preview_mesh_nonmanifold_edges"
+    },
+    "checks": [
+      {
+        "check": "review-template-identity",
+        "status": "pass"
+      },
+      {
+        "check": "manifest-asset-paths",
+        "status": "pass"
+      },
+      {
+        "check": "preview-mesh-shape-topology",
+        "status": "pass"
+      },
+      {
+        "check": "preview-provenance",
+        "status": "pass"
+      }
+    ],
+    "warnings": [
+      {
+        "code": "preview_mesh_nonmanifold_edges",
+        "message": "preview mesh has 3609 non-manifold edges by coordinate-key topology"
+      },
+      {
+        "code": "assembly_rendering_bbox_overlap",
+        "message": "assembly preview has overlapping part bounding boxes; this is rendering risk, not proof of CAD collision",
+        "pairs": [
+          [
+            "ballscrew_nut",
+            "lead_screw"
+          ],
+          [
+            "ballscrew_nut",
+            "sleeve_nut_adapter"
+          ],
+          [
+            "base3030",
+            "foot1"
+          ],
+          [
+            "base3030",
+            "foot2"
+          ],
+          [
+            "base3030",
+            "left_reaction_adapter"
+          ],
+          [
+            "base3030",
+            "reaction_spine"
+          ],
+          [
+            "base3030",
+            "right_reaction_adapter"
+          ],
+          [
+            "block1",
+            "carriage_deck"
+          ],
+          [
+            "block1",
+            "rail"
+          ],
+          [
+            "block2",
+            "carriage_deck"
+          ]
+        ]
+      },
+      {
+        "code": "assembly_rendering_large_reference_group",
+        "message": "large imported/reference preview groups may skip detailed edge sorting",
+        "parts": [
+          "fixed_bearing_WBK17DF",
+          "fixed_grip_lower",
+          "fixed_grip_upper"
+        ]
+      }
+    ],
+    "errors": [],
+    "template": {
+      "path": "review/index.html",
+      "exists": true,
+      "sha256": "484cad02ae1543f41996d3f2a4c6e5571de255d68d9cee3ff1068575cc9ae69a",
+      "expected_sha256": "484cad02ae1543f41996d3f2a4c6e5571de255d68d9cee3ff1068575cc9ae69a",
+      "status": "pass"
+    },
+    "manifest": {
+      "path": "review/manifest.json",
+      "exists": true,
+      "sha256": "c6d507b129d23969a577cec17d46728f50abcbbbd5d0f2952aebd201188c8811",
+      "status": "pass",
+      "mesh_json": "cache/assembly.json",
+      "mesh_path": "review\\cache\\assembly.json",
+      "adapter_js": null,
+      "adapter_path": null,
+      "mesh_closed": true
+    },
+    "mesh": {
+      "path": "review\\cache\\assembly.json",
+      "exists": true,
+      "sha256": "d813083cc630f494c93e59e2c5cbfbcd6b13b8e0bd403d798a13fe9e745bdc4f",
+      "status": "pass",
+      "vertex_count": 66173,
+      "face_count": 78518,
+      "part_count": 56,
+      "feature_count": 0,
+      "part_face_counts": {
+        "base3030": 30330,
+        "reaction_spine": 4328,
+        "left_reaction_adapter": 2364,
+        "right_reaction_adapter": 4284,
+        "clamp_spacer_L0": 504,
+        "clamp_spacer_L1": 504,
+        "clamp_spacer_L2": 504,
+        "clamp_spacer_L3": 504,
+        "clamp_spacer_L4": 504,
+        "clamp_spacer_L5": 504,
+        "clamp_spacer_L6": 504,
+        "clamp_spacer_L7": 504,
+        "clamp_spacer_R0": 504,
+        "clamp_spacer_R1": 504,
+        "clamp_spacer_R2": 504,
+        "clamp_spacer_R3": 504,
+        "clamp_spacer_R4": 504,
+        "clamp_spacer_R5": 504,
+        "clamp_spacer_R6": 504,
+        "clamp_spacer_R7": 504,
+        "load_cell": 548,
+        "cell_anchor_stud": 248,
+        "cell_grip_stud": 248,
+        "rail": 4584,
+        "block1": 1036,
+        "block2": 1036,
+        "carriage_deck": 2060,
+        "sleeve_pedestal1": 12,
+        "sleeve_pedestal2": 12,
+        "pull_sleeve_lower": 1564,
+        "pull_sleeve_upper": 1564,
+        "sleeve_nut_adapter": 1804,
+        "ballscrew_nut": 2192,
+        "lead_screw": 752,
+        "fixed_bearing_WBK17DF": 3956,
+        "shaft_locknut": 504,
+        "coupler_envelope": 504,
+        "gear_output_shaft": 248,
+        "gearbox_envelope": 12,
+        "motor_gear_adapter_blank": 268,
+        "motor_envelope": 12,
+        "motor_encoder_envelope": 12,
+        "motor_bed_blank": 12,
+        "fixed_grip_lower": 1306,
+        "fixed_grip_upper": 1036,
+        "moving_grip_lower": 1306,
+        "moving_grip_upper": 1036,
+        "specimen_layout_REFERENCE": 44,
+        "gauge75_left_REFERENCE": 12,
+        "gauge75_right_REFERENCE": 12,
+        "foot1": 556,
+        "foot2": 556,
+        "limit1": 20,
+        "limit2": 20,
+        "electronics_case": 44,
+        "electronics_lid": 12
+      },
+      "feature_face_counts": {},
+      "semantic_metadata": {
+        "missing_feature_id_faces": 0,
+        "missing_world_point_faces": 0,
+        "missing_normal_faces": 0
+      },
+      "degenerate_faces": {},
+      "open_edge_count": 0,
+      "nonmanifold_edge_count": 3609,
+      "part_bboxes": {
+        "base3030": {
+          "min": [
+            0.0,
+            -15.0,
+            -15.0
+          ],
+          "max": [
+            700.0,
+            15.0,
+            15.0
+          ]
+        },
+        "reaction_spine": {
+          "min": [
+            20.0,
+            -10.0,
+            15.0
+          ],
+          "max": [
+            670.0,
+            10.0,
+            115.0
+          ]
+        },
+        "left_reaction_adapter": {
+          "min": [
+            0.0,
+            -60.0,
+            15.0
+          ],
+          "max": [
+            140.0,
+            60.0,
+            197.0
+          ]
+        },
+        "right_reaction_adapter": {
+          "min": [
+            550.0,
+            -60.0,
+            15.0
+          ],
+          "max": [
+            698.0,
+            60.0,
+            235.0
+          ]
+        },
+        "clamp_spacer_L0": {
+          "min": [
+            39.01367,
+            -15.0,
+            24.00342
+          ],
+          "max": [
+            61.0,
+            -10.0,
+            45.99658
+          ]
+        },
+        "clamp_spacer_L1": {
+          "min": [
+            39.01367,
+            -15.0,
+            84.00342
+          ],
+          "max": [
+            61.0,
+            -10.0,
+            105.99658
+          ]
+        },
+        "clamp_spacer_L2": {
+          "min": [
+            99.01367,
+            -15.0,
+            24.00342
+          ],
+          "max": [
+            121.0,
+            -10.0,
+            45.99658
+          ]
+        },
+        "clamp_spacer_L3": {
+          "min": [
+            99.01367,
+            -15.0,
+            84.00342
+          ],
+          "max": [
+            121.0,
+            -10.0,
+            105.99658
+          ]
+        },
+        "clamp_spacer_L4": {
+          "min": [
+            579.01367,
+            -15.0,
+            24.00342
+          ],
+          "max": [
+            601.0,
+            -10.0,
+            45.99658
+          ]
+        },
+        "clamp_spacer_L5": {
+          "min": [
+            579.01367,
+            -15.0,
+            84.00342
+          ],
+          "max": [
+            601.0,
+            -10.0,
+            105.99658
+          ]
+        },
+        "clamp_spacer_L6": {
+          "min": [
+            639.01367,
+            -15.0,
+            24.00342
+          ],
+          "max": [
+            661.0,
+            -10.0,
+            45.99658
+          ]
+        },
+        "clamp_spacer_L7": {
+          "min": [
+            639.01367,
+            -15.0,
+            84.00342
+          ],
+          "max": [
+            661.0,
+            -10.0,
+            105.99658
+          ]
+        },
+        "clamp_spacer_R0": {
+          "min": [
+            39.01367,
+            10.0,
+            24.00342
+          ],
+          "max": [
+            61.0,
+            15.0,
+            45.99658
+          ]
+        },
+        "clamp_spacer_R1": {
+          "min": [
+            39.01367,
+            10.0,
+            84.00342
+          ],
+          "max": [
+            61.0,
+            15.0,
+            105.99658
+          ]
+        },
+        "clamp_spacer_R2": {
+          "min": [
+            99.01367,
+            10.0,
+            24.00342
+          ],
+          "max": [
+            121.0,
+            15.0,
+            45.99658
+          ]
+        },
+        "clamp_spacer_R3": {
+          "min": [
+            99.01367,
+            10.0,
+            84.00342
+          ],
+          "max": [
+            121.0,
+            15.0,
+            105.99658
+          ]
+        },
+        "clamp_spacer_R4": {
+          "min": [
+            579.01367,
+            10.0,
+            24.00342
+          ],
+          "max": [
+            601.0,
+            15.0,
+            45.99658
+          ]
+        },
+        "clamp_spacer_R5": {
+          "min": [
+            579.01367,
+            10.0,
+            84.00342
+          ],
+          "max": [
+            601.0,
+            15.0,
+            105.99658
+          ]
+        },
+        "clamp_spacer_R6": {
+          "min": [
+            639.01367,
+            10.0,
+            24.00342
+          ],
+          "max": [
+            661.0,
+            15.0,
+            45.99658
+          ]
+        },
+        "clamp_spacer_R7": {
+          "min": [
+            639.01367,
+            10.0,
+            84.00342
+          ],
+          "max": [
+            661.0,
+            15.0,
+            105.99658
+          ]
+        },
+        "load_cell": {
+          "min": [
+            20.0,
+            -38.5,
+            155.5
+          ],
+          "max": [
+            128.0,
+            38.5,
+            188.5
+          ]
+        },
+        "cell_anchor_stud": {
+          "min": [
+            -10.0,
+            -8.9972,
+            163.0
+          ],
+          "max": [
+            38.0,
+            8.9972,
+            180.98881
+          ]
+        },
+        "cell_grip_stud": {
+          "min": [
+            110.0,
+            -8.9972,
+            163.0
+          ],
+          "max": [
+            150.0,
+            8.9972,
+            180.98881
+          ]
+        },
+        "rail": {
+          "min": [
+            380.0,
+            -6.0,
+            115.0
+          ],
+          "max": [
+            600.0,
+            6.0,
+            123.0
+          ]
+        },
+        "block1": {
+          "min": [
+            390.3,
+            -13.5,
+            118.0
+          ],
+          "max": [
+            435.7,
+            13.5,
+            128.0
+          ]
+        },
+        "block2": {
+          "min": [
+            460.3,
+            -13.5,
+            118.0
+          ],
+          "max": [
+            505.7,
+            13.5,
+            128.0
+          ]
+        },
+        "carriage_deck": {
+          "min": [
+            385.0,
+            -40.0,
+            128.0
+          ],
+          "max": [
+            520.0,
+            40.0,
+            136.0
+          ]
+        },
+        "sleeve_pedestal1": {
+          "min": [
+            400.0,
+            -22.0,
+            136.0
+          ],
+          "max": [
+            420.0,
+            22.0,
+            152.0
+          ]
+        },
+        "sleeve_pedestal2": {
+          "min": [
+            450.0,
+            -22.0,
+            136.0
+          ],
+          "max": [
+            470.0,
+            22.0,
+            152.0
+          ]
+        },
+        "pull_sleeve_lower": {
+          "min": [
+            374.0,
+            -28.0,
+            152.0
+          ],
+          "max": [
+            480.0,
+            28.0,
+            172.0
+          ]
+        },
+        "pull_sleeve_upper": {
+          "min": [
+            374.0,
+            -28.0,
+            172.0
+          ],
+          "max": [
+            480.0,
+            28.0,
+            192.0
+          ]
+        },
+        "sleeve_nut_adapter": {
+          "min": [
+            480.0,
+            -37.0,
+            136.0
+          ],
+          "max": [
+            492.0,
+            37.0,
+            208.0
+          ]
+        },
+        "ballscrew_nut": {
+          "min": [
+            492.0,
+            -24.0,
+            141.0
+          ],
+          "max": [
+            543.0,
+            24.0,
+            203.0
+          ]
+        },
+        "lead_screw": {
+          "min": [
+            477.0,
+            -12.49611,
+            159.5
+          ],
+          "max": [
+            731.0,
+            12.49611,
+            184.48446
+          ]
+        },
+        "fixed_bearing_WBK17DF": {
+          "min": [
+            630.0,
+            -40.0,
+            119.0
+          ],
+          "max": [
+            690.0,
+            40.0,
+            225.0
+          ]
+        },
+        "shaft_locknut": {
+          "min": [
+            692.0,
+            -17.99441,
+            154.0
+          ],
+          "max": [
+            710.0,
+            17.99441,
+            189.97762
+          ]
+        },
+        "coupler_envelope": {
+          "min": [
+            711.0,
+            -19.99378,
+            152.0
+          ],
+          "max": [
+            777.0,
+            19.99378,
+            191.97514
+          ]
+        },
+        "gear_output_shaft": {
+          "min": [
+            751.0,
+            -6.99782,
+            165.0
+          ],
+          "max": [
+            785.0,
+            6.99782,
+            178.9913
+          ]
+        },
+        "gearbox_envelope": {
+          "min": [
+            785.0,
+            -28.5,
+            143.5
+          ],
+          "max": [
+            840.5,
+            28.5,
+            200.5
+          ]
+        },
+        "motor_gear_adapter_blank": {
+          "min": [
+            840.5,
+            -35.0,
+            137.0
+          ],
+          "max": [
+            849.5,
+            35.0,
+            207.0
+          ]
+        },
+        "motor_envelope": {
+          "min": [
+            849.5,
+            -28.65,
+            143.35
+          ],
+          "max": [
+            962.5,
+            28.65,
+            200.65
+          ]
+        },
+        "motor_encoder_envelope": {
+          "min": [
+            962.5,
+            -28.65,
+            143.35
+          ],
+          "max": [
+            985.5,
+            28.65,
+            200.65
+          ]
+        },
+        "motor_bed_blank": {
+          "min": [
+            698.0,
+            -50.0,
+            125.0
+          ],
+          "max": [
+            1000.0,
+            50.0,
+            137.0
+          ]
+        },
+        "fixed_grip_lower": {
+          "min": [
+            131.0,
+            -40.0,
+            152.0
+          ],
+          "max": [
+            195.0,
+            40.0,
+            192.0
+          ]
+        },
+        "fixed_grip_upper": {
+          "min": [
+            151.0,
+            -40.0,
+            174.0
+          ],
+          "max": [
+            195.0,
+            40.0,
+            192.0
+          ]
+        },
+        "moving_grip_lower": {
+          "min": [
+            310.0,
+            -40.0,
+            152.0
+          ],
+          "max": [
+            374.0,
+            40.0,
+            192.0
+          ]
+        },
+        "moving_grip_upper": {
+          "min": [
+            310.0,
+            -40.0,
+            174.0
+          ],
+          "max": [
+            354.0,
+            40.0,
+            192.0
+          ]
+        },
+        "specimen_layout_REFERENCE": {
+          "min": [
+            167.5,
+            -10.0,
+            170.0
+          ],
+          "max": [
+            337.5,
+            10.0,
+            174.0
+          ]
+        },
+        "gauge75_left_REFERENCE": {
+          "min": [
+            214.925,
+            -5.0,
+            174.0
+          ],
+          "max": [
+            215.075,
+            5.0,
+            174.05
+          ]
+        },
+        "gauge75_right_REFERENCE": {
+          "min": [
+            289.925,
+            -5.0,
+            174.0
+          ],
+          "max": [
+            290.075,
+            5.0,
+            174.05
+          ]
+        },
+        "foot1": {
+          "min": [
+            50.0,
+            -80.0,
+            -27.0
+          ],
+          "max": [
+            110.0,
+            80.0,
+            15.0
+          ]
+        },
+        "foot2": {
+          "min": [
+            570.0,
+            -80.0,
+            -27.0
+          ],
+          "max": [
+            630.0,
+            80.0,
+            15.0
+          ]
+        },
+        "limit1": {
+          "min": [
+            375.0,
+            20.0,
+            105.0
+          ],
+          "max": [
+            400.0,
+            40.0,
+            136.0
+          ]
+        },
+        "limit2": {
+          "min": [
+            602.0,
+            60.0,
+            105.0
+          ],
+          "max": [
+            627.0,
+            80.0,
+            136.0
+          ]
+        },
+        "electronics_case": {
+          "min": [
+            100.0,
+            80.0,
+            -15.0
+          ],
+          "max": [
+            260.0,
+            190.0,
+            35.0
+          ]
+        },
+        "electronics_lid": {
+          "min": [
+            100.0,
+            80.0,
+            35.0
+          ],
+          "max": [
+            260.0,
+            190.0,
+            38.0
+          ]
+        }
+      },
+      "transparent_parts": [],
+      "provenance": {
+        "source_path": "source/model.py",
+        "source_sha256": "fd3b567e9028b61023b773b79fd8bc103e7179a8d920ead8a26a4c2ccb08cca5",
+        "source_hash": "fd3b567e9028b61023b773b79fd8bc103e7179a8d920ead8a26a4c2ccb08cca5",
+        "parameters_hash": "0c66f3b81ff0e2390d7b4ca6d2858f4f95eb464302211380524b775bf11fe345",
+        "spec_hash": "94f62660aa6fec00d520affff5c1e3800d7b4a9a1e6a7e404f92dda26442a3ca",
+        "generated_by": "tools/build_review.py",
+        "method": "OCCT tessellate of actual assembly components",
+        "manifest_hash": "c6d507b129d23969a577cec17d46728f50abcbbbd5d0f2952aebd201188c8811"
+      },
+      "parameters": {
+        "base_length_mm": 700,
+        "spine_length_mm": 650,
+        "force_axis_z_mm": 172,
+        "rail_length_mm": 220,
+        "travel_mm": 80
+      }
+    },
+    "provenance": {
+      "status": "current",
+      "missing": [],
+      "stale": [],
+      "metadata_drift": [],
+      "recorded": {
+        "source_path": "source/model.py",
+        "source_sha256": "fd3b567e9028b61023b773b79fd8bc103e7179a8d920ead8a26a4c2ccb08cca5",
+        "source_hash": "fd3b567e9028b61023b773b79fd8bc103e7179a8d920ead8a26a4c2ccb08cca5",
+        "parameters_hash": "0c66f3b81ff0e2390d7b4ca6d2858f4f95eb464302211380524b775bf11fe345",
+        "spec_hash": "94f62660aa6fec00d520affff5c1e3800d7b4a9a1e6a7e404f92dda26442a3ca",
+        "generated_by": "tools/build_review.py",
+        "method": "OCCT tessellate of actual assembly components",
+        "manifest_hash": "c6d507b129d23969a577cec17d46728f50abcbbbd5d0f2952aebd201188c8811"
+      }
+    },
+    "rendering_risk": {
+      "status": "warning",
+      "risks": [
+        "bbox_overlap",
+        "large_reference_group"
+      ],
+      "overlap_pairs": [
+        [
+          "ballscrew_nut",
+          "lead_screw"
+        ],
+        [
+          "ballscrew_nut",
+          "sleeve_nut_adapter"
+        ],
+        [
+          "base3030",
+          "foot1"
+        ],
+        [
+          "base3030",
+          "foot2"
+        ],
+        [
+          "base3030",
+          "left_reaction_adapter"
+        ],
+        [
+          "base3030",
+          "reaction_spine"
+        ],
+        [
+          "base3030",
+          "right_reaction_adapter"
+        ],
+        [
+          "block1",
+          "carriage_deck"
+        ],
+        [
+          "block1",
+          "rail"
+        ],
+        [
+          "block2",
+          "carriage_deck"
+        ],
+        [
+          "block2",
+          "rail"
+        ],
+        [
+          "carriage_deck",
+          "limit1"
+        ],
+        [
+          "carriage_deck",
+          "sleeve_nut_adapter"
+        ],
+        [
+          "carriage_deck",
+          "sleeve_pedestal1"
+        ],
+        [
+          "carriage_deck",
+          "sleeve_pedestal2"
+        ],
+        [
+          "cell_anchor_stud",
+          "left_reaction_adapter"
+        ],
+        [
+          "cell_anchor_stud",
+          "load_cell"
+        ],
+        [
+          "cell_grip_stud",
+          "fixed_grip_lower"
+        ],
+        [
+          "cell_grip_stud",
+          "left_reaction_adapter"
+        ],
+        [
+          "cell_grip_stud",
+          "load_cell"
+        ]
+      ],
+      "transparent_parts": []
+    },
+    "assembly_overlap_risk": {
+      "status": "warning",
+      "pairs": [
+        [
+          "ballscrew_nut",
+          "lead_screw"
+        ],
+        [
+          "ballscrew_nut",
+          "sleeve_nut_adapter"
+        ],
+        [
+          "base3030",
+          "foot1"
+        ],
+        [
+          "base3030",
+          "foot2"
+        ],
+        [
+          "base3030",
+          "left_reaction_adapter"
+        ],
+        [
+          "base3030",
+          "reaction_spine"
+        ],
+        [
+          "base3030",
+          "right_reaction_adapter"
+        ],
+        [
+          "block1",
+          "carriage_deck"
+        ],
+        [
+          "block1",
+          "rail"
+        ],
+        [
+          "block2",
+          "carriage_deck"
+        ],
+        [
+          "block2",
+          "rail"
+        ],
+        [
+          "carriage_deck",
+          "limit1"
+        ],
+        [
+          "carriage_deck",
+          "sleeve_nut_adapter"
+        ],
+        [
+          "carriage_deck",
+          "sleeve_pedestal1"
+        ],
+        [
+          "carriage_deck",
+          "sleeve_pedestal2"
+        ],
+        [
+          "cell_anchor_stud",
+          "left_reaction_adapter"
+        ],
+        [
+          "cell_anchor_stud",
+          "load_cell"
+        ],
+        [
+          "cell_grip_stud",
+          "fixed_grip_lower"
+        ],
+        [
+          "cell_grip_stud",
+          "left_reaction_adapter"
+        ],
+        [
+          "cell_grip_stud",
+          "load_cell"
+        ]
+      ]
+    },
+    "adapter": {
+      "declared": false,
+      "path": null,
+      "exists": false,
+      "sha256": null,
+      "adapter_parameter_ids": [],
+      "status": "not_declared"
+    },
+    "review_controls": {
+      "status": "clear",
+      "risks": []
+    },
+    "warning_count": 3,
+    "error_count": 0
+  },
+  "spec_coverage": {
+    "schema": "engineering-3d-modeling.spec_coverage.v1",
+    "project": "D:\\Codex\\Projects\\3D_Printer\\Open-Pull-Profile-v0.3\\profile\\single3030-v0.5",
+    "generated_at": "2026-11-29T08:16:11.132952Z",
+    "status": "pass",
+    "checks": [
+      {
+        "check": "feature:left_reaction_adapter",
+        "status": "pass"
+      },
+      {
+        "check": "feature:right_reaction_adapter",
+        "status": "pass"
+      },
+      {
+        "check": "feature:pull_sleeve_lower",
+        "status": "pass"
+      },
+      {
+        "check": "feature:pull_sleeve_upper",
+        "status": "pass"
+      },
+      {
+        "check": "feature:fixed_grip_lower",
+        "status": "pass"
+      },
+      {
+        "check": "feature:moving_grip_lower",
+        "status": "pass"
+      },
+      {
+        "check": "feature:foot1",
+        "status": "pass"
+      },
+      {
+        "check": "feature:limit1",
+        "status": "pass"
+      },
+      {
+        "check": "feature:electronics_case",
+        "status": "pass"
+      },
+      {
+        "check": "placement:base3030",
+        "status": "pass"
+      },
+      {
+        "check": "placement:reaction_spine",
+        "status": "pass"
+      },
+      {
+        "check": "placement:rail",
+        "status": "pass"
+      },
+      {
+        "check": "placement:load_cell",
+        "status": "pass"
+      },
+      {
+        "check": "placement:lead_screw",
+        "status": "pass"
+      },
+      {
+        "check": "constraint:rail",
+        "status": "pass"
+      },
+      {
+        "check": "constraint:pull_sleeve_lower",
+        "status": "pass"
+      },
+      {
+        "check": "constraint:base3030",
+        "status": "pass"
+      },
+      {
+        "check": "parameter:base_length_mm",
+        "status": "pass"
+      },
+      {
+        "check": "parameter:spine_length_mm",
+        "status": "pass"
+      },
+      {
+        "check": "parameter:force_axis_z_mm",
+        "status": "pass"
+      },
+      {
+        "check": "parameter:rail_length_mm",
+        "status": "pass"
+      }
+    ],
+    "warnings": [],
+    "errors": [],
+    "feature_gaps": [],
+    "placement_gaps": [],
+    "constraint_gaps": [],
+    "validation_target_gaps": [],
+    "unused_geometry_parameters": [],
+    "waived_unused_geometry_parameters": []
+  },
+  "consistency_audit_mode": "off",
+  "consistency_audit": null
+}

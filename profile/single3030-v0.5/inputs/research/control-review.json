@@ -1,0 +1,824 @@
+{
+  "schema_version": "1.0",
+  "title": "Single 3030 tensile tester control review",
+  "review_date": "2026-11-29",
+  "timezone": "Asia/Seoul",
+  "status": "design_review_only_no_hardware_validation",
+  "hardware_connected": false,
+  "printer_network_accessed": false,
+  "motion_performed": false,
+  "firmware_flashed": false,
+  "configuration_changed": false,
+  "purchases_performed": false,
+  "scope": {
+    "target_force_N": 2000,
+    "temperature_C": 23,
+    "motor_count": 1,
+    "frame": "single 3030",
+    "guide": "owned Q2 rail",
+    "preferred_controller": "Raspberry Pi + SKR Mini E3 + Klipper",
+    "loadcell_candidate": "CAS SBA-500L",
+    "actual_board_revision": null,
+    "actual_motor": null,
+    "actual_screw_lead_mm": null,
+    "actual_travel_mm": null
+  },
+  "reference_revisions": {
+    "klipper": {
+      "repository": "https://github.com/Klipper3d/klipper",
+      "commit": "e6c3e65fd583f2759f60dbec20a559e45d08fbd3",
+      "committed_at": "2026-11-28T02:12:55Z"
+    },
+    "btt_skr_mini_e3": {
+      "repository": "https://github.com/bigtreetech/BIGTREETECH-SKR-mini-E3",
+      "commit": "d7fd822006628143222d1c3c8cdea85ffee29e66",
+      "committed_at": "2025-07-09T12:19:22Z"
+    }
+  },
+  "decision": {
+    "keep_pi_skr_klipper": true,
+    "esp_required_for_motion_and_logging": false,
+    "stock_config_sufficient_for_all_mode_safety": false,
+    "local_all_mode_guard_required": true,
+    "independent_hardware_inhibit_required": true,
+    "guard_options": [
+      "custom SKR Klipper MCU guard with offline tests and hardware qualification",
+      "standalone ESP or instrumentation guard with external inhibit; main motion remains Pi/SKR"
+    ],
+    "esp_official_klipper_mcu_target": false,
+    "hardware_safety_rating_claimed": false,
+    "sources": [
+      "S10",
+      "S11",
+      "S13",
+      "S16",
+      "S17"
+    ]
+  },
+  "supported_sensor_backends": [
+    {
+      "type": "hx711",
+      "sample_rates_SPS": [
+        10,
+        80
+      ],
+      "default_SPS": 80,
+      "gain_channels": [
+        "A-128",
+        "A-64",
+        "B-32"
+      ],
+      "host_batch_interval_s": 0.1,
+      "clock_and_data_same_mcu": true,
+      "rate_matches_physical_wiring": true,
+      "sources": [
+        "S2"
+      ]
+    },
+    {
+      "type": "hx717",
+      "sample_rates_SPS": [
+        10,
+        20,
+        80,
+        320
+      ],
+      "default_SPS": 320,
+      "gain_channels": [
+        "A-128",
+        "B-64",
+        "A-64",
+        "B-8"
+      ],
+      "host_batch_interval_s": 0.1,
+      "clock_and_data_same_mcu": true,
+      "rate_matches_physical_wiring": true,
+      "sources": [
+        "S2"
+      ]
+    },
+    {
+      "type": "cs1237",
+      "sample_rates_SPS": [
+        10,
+        40,
+        640,
+        1280
+      ],
+      "default_SPS": 640,
+      "gains": [
+        1,
+        2,
+        64,
+        128
+      ],
+      "host_batch_interval_s": 0.1,
+      "clock_and_data_same_mcu": true,
+      "dout_bidirectional_during_configuration": true,
+      "sources": [
+        "S3"
+      ]
+    },
+    {
+      "type": "ads1220",
+      "sample_rates_SPS": [
+        20,
+        40,
+        45,
+        90,
+        175,
+        180,
+        330,
+        350,
+        600,
+        660,
+        1000,
+        1200,
+        2000
+      ],
+      "default_SPS": 660,
+      "host_batch_interval_s": 0.1,
+      "interface": "SPI + DRDY on same MCU",
+      "sources": [
+        "S4"
+      ]
+    }
+  ],
+  "stream_contract": {
+    "method": "load_cell/dump_force",
+    "source_mux_key": "load_cell",
+    "documentation_example_mux_key": "sensor",
+    "documentation_source_mismatch": true,
+    "source_based_example": {
+      "id": 1,
+      "method": "load_cell/dump_force",
+      "params": {
+        "load_cell": "force",
+        "response_template": {
+          "stream": "force"
+        }
+      }
+    },
+    "header": [
+      "time",
+      "force (g)",
+      "counts",
+      "tare_counts"
+    ],
+    "additional_fields": [
+      "errors",
+      "overflows"
+    ],
+    "force_can_be_null_before_calibration_or_tare": true,
+    "force_N_per_force_g": 0.00980665,
+    "status_average_window_source_s": 0.5,
+    "status_average_window_documented_s": 1.0,
+    "actual_endpoint_request_tested": false,
+    "sources": [
+      "S5",
+      "S6",
+      "S7"
+    ]
+  },
+  "probe_safety": {
+    "scope": "armed homing/probing only; not all-mode tensile guard",
+    "force_safety_limit_unit": "gram-force",
+    "allowed_min_g": 100,
+    "allowed_max_g": 10000,
+    "default_g": 2000,
+    "allowed_max_N": 98.0665,
+    "default_N": 19.6133,
+    "configured_for_2kN_supported": false,
+    "source_gates": [
+      "TA_CAN_TRIGGER",
+      "home_start",
+      "home_wait clear"
+    ],
+    "faults_in_armed_path": [
+      "raw range",
+      "filter overflow",
+      "sample monitor timeout",
+      "sensor-specific errors"
+    ],
+    "sources": [
+      "S8",
+      "S10",
+      "S11"
+    ]
+  },
+  "motion": {
+    "basis": "kinematics none + manual_stepper + TMC2209 + load_cell",
+    "horizontal_vertical_software_possible": true,
+    "soft_limits_supported": true,
+    "soft_limits_default": null,
+    "set_position_can_bypass_reference": true,
+    "physical_homed_state_guaranteed_by_manual_stepper": false,
+    "endstop_scope": "STOP_ON_ENDSTOP homing moves",
+    "queued_pause_not_fast_stop_guarantee": true,
+    "requires_motion_gate_modes": [
+      "HOME",
+      "JOG",
+      "RETURN",
+      "TEST"
+    ],
+    "sources": [
+      "S1",
+      "S16"
+    ]
+  },
+  "communication_safety": {
+    "host_can_request_shutdown_on_mcu_timeout": true,
+    "shutdown_request_delivery_when_usb_broken": false,
+    "mcu_shutdown_clears_stepper_queue": true,
+    "heater_faq_3s_watchdog_applies_to_enabled_heater_refresh": true,
+    "heaterless_stepper_only_3s_stop_guaranteed": false,
+    "required_addition": "local heartbeat lease + fail-deny inhibit; measure actual worst-case stop",
+    "sources": [
+      "S12",
+      "S13",
+      "S14"
+    ]
+  },
+  "cas_electrical": {
+    "recommended_excitation_V": {
+      "value": 10,
+      "classification": "verified_catalog",
+      "sources": [
+        "S9"
+      ],
+      "notes": ""
+    },
+    "maximum_excitation_V": {
+      "value": 15,
+      "classification": "verified_catalog",
+      "sources": [
+        "S9"
+      ],
+      "notes": ""
+    },
+    "rated_output_mV_per_V": {
+      "value": {
+        "nominal": 3.0,
+        "tolerance": 0.3
+      },
+      "classification": "verified_catalog",
+      "sources": [
+        "S9"
+      ],
+      "notes": ""
+    },
+    "5V_operation_absolutely_prohibited": {
+      "value": false,
+      "classification": "evidence_limit",
+      "sources": [
+        "S9"
+      ],
+      "notes": "Recommended 10V does not establish a minimum excitation voltage."
+    },
+    "SBA_500L_5V_manufacturer_approval_confirmed": {
+      "value": false,
+      "classification": "unverified",
+      "sources": [],
+      "notes": ""
+    },
+    "CAS_CI2001AB_5V_excitation": {
+      "value": true,
+      "classification": "verified_manufacturer_product",
+      "sources": [
+        "S23"
+      ],
+      "notes": ""
+    },
+    "CI2001AB_SBA500L_pairing_compatibility_confirmed": {
+      "value": false,
+      "classification": "unverified",
+      "sources": [],
+      "notes": "CAS indicator 5V specification alone does not prove SBA model pairing."
+    },
+    "10V_bridge_direct_to_5V_HX711_allowed": {
+      "value": false,
+      "classification": "engineering_inference_from_primary_limits",
+      "sources": [
+        "S9",
+        "S24"
+      ],
+      "notes": "Approximate bridge common-mode 5V exceeds HX711 5V AVDD upper common-mode 3.7V."
+    },
+    "5V_bridge_to_5V_HX711": {
+      "value": "conditional candidate",
+      "classification": "engineering_inference",
+      "sources": [
+        "S9",
+        "S24"
+      ],
+      "notes": "Requires manufacturer confirmation, actual module AVDD/DVDD, calibration/noise/offset/overload verification."
+    },
+    "10V_frontend_alternatives": [
+      "proper common-mode translation and protection using instrumentation amplifier, then Klipper-supported ADS1220 within limits",
+      "complete instrumentation frontend specified for 10V excitation, diagnostic outputs and required bandwidth"
+    ],
+    "ADS1220_is_direct_10V_bridge_solution": false,
+    "sources": [
+      "S9",
+      "S23",
+      "S24",
+      "S25",
+      "S26",
+      "S27"
+    ]
+  },
+  "calculations": {
+    "standard_gravity_m_per_s2": 9.80665,
+    "capacity_margin_factor": 1.3,
+    "minimum_capacity_kgf": 265.12621537426134,
+    "candidate_capacity_kgf": 500.0,
+    "candidate_capacity_N": 4903.325,
+    "target_fraction_of_cell_capacity": 0.4078864851911713,
+    "full_scale_signal_5V_mV": 15.0,
+    "full_scale_signal_10V_mV": 30.0,
+    "target_signal_5V_mV": 6.11829727786757,
+    "target_signal_10V_mV": 12.23659455573514,
+    "HX711_5V_gain128_fullscale_mV": 19.53125,
+    "HX711_5V_commonmode_min_V": 1.2,
+    "HX711_5V_commonmode_max_V": 3.7,
+    "classification": "calculated_not_measured"
+  },
+  "candidate_pins_v3_only": {
+    "status": "not_wiring_release",
+    "board_version_confirmation_required": true,
+    "logic_V": 3.3,
+    "stepper_X": {
+      "step": "PB13",
+      "dir": "PB12",
+      "enable": "PB14",
+      "uart_rx": "PC11",
+      "uart_tx": "PC10",
+      "uart_address": 0
+    },
+    "limit_min": "PC0",
+    "limit_max": "PC1",
+    "two_wire_ADC": {
+      "sclk": "PB5",
+      "dout": "PA15",
+      "condition": "EXP1 LCD/buzzer/encoder unused; correct module logic and bidirectionality verified"
+    },
+    "ADS1220_software_SPI": {
+      "sclk": "PB5",
+      "mosi": "PA15",
+      "miso": "PA9",
+      "cs": "PA10",
+      "drdy": "PD6",
+      "condition": "LCD/TFT unused; software SPI config and measured bandwidth required"
+    },
+    "reserved": [
+      "PC10/PC11 TMC UART",
+      "PB8/PB9 EEPROM I2C",
+      "PA11/PA12 USB",
+      "PA5/PA6/PA7 SD SPI and PD9 SD CS"
+    ],
+    "probe_PC14_note": "TVS present; do not confuse with X/Y/Z/E0-stop 0.1uF filters. PC14 output constraints still need verification for bidirectional ADC.",
+    "sources": [
+      "S19",
+      "S20",
+      "S21",
+      "S28"
+    ]
+  },
+  "motor_current": {
+    "setting_A_RMS": null,
+    "reason": "motor current convention, torque-speed curve, supply, screw lead, reduction and cooling not confirmed",
+    "klipper_unit": "A RMS",
+    "official_sample_0_580A_is_selected_setting": false,
+    "board_sense_resistor_candidate_ohm": 0.11,
+    "hold_current_preference": "omit until justified",
+    "drive_mode_candidate": "spreadCycle for torque and position performance; verify actual noise/temperature",
+    "sources": [
+      "S19",
+      "S21",
+      "S22"
+    ]
+  },
+  "unverified": [
+    "actual SKR revision and electrical measurements",
+    "CAS SBA-500L 5V approved performance",
+    "actual motor, screw lead, ratio, torque-speed and temperature",
+    "actual stream API parameter compatibility",
+    "sample loss, noise, latency and overload detection bandwidth",
+    "analog lead-open and lead-short detection coverage",
+    "all-mode local guard implementation",
+    "independent interlock and vertical load retention",
+    "actual stop distance, stop time and peak force",
+    "2kN mechanical capacity and certification"
+  ],
+  "test_cases": [
+    {
+      "id": "CT01",
+      "stimulus": "boot/reset 직후 MOVE",
+      "expected": "모든 방향 구동 거절, inhibit false",
+      "execution_status": "not_run",
+      "stage": "offline_logic_then_hardware_fault_injection"
+    },
+    {
+      "id": "CT02",
+      "stimulus": "calibration/tare 누락, force None/NaN/Inf",
+      "expected": "arm 거절 및 명확한 사유",
+      "execution_status": "not_run",
+      "stage": "offline_logic_then_hardware_fault_injection"
+    },
+    {
+      "id": "CT03",
+      "stimulus": "g→N 변환 ±1000 g",
+      "expected": "±9.80665 N, 단위 혼동 없음",
+      "execution_status": "not_run",
+      "stage": "offline_logic"
+    },
+    {
+      "id": "CT04",
+      "stimulus": "2000 N 및 30% 여유 계산",
+      "expected": "최소 265.126 kgf, 200 kgf 거절, 500 kgf 후보",
+      "execution_status": "not_run",
+      "stage": "offline_logic"
+    },
+    {
+      "id": "CT05",
+      "stimulus": "hard force 한계 직전/동일/직후, 양 부호",
+      "expected": "정의된 포함 경계에서 latch, queue 폐기 및 inhibit 해제 요청",
+      "execution_status": "not_run",
+      "stage": "offline_logic_then_hardware_fault_injection"
+    },
+    {
+      "id": "CT06",
+      "stimulus": "100 ms batch 안의 짧은 피크",
+      "expected": "평균만 사용해 놓치지 않음. 원시 전체 sample 검사",
+      "execution_status": "not_run",
+      "stage": "offline_logic_then_hardware_fault_injection"
+    },
+    {
+      "id": "CT07",
+      "stimulus": "stale·미래·역순·중복 timestamp",
+      "expected": "설정된 freshness 계약 위반에서 운전 정지/로그 무효",
+      "execution_status": "not_run",
+      "stage": "offline_logic_then_hardware_fault_injection"
+    },
+    {
+      "id": "CT08",
+      "stimulus": "ADC errors/overflow 증가 또는 오류 counter reset",
+      "expected": "arm 거절 또는 fault latch, 자동 센서 restart를 정상 데이터로 숨기지 않음",
+      "execution_status": "not_run",
+      "stage": "offline_logic_then_hardware_fault_injection"
+    },
+    {
+      "id": "CT09",
+      "stimulus": "ADC saturation, stuck-low/high DOUT, 샘플 없음",
+      "expected": "timeout/rail 조건으로 fault. analog wire-open의 plausible 값을 검출하지 못하는 한계도 별도 시험",
+      "execution_status": "not_run",
+      "stage": "offline_logic_then_hardware_fault_injection"
+    },
+    {
+      "id": "CT10",
+      "stimulus": "HOME/JOG/RETURN/TEST 각각에서 force fault",
+      "expected": "네 모드 모두 동일한 guard를 통과하며 stop",
+      "execution_status": "not_run",
+      "stage": "offline_logic_then_hardware_fault_injection"
+    },
+    {
+      "id": "CT11",
+      "stimulus": "하단/상단 NC 개방·단락·둘 다 활성",
+      "expected": "정의된 fault와 방향 게이트. 단락 등 미검출 고장은 진단 범위로 명시",
+      "execution_status": "not_run",
+      "stage": "offline_logic_then_hardware_fault_injection"
+    },
+    {
+      "id": "CT12",
+      "stimulus": "homed 전 정상 좌표 MOVE, SET_POSITION 우회",
+      "expected": "정상 운전 서비스가 거절. raw Klipper 직접 접근 경계도 명시",
+      "execution_status": "not_run",
+      "stage": "offline_logic_then_hardware_fault_injection"
+    },
+    {
+      "id": "CT13",
+      "stimulus": "soft min/max와 반대 방향 명령",
+      "expected": "범위 밖 이동 거절, 기준값 변경으로 권한 복구 불가",
+      "execution_status": "not_run",
+      "stage": "offline_logic_then_hardware_fault_injection"
+    },
+    {
+      "id": "CT14",
+      "stimulus": "모터 DIR/센서 sign 반전",
+      "expected": "저하중 commissioning 검증 실패, arm 불가. encoder 없는 관측 한계 기록",
+      "execution_status": "not_run",
+      "stage": "offline_logic_then_hardware_fault_injection"
+    },
+    {
+      "id": "CT15",
+      "stimulus": "Pi heartbeat 중지, USB 단절, Pi kill, Pi 전원 제거",
+      "expected": "guard의 로컬 lease 만료로 hardware inhibit. host stop 전송 성공에 의존하지 않음",
+      "execution_status": "not_run",
+      "stage": "offline_logic_then_hardware_fault_injection"
+    },
+    {
+      "id": "CT16",
+      "stimulus": "긴 queued MOVE 도중 fault/사용자 stop",
+      "expected": "G-code drain을 기다리지 않고 로컬 trip; API 보조 stop/queue purge 확인",
+      "execution_status": "not_run",
+      "stage": "offline_logic_then_hardware_fault_injection"
+    },
+    {
+      "id": "CT17",
+      "stimulus": "fault 후 센서 정상 회복/재연결",
+      "expected": "fault 유지. 수동 reset/새 건강검사 전 재시작 없음",
+      "execution_status": "not_run",
+      "stage": "offline_logic_then_hardware_fault_injection"
+    },
+    {
+      "id": "CT18",
+      "stimulus": "시편 하중이 남은 상태에서 tare/reset",
+      "expected": "거절. tare로 overload를 숨길 수 없음",
+      "execution_status": "not_run",
+      "stage": "offline_logic_then_hardware_fault_injection"
+    },
+    {
+      "id": "CT19",
+      "stimulus": "ESP/guard reset·watchdog·전원 상실·부팅",
+      "expected": "외부 회로가 motor permit을 유지하지 않음",
+      "execution_status": "not_run",
+      "stage": "offline_logic_then_hardware_fault_injection"
+    },
+    {
+      "id": "CT20",
+      "stimulus": "여러 fault가 같은 tick에 발생",
+      "expected": "원인 보존·정지 우선·출력에 순간 enable glitch 없음",
+      "execution_status": "not_run",
+      "stage": "offline_logic_then_hardware_fault_injection"
+    },
+    {
+      "id": "CT21",
+      "stimulus": "API params.sensor vs params.load_cell",
+      "expected": "고정 버전의 실제 endpoint 응답을 계약시험. force/counts/tare/error/header 필드 검사",
+      "execution_status": "not_run",
+      "stage": "offline_logic_then_hardware_fault_injection"
+    },
+    {
+      "id": "CT22",
+      "stimulus": "10/80/320/640/1280 SPS 및 속도 불일치",
+      "expected": "실제 timestamp/sample 수·손실·overflow 측정. 숫자만 설정하여 속도 보장하지 않음",
+      "execution_status": "not_run",
+      "stage": "offline_logic_then_hardware_fault_injection"
+    },
+    {
+      "id": "CT23",
+      "stimulus": "10 V bridge→5 V ADC 잘못된 설계 입력",
+      "expected": "common-mode 위반 reject. 5 V conditional 안과 혼동하지 않음",
+      "execution_status": "not_run",
+      "stage": "offline_logic"
+    },
+    {
+      "id": "CT24",
+      "stimulus": "3.3/5 V module, CS1237 DOUT 양방향",
+      "expected": "전압/방향 요구 mismatch reject. 실제 모듈 측정은 별도",
+      "execution_status": "not_run",
+      "stage": "offline_logic_then_hardware_fault_injection"
+    },
+    {
+      "id": "CT25",
+      "stimulus": "보드 V2/V3/V3.0.1 및 핀 중복",
+      "expected": "확인 전 배선/flash 산출물 release 거절, TMC/UART/EEPROM/USB 충돌 검사",
+      "execution_status": "not_run",
+      "stage": "offline_logic"
+    },
+    {
+      "id": "CT26",
+      "stimulus": "driver 경고/과열/전류 설정 오류",
+      "expected": "시험 정지·fault latch, 자동 전류 증대로 재시도하지 않음",
+      "execution_status": "not_run",
+      "stage": "offline_logic_then_hardware_fault_injection"
+    },
+    {
+      "id": "CT27",
+      "stimulus": "물리 E-stop/limit/릴레이 failure·수직 전원 상실",
+      "expected": "host/MCU 상태와 독립 차단·축 유지·정지 거리/시간/힘 overshoot 실측",
+      "execution_status": "not_run",
+      "stage": "offline_logic_then_hardware_fault_injection"
+    }
+  ],
+  "test_execution": {
+    "offline_tests_run_by_this_review": false,
+    "hardware_tests_run": false,
+    "reason": "Read-only research assignment; production state machine and test implementation owned by parent agent."
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Klipper Config Reference",
+      "url": "https://www.klipper3d.org/Config_Reference.html#load_cell",
+      "kind": "primary_author_or_official_repository",
+      "retrieved_date": "2026-11-29"
+    },
+    {
+      "id": "S2",
+      "title": "고정 HX71x source",
+      "url": "https://github.com/Klipper3d/klipper/blob/e6c3e65fd583f2759f60dbec20a559e45d08fbd3/klippy/extras/hx71x.py",
+      "kind": "primary_author_or_official_repository",
+      "retrieved_date": "2026-11-29"
+    },
+    {
+      "id": "S3",
+      "title": "고정 CS1237 source",
+      "url": "https://github.com/Klipper3d/klipper/blob/e6c3e65fd583f2759f60dbec20a559e45d08fbd3/klippy/extras/cs1237.py",
+      "kind": "primary_author_or_official_repository",
+      "retrieved_date": "2026-11-29"
+    },
+    {
+      "id": "S4",
+      "title": "고정 ADS1220 source",
+      "url": "https://github.com/Klipper3d/klipper/blob/e6c3e65fd583f2759f60dbec20a559e45d08fbd3/klippy/extras/ads1220.py",
+      "kind": "primary_author_or_official_repository",
+      "retrieved_date": "2026-11-29"
+    },
+    {
+      "id": "S5",
+      "title": "고정 LoadCell source",
+      "url": "https://github.com/Klipper3d/klipper/blob/e6c3e65fd583f2759f60dbec20a559e45d08fbd3/klippy/extras/load_cell.py",
+      "kind": "primary_author_or_official_repository",
+      "retrieved_date": "2026-11-29"
+    },
+    {
+      "id": "S6",
+      "title": "Klipper API Server",
+      "url": "https://www.klipper3d.org/API_Server.html#load_celldump_force",
+      "kind": "primary_author_or_official_repository",
+      "retrieved_date": "2026-11-29"
+    },
+    {
+      "id": "S7",
+      "title": "Klipper Load Cells",
+      "url": "https://www.klipper3d.org/Load_Cell.html",
+      "kind": "primary_author_or_official_repository",
+      "retrieved_date": "2026-11-29"
+    },
+    {
+      "id": "S8",
+      "title": "고정 LoadCellProbe source",
+      "url": "https://github.com/Klipper3d/klipper/blob/e6c3e65fd583f2759f60dbec20a559e45d08fbd3/klippy/extras/load_cell_probe.py",
+      "kind": "primary_author_or_official_repository",
+      "retrieved_date": "2026-11-29"
+    },
+    {
+      "id": "S9",
+      "title": "CAS 작성 SBA 카탈로그",
+      "url": "https://www.caskorea.co.kr/data/item/1615273098/SBACATALOG.pdf",
+      "kind": "primary_author_or_official_repository",
+      "retrieved_date": "2026-11-29"
+    },
+    {
+      "id": "S10",
+      "title": "고정 MCU trigger_analog source",
+      "url": "https://github.com/Klipper3d/klipper/blob/e6c3e65fd583f2759f60dbec20a559e45d08fbd3/src/trigger_analog.c",
+      "kind": "primary_author_or_official_repository",
+      "retrieved_date": "2026-11-29"
+    },
+    {
+      "id": "S11",
+      "title": "고정 host trigger_analog source",
+      "url": "https://github.com/Klipper3d/klipper/blob/e6c3e65fd583f2759f60dbec20a559e45d08fbd3/klippy/extras/trigger_analog.py",
+      "kind": "primary_author_or_official_repository",
+      "retrieved_date": "2026-11-29"
+    },
+    {
+      "id": "S12",
+      "title": "고정 MCU 연결/timeout source",
+      "url": "https://github.com/Klipper3d/klipper/blob/e6c3e65fd583f2759f60dbec20a559e45d08fbd3/klippy/mcu.py",
+      "kind": "primary_author_or_official_repository",
+      "retrieved_date": "2026-11-29"
+    },
+    {
+      "id": "S13",
+      "title": "고정 MCU stepper shutdown source",
+      "url": "https://github.com/Klipper3d/klipper/blob/e6c3e65fd583f2759f60dbec20a559e45d08fbd3/src/stepper.c",
+      "kind": "primary_author_or_official_repository",
+      "retrieved_date": "2026-11-29"
+    },
+    {
+      "id": "S14",
+      "title": "Klipper FAQ: Pi crash와 heater 확인",
+      "url": "https://www.klipper3d.org/FAQ.html#will-the-heaters-be-left-on-if-the-raspberry-pi-crashes",
+      "kind": "primary_author_or_official_repository",
+      "retrieved_date": "2026-11-29"
+    },
+    {
+      "id": "S15",
+      "title": "Klipper emergency_stop API",
+      "url": "https://www.klipper3d.org/API_Server.html#emergency_stop",
+      "kind": "primary_author_or_official_repository",
+      "retrieved_date": "2026-11-29"
+    },
+    {
+      "id": "S16",
+      "title": "고정 ManualStepper source",
+      "url": "https://github.com/Klipper3d/klipper/blob/e6c3e65fd583f2759f60dbec20a559e45d08fbd3/klippy/extras/manual_stepper.py",
+      "kind": "primary_author_or_official_repository",
+      "retrieved_date": "2026-11-29"
+    },
+    {
+      "id": "S17",
+      "title": "고정 Klipper MCU architecture Kconfig",
+      "url": "https://github.com/Klipper3d/klipper/blob/e6c3e65fd583f2759f60dbec20a559e45d08fbd3/src/Kconfig",
+      "kind": "primary_author_or_official_repository",
+      "retrieved_date": "2026-11-29"
+    },
+    {
+      "id": "S18",
+      "title": "Espressif ESP-IDF watchdog 문서",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/wdts.html",
+      "kind": "primary_author_or_official_repository",
+      "retrieved_date": "2026-11-29"
+    },
+    {
+      "id": "S19",
+      "title": "고정 공식 SKR Mini E3 V3.0 Klipper 예시",
+      "url": "https://github.com/Klipper3d/klipper/blob/e6c3e65fd583f2759f60dbec20a559e45d08fbd3/config/generic-bigtreetech-skr-mini-e3-v3.0.cfg",
+      "kind": "primary_author_or_official_repository",
+      "retrieved_date": "2026-11-29"
+    },
+    {
+      "id": "S20",
+      "title": "BTT 공식 V3.0 PIN PDF",
+      "url": "https://github.com/bigtreetech/BIGTREETECH-SKR-mini-E3/blob/d7fd822006628143222d1c3c8cdea85ffee29e66/hardware/BTT%20SKR%20MINI%20E3%20V3.0/Hardware/BTT%20E3%20SKR%20MINI%20V3.0_PIN.pdf",
+      "kind": "primary_author_or_official_repository",
+      "retrieved_date": "2026-11-29"
+    },
+    {
+      "id": "S21",
+      "title": "BTT 공식 V3.0 schematic PDF",
+      "url": "https://github.com/bigtreetech/BIGTREETECH-SKR-mini-E3/blob/d7fd822006628143222d1c3c8cdea85ffee29e66/hardware/BTT%20SKR%20MINI%20E3%20V3.0/Hardware/BTT%20E3%20SKR%20MINI%20V3.0_SCH.pdf",
+      "kind": "primary_author_or_official_repository",
+      "retrieved_date": "2026-11-29"
+    },
+    {
+      "id": "S22",
+      "title": "Klipper TMC drivers/current 문서",
+      "url": "https://www.klipper3d.org/TMC_Drivers.html",
+      "kind": "primary_author_or_official_repository",
+      "retrieved_date": "2026-11-29"
+    },
+    {
+      "id": "S23",
+      "title": "CAS 본사 CI-2001A/B 제품",
+      "url": "https://www.cas.co.kr/integration/read.jsp?code=202006241bffcadd50&no=170&reqPageNo=1",
+      "kind": "primary_author_or_official_repository",
+      "retrieved_date": "2026-11-29"
+    },
+    {
+      "id": "S24",
+      "title": "AVIA 작성 HX711 데이터시트, 모듈 공급사 SparkFun 원문 호스팅",
+      "url": "https://cdn.sparkfun.com/datasheets/Sensors/ForceFlex/hx711_english.pdf",
+      "kind": "primary_author_or_official_repository",
+      "retrieved_date": "2026-11-29"
+    },
+    {
+      "id": "S25",
+      "title": "TI ADS1220 데이터시트 Rev D",
+      "url": "https://www.ti.com/lit/ds/symlink/ads1220.pdf",
+      "kind": "primary_author_or_official_repository",
+      "retrieved_date": "2026-11-29"
+    },
+    {
+      "id": "S26",
+      "title": "TI INA818",
+      "url": "https://www.ti.com/product/INA818",
+      "kind": "primary_author_or_official_repository",
+      "retrieved_date": "2026-11-29"
+    },
+    {
+      "id": "S27",
+      "title": "TI: INA의 common-mode 변환 원리",
+      "url": "https://www.ti.com/document-viewer/lit/html/SSZT428/GUID-DC14DBE8-FFBE-4F98-ACA3-C9141EDEF962",
+      "kind": "primary_author_or_official_repository",
+      "retrieved_date": "2026-11-29"
+    },
+    {
+      "id": "S28",
+      "title": "BTT 공식 V3.0 사용자 설명서",
+      "url": "https://github.com/bigtreetech/BIGTREETECH-SKR-mini-E3/blob/d7fd822006628143222d1c3c8cdea85ffee29e66/hardware/BTT%20SKR%20MINI%20E3%20V3.0/Hardware/BTT%20SKR%20MINI%20E3%20V3.0%20user%20manual.pdf",
+      "kind": "primary_author_or_official_repository",
+      "retrieved_date": "2026-11-29"
+    }
+  ],
+  "memory_provenance": {
+    "used_to_locate_source_only": true,
+    "primary_sources_reverified": true,
+    "entries": [
+      {
+        "file": "MEMORY.md",
+        "lines": "713-727",
+        "note": "Recovered CAS SBA catalog link and earlier excitation concern."
+      },
+      {
+        "file": "rollout_summaries/2026-10-29T16-02-17-3U6Z-hackaday_tensile_tester_and_aliexpress_access_diagnosis.md",
+        "lines": "20-24",
+        "note": "Located earlier SBA excitation caution; not treated as current hardware evidence."
+      }
+    ],
+    "rollout_id": "01a18865-d5df-71a2-b540-c5598f9da5a9"
+  }
+}

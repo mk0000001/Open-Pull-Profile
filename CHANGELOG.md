@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.0-single3030-iso-review — 2026-11-29
+
+- Replace the Ender conversion with one owned700mm3030 mounting base, independently specified steel reaction spine and a new220mm MGN12 guide with80mm evaluated travel. Keep prior revisions frozen.
+- Save56 named shapes in FreeCAD and STEP, full-size specimen layout reference, supplier dimension provenance and explicit unresolved manufacturing connections.
+- Add test-first physics, a real assembled beam finite-element solver, offline fail-closed guard model and geometry tests. Record50 passing project tests separately from physical commissioning.
+- Run exact BRep intersection checks at0/20/40/60/80mm, fix three unintended clashes and enforce15mm screw-front clearance. Retain explicit thread-minor-diameter envelope intersections.
+- Run AgentsCAD DFAM on six nonprimary-load printed parts; all have zero actionable overhangs. Record actual coarse/fine3D grip FEA and its limitations without turning a screening calculation into a load rating.
+- Require ISO527 method review, force and extension verification, conditioning and AM reporting. Purchased BOM preserves mandatory unknown prices; the600k/<800k target is not a confirmed all-in quote.
+
 ## 0.4.0-engineering-feasibility — 2026-10-25
 
 - Compare UTM V2 and MT02 source BOM, actual demonstrated load, drawing conflicts and domestic/direct manufacturer prices.

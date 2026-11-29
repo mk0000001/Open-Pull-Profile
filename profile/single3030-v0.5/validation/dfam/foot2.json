@@ -1,0 +1,733 @@
+{
+  "source": "foot2.step",
+  "rotation_deg": {
+    "rx": 0.0,
+    "ry": 0.0
+  },
+  "build_direction": "+Z",
+  "overhang_threshold_deg": 45.0,
+  "part": {
+    "bbox_mm": [
+      60.0,
+      160.0,
+      42.0
+    ],
+    "center_of_mass": [
+      600.0,
+      -0.0,
+      -16.783
+    ],
+    "volume_mm3": 143429.801,
+    "n_faces": 16,
+    "valid": true
+  },
+  "features": [
+    {
+      "id": 0,
+      "surface_type": "Planar",
+      "area_mm2": 2400.0,
+      "centroid": [
+        570.0,
+        0.0,
+        -16.8
+      ],
+      "radius_of_gyration_mm": 42.216,
+      "elongation_index": 1.026,
+      "normal": [
+        -1.0,
+        -0.0,
+        0.0
+      ],
+      "tilt_about_x_deg": -0.0,
+      "tilt_about_y_deg": -90.0
+    },
+    {
+      "id": 1,
+      "surface_type": "Planar",
+      "area_mm2": 720.0,
+      "centroid": [
+        600.0,
+        -80.0,
+        -21.0
+      ],
+      "radius_of_gyration_mm": 17.321,
+      "elongation_index": 1.02,
+      "normal": [
+        0.0,
+        -1.0,
+        -0.0
+      ],
+      "tilt_about_x_deg": -90.0,
+      "tilt_about_y_deg": 180.0
+    },
+    {
+      "id": 2,
+      "surface_type": "Planar",
+      "area_mm2": 9552.483,
+      "centroid": [
+        600.0,
+        0.0,
+        -27.0
+      ],
+      "radius_of_gyration_mm": 46.14,
+      "elongation_index": 1.068,
+      "normal": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "tilt_about_x_deg": -180.0,
+      "tilt_about_y_deg": -180.0
+    },
+    {
+      "id": 3,
+      "surface_type": "Planar",
+      "area_mm2": 720.0,
+      "centroid": [
+        600.0,
+        80.0,
+        -21.0
+      ],
+      "radius_of_gyration_mm": 17.321,
+      "elongation_index": 1.02,
+      "normal": [
+        -0.0,
+        1.0,
+        0.0
+      ],
+      "tilt_about_x_deg": 90.0,
+      "tilt_about_y_deg": -0.0
+    },
+    {
+      "id": 4,
+      "surface_type": "Planar",
+      "area_mm2": 3378.242,
+      "centroid": [
+        600.0,
+        51.626,
+        -15.0
+      ],
+      "radius_of_gyration_mm": 17.381,
+      "elongation_index": 1.376,
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "tilt_about_x_deg": 0.0,
+      "tilt_about_y_deg": 0.0
+    },
+    {
+      "id": 5,
+      "surface_type": "Planar",
+      "area_mm2": 1800.0,
+      "centroid": [
+        600.0,
+        23.3,
+        -0.0
+      ],
+      "radius_of_gyration_mm": 17.321,
+      "elongation_index": 1.118,
+      "normal": [
+        -0.0,
+        1.0,
+        0.0
+      ],
+      "tilt_about_x_deg": 90.0,
+      "tilt_about_y_deg": -0.0
+    },
+    {
+      "id": 6,
+      "surface_type": "Planar",
+      "area_mm2": 480.0,
+      "centroid": [
+        600.0,
+        19.3,
+        15.0
+      ],
+      "radius_of_gyration_mm": 17.321,
+      "elongation_index": 1.009,
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "tilt_about_x_deg": 0.0,
+      "tilt_about_y_deg": 0.0
+    },
+    {
+      "id": 7,
+      "surface_type": "Planar",
+      "area_mm2": 1800.0,
+      "centroid": [
+        600.0,
+        15.3,
+        -0.0
+      ],
+      "radius_of_gyration_mm": 17.321,
+      "elongation_index": 1.118,
+      "normal": [
+        0.0,
+        -1.0,
+        -0.0
+      ],
+      "tilt_about_x_deg": -90.0,
+      "tilt_about_y_deg": 180.0
+    },
+    {
+      "id": 8,
+      "surface_type": "Planar",
+      "area_mm2": 1836.0,
+      "centroid": [
+        600.0,
+        -0.0,
+        -15.0
+      ],
+      "radius_of_gyration_mm": 17.321,
+      "elongation_index": 1.123,
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "tilt_about_x_deg": 0.0,
+      "tilt_about_y_deg": 0.0
+    },
+    {
+      "id": 9,
+      "surface_type": "Planar",
+      "area_mm2": 1800.0,
+      "centroid": [
+        600.0,
+        -15.3,
+        -0.0
+      ],
+      "radius_of_gyration_mm": 17.321,
+      "elongation_index": 1.118,
+      "normal": [
+        -0.0,
+        1.0,
+        0.0
+      ],
+      "tilt_about_x_deg": 90.0,
+      "tilt_about_y_deg": -0.0
+    },
+    {
+      "id": 10,
+      "surface_type": "Planar",
+      "area_mm2": 480.0,
+      "centroid": [
+        600.0,
+        -19.3,
+        15.0
+      ],
+      "radius_of_gyration_mm": 17.321,
+      "elongation_index": 1.009,
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "tilt_about_x_deg": 0.0,
+      "tilt_about_y_deg": 0.0
+    },
+    {
+      "id": 11,
+      "surface_type": "Planar",
+      "area_mm2": 1800.0,
+      "centroid": [
+        600.0,
+        -23.3,
+        -0.0
+      ],
+      "radius_of_gyration_mm": 17.321,
+      "elongation_index": 1.118,
+      "normal": [
+        0.0,
+        -1.0,
+        -0.0
+      ],
+      "tilt_about_x_deg": -90.0,
+      "tilt_about_y_deg": 180.0
+    },
+    {
+      "id": 12,
+      "surface_type": "Planar",
+      "area_mm2": 3378.242,
+      "centroid": [
+        600.0,
+        -51.626,
+        -15.0
+      ],
+      "radius_of_gyration_mm": 17.381,
+      "elongation_index": 1.376,
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "tilt_about_x_deg": 0.0,
+      "tilt_about_y_deg": 0.0
+    },
+    {
+      "id": 13,
+      "surface_type": "Planar",
+      "area_mm2": 2400.0,
+      "centroid": [
+        630.0,
+        0.0,
+        -16.8
+      ],
+      "radius_of_gyration_mm": 42.216,
+      "elongation_index": 1.026,
+      "normal": [
+        1.0,
+        0.0,
+        -0.0
+      ],
+      "tilt_about_x_deg": 180.0,
+      "tilt_about_y_deg": 90.0
+    },
+    {
+      "id": 14,
+      "surface_type": "Cylinder",
+      "area_mm2": 207.345,
+      "centroid": [
+        600.0,
+        -55.0,
+        -21.0
+      ],
+      "radius_of_gyration_mm": 3.973,
+      "elongation_index": 1.0,
+      "sampled_normal_z": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "radius_mm": 2.75,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "axis_point": [
+        600.0,
+        -55.0,
+        -28.0
+      ],
+      "concave_hole": true,
+      "axial_span": [
+        1.0,
+        13.0
+      ]
+    },
+    {
+      "id": 15,
+      "surface_type": "Cylinder",
+      "area_mm2": 207.345,
+      "centroid": [
+        600.0,
+        55.0,
+        -21.0
+      ],
+      "radius_of_gyration_mm": 3.973,
+      "elongation_index": 1.0,
+      "sampled_normal_z": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "radius_mm": 2.75,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "axis_point": [
+        600.0,
+        55.0,
+        -28.0
+      ],
+      "concave_hole": true,
+      "axial_span": [
+        1.0,
+        13.0
+      ]
+    }
+  ],
+  "links": [
+    {
+      "a": 0,
+      "b": 1,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 0,
+      "b": 2,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 0,
+      "b": 3,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 0,
+      "b": 4,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 0,
+      "b": 5,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 0,
+      "b": 6,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 0,
+      "b": 7,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 0,
+      "b": 8,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 0,
+      "b": 9,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 0,
+      "b": 10,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 0,
+      "b": 11,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 0,
+      "b": 12,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 1,
+      "b": 12,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 1,
+      "b": 13,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 2,
+      "b": 13,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 2,
+      "b": 14,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 2,
+      "b": 15,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 3,
+      "b": 13,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 4,
+      "b": 5,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 4,
+      "b": 13,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 4,
+      "b": 15,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 5,
+      "b": 6,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 5,
+      "b": 13,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 6,
+      "b": 7,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 6,
+      "b": 13,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 7,
+      "b": 8,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 7,
+      "b": 13,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 8,
+      "b": 9,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 8,
+      "b": 13,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 9,
+      "b": 10,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 9,
+      "b": 13,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 10,
+      "b": 11,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 10,
+      "b": 13,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 11,
+      "b": 12,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 11,
+      "b": 13,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 12,
+      "b": 13,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 12,
+      "b": 14,
+      "relation": "adjacent_to"
+    }
+  ],
+  "feature_hints": {
+    "14": "through_hole",
+    "15": "through_hole"
+  },
+  "overhangs": [],
+  "summary": {
+    "actionable": 0,
+    "actionable_area_mm2": 0
+  }
+}

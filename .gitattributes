@@ -7,3 +7,7 @@
 *.xlsx binary
 *.zip binary
 LICENSE -text
+# Byte-preserve signed CAD/analysis evidence and its source hashes across platforms.
+profile/single3030-v0.5/** -text
+docs/superpowers/plans/2026-11-29-single3030-iso.md -text
+docs/superpowers/specs/2026-11-29-single3030-iso-design.md -text

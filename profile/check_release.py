@@ -19,12 +19,14 @@ def files_to_hash():
     selected = [ROOT/name for name in ('VERSION','UPSTREAM.md','CHANGELOG.md','README.md','LICENSE','.gitattributes','.gitignore')]
     selected += list((ROOT/'docs/superpowers').rglob('*.md'))
     selected += [p for p in (ROOT/'profile').rglob('*') if p.is_file()
-                 and p.suffix in {'.json','.csv','.md','.py','.FCMacro','.FCStd','.step','.png','.stl','.zip'}
+                 and p.suffix in {'.json','.csv','.md','.py','.FCMacro','.FCStd','.step','.png','.stl','.zip','.yaml','.yml','.brep','.html','.txt','.msh','.npz','.vtu'}
+                 and not (p.name=='isometric.png' and ROOT/'profile/single3030-v0.5' in p.parents)
                  and not (p.suffix=='.step' and (p.parent==ROOT/'profile/build-v0.3/cad' or ROOT/'profile/study-v0.4' in p.parents))]
     selected += list((ROOT/'tests').glob('test_profile*.py'))
     selected += [ROOT/'tests/test_domestic_interfaces.py']
     selected += [ROOT/'tests/test_costdown_release.py']
     selected += [ROOT/'tests/test_study_budget.py']
+    selected += [ROOT/'tests/test_single3030_release.py']
     selected += list((ROOT/'tests').glob('test_*native.FCMacro'))
     selected += [ROOT/'tests/test_study_exchange.FCMacro']
     selected += list((ROOT/'.github/workflows').glob('profile*.yml'))
@@ -76,7 +78,9 @@ def check():
     assert costdown['assembly_ready'] is costdown['load_rating_validated'] is False
     subprocess.run([sys.executable,str(ROOT/'tests/test_costdown_release.py')],cwd=ROOT,check=True)
     study=json.loads((ROOT/'profile/study-v0.4/DESIGN_INPUTS.json').read_text(encoding='utf-8'))
-    assert current_version==study['version']=='0.4.0-engineering-feasibility'
+    assert study['version']=='0.4.0-engineering-feasibility'
+    assert current_version=='0.5.0-single3030-iso-review'
+    subprocess.run([sys.executable,str(ROOT/'tests/test_single3030_release.py')],cwd=ROOT,check=True)
     assert study['budget_target_KRW']==600000 and study['budget_strict_ceiling_KRW']==800000
     assert study['assembly_ready'] is study['ISO_conformance_established'] is study['physical_force_test_performed'] is False
     subprocess.run([sys.executable,str(ROOT/'tests/test_study_budget.py')],cwd=ROOT,check=True)

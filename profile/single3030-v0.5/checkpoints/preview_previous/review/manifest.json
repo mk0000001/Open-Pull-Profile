@@ -1,0 +1,22 @@
+{
+  "schema": "engineering-3d-modeling.review_manifest.v1",
+  "project": {
+    "name": "Single3030 ISO Tensile Tester",
+    "kind": "assembly",
+    "units": "mm"
+  },
+  "versions": {
+    "current": {
+      "source": "../source/model.py",
+      "step": null
+    },
+    "previous": null
+  },
+  "preview": {
+    "mesh_json": null,
+    "mesh_closed": true
+  },
+  "parts": [],
+  "parameters": [],
+  "refs": []
+}

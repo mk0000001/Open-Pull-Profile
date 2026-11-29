@@ -1,0 +1,359 @@
+{
+  "schema": "engineering-3d-modeling.review_manifest.v1",
+  "project": {
+    "name": "Single3030 ISO Tensile Tester",
+    "kind": "assembly",
+    "units": "mm"
+  },
+  "versions": {
+    "current": {
+      "source": "../source\\model.py",
+      "step": "../outputs\\step\\single3030-iso-tensile-tester.step"
+    },
+    "previous": null
+  },
+  "preview": {
+    "mesh_json": "cache/assembly.json",
+    "mesh_closed": true
+  },
+  "parts": [
+    {
+      "id": "base3030",
+      "label": "base3030",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "reaction_spine",
+      "label": "reaction_spine",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "left_reaction_adapter",
+      "label": "left_reaction_adapter",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "right_reaction_adapter",
+      "label": "right_reaction_adapter",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "clamp_spacer_L0",
+      "label": "clamp_spacer_L0",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "clamp_spacer_L1",
+      "label": "clamp_spacer_L1",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "clamp_spacer_L2",
+      "label": "clamp_spacer_L2",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "clamp_spacer_L3",
+      "label": "clamp_spacer_L3",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "clamp_spacer_L4",
+      "label": "clamp_spacer_L4",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "clamp_spacer_L5",
+      "label": "clamp_spacer_L5",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "clamp_spacer_L6",
+      "label": "clamp_spacer_L6",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "clamp_spacer_L7",
+      "label": "clamp_spacer_L7",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "clamp_spacer_R0",
+      "label": "clamp_spacer_R0",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "clamp_spacer_R1",
+      "label": "clamp_spacer_R1",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "clamp_spacer_R2",
+      "label": "clamp_spacer_R2",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "clamp_spacer_R3",
+      "label": "clamp_spacer_R3",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "clamp_spacer_R4",
+      "label": "clamp_spacer_R4",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "clamp_spacer_R5",
+      "label": "clamp_spacer_R5",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "clamp_spacer_R6",
+      "label": "clamp_spacer_R6",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "clamp_spacer_R7",
+      "label": "clamp_spacer_R7",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "load_cell",
+      "label": "load_cell",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "cell_anchor_stud",
+      "label": "cell_anchor_stud",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "cell_grip_stud",
+      "label": "cell_grip_stud",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "rail",
+      "label": "rail",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "block1",
+      "label": "block1",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "block2",
+      "label": "block2",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "carriage_deck",
+      "label": "carriage_deck",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "sleeve_pedestal1",
+      "label": "sleeve_pedestal1",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "sleeve_pedestal2",
+      "label": "sleeve_pedestal2",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "pull_sleeve_lower",
+      "label": "pull_sleeve_lower",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "pull_sleeve_upper",
+      "label": "pull_sleeve_upper",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "sleeve_nut_adapter",
+      "label": "sleeve_nut_adapter",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "ballscrew_nut",
+      "label": "ballscrew_nut",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "lead_screw",
+      "label": "lead_screw",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "fixed_bearing_WBK17DF",
+      "label": "fixed_bearing_WBK17DF",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "shaft_locknut",
+      "label": "shaft_locknut",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "coupler_envelope",
+      "label": "coupler_envelope",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "gear_output_shaft",
+      "label": "gear_output_shaft",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "gearbox_envelope",
+      "label": "gearbox_envelope",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "motor_gear_adapter_blank",
+      "label": "motor_gear_adapter_blank",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "motor_envelope",
+      "label": "motor_envelope",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "motor_encoder_envelope",
+      "label": "motor_encoder_envelope",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "motor_bed_blank",
+      "label": "motor_bed_blank",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "fixed_grip_lower",
+      "label": "fixed_grip_lower",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "fixed_grip_upper",
+      "label": "fixed_grip_upper",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "moving_grip_lower",
+      "label": "moving_grip_lower",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "moving_grip_upper",
+      "label": "moving_grip_upper",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "specimen_layout_REFERENCE",
+      "label": "specimen_layout_REFERENCE",
+      "visible": true,
+      "role": "reference"
+    },
+    {
+      "id": "gauge75_left_REFERENCE",
+      "label": "gauge75_left_REFERENCE",
+      "visible": true,
+      "role": "reference"
+    },
+    {
+      "id": "gauge75_right_REFERENCE",
+      "label": "gauge75_right_REFERENCE",
+      "visible": true,
+      "role": "reference"
+    },
+    {
+      "id": "foot1",
+      "label": "foot1",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "foot2",
+      "label": "foot2",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "limit1",
+      "label": "limit1",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "limit2",
+      "label": "limit2",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "electronics_case",
+      "label": "electronics_case",
+      "visible": true,
+      "role": "assembly_component"
+    },
+    {
+      "id": "electronics_lid",
+      "label": "electronics_lid",
+      "visible": true,
+      "role": "assembly_component"
+    }
+  ],
+  "parameters": [],
+  "refs": []
+}

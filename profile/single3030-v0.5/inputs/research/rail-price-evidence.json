@@ -1,0 +1,13 @@
+{
+  "source_url": "https://www.wjbearingmall.com/goods/goods_view.php?goodsNo=1000001429",
+  "artifact": "inputs/research/rail-price-evidence.json",
+  "base_price_KRW": 22300,
+  "rail220_option_sno": 5050,
+  "rail220_surcharge_KRW": 5200,
+  "block_option_sno": 5043,
+  "block_surcharge_KRW": 2100,
+  "source_observed_date": "2026-11-29",
+  "final_checkout_verified": false,
+  "VAT_verified": false,
+  "stock_verified": false
+}

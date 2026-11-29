@@ -1,0 +1,107 @@
+schema: engineering-3d-modeling.spec.v1
+project:
+  name: 'Single3030 ISO Tensile Tester'
+  kind: assembly
+  units: mm
+model:
+  selected_direction: current
+  precision: engineering
+coordinate_system:
+  units: mm
+  origin:
+    id: project_origin
+    description: Left end of owned 700mm base, at centre of its 3030 section
+    point_mm: [0, 0, 0]
+  axes:
+    x:
+      vector: [1, 0, 0]
+      positive: From fixed load cell toward motor
+      negative: Toward fixed reaction end
+    y:
+      vector: [0, 1, 0]
+      positive: Across base toward electronics case
+      negative: Across base away from electronics case
+    z:
+      vector: [0, 0, 1]
+      positive: Up from base
+      negative: Down toward table
+  direction_aliases: {axial_pull: x, transverse: y, up: z}
+  component_frames: {}
+  imported_components: {}
+  source:
+    status: recorded
+    confirmed_by: designer_under_user_authorised_layout_freedom
+    notes:
+      - Force axis is parallel to X at Y0 Z172mm.
+      - Sleeve is split at Z172; case opens toward positive Z.
+lifecycle:
+  phase: draft_review
+  status: in_progress
+  note: STEP may be deferred while this project is in draft/review; export fresh STEP with scripts/export_step.py when the preview is satisfactory.
+inputs:
+  - {path: inputs/catalog_3030_face_reference_ONLY.brep, role: unverified_catalogue_section_reference, structural_credit: false}
+  - {path: inputs/research/components-dimensions.json, role: supplier_dimensions_and_explicit_gaps}
+placements:
+  base3030: {extent_x_mm: [0, 700], section_centre_yz_mm: [0, 0], role: owned_mounting_base_only}
+  reaction_spine: {extent_x_mm: [20, 670], extent_y_mm: [-10, 10], extent_z_mm: [15, 115]}
+  rail: {extent_x_mm: [380, 600], top_z_mm: 123, length_mm: 220}
+  load_cell: {extent_x_mm: [20, 128], axis_yz_mm: [0, 172], model: CAS_SBA_2t_candidate}
+  lead_screw: {extent_x_mm: [475, 731], axis_yz_mm: [0, 172], lead_mm: 5}
+features:
+  - {id: left_reaction_adapter, process: three_axis_CNC_multiple_setups, status: screening_geometry}
+  - {id: right_reaction_adapter, process: three_axis_CNC_multiple_setups, status: screening_geometry}
+  - {id: pull_sleeve_lower, process: three_axis_CNC, status: screening_geometry}
+  - {id: pull_sleeve_upper, process: three_axis_CNC, status: screening_geometry}
+  - {id: fixed_grip_lower, process: three_axis_CNC, status: clamp_capacity_unverified}
+  - {id: moving_grip_lower, process: three_axis_CNC, status: clamp_capacity_unverified}
+  - {id: foot1, process: FDM, role: gravity_support_only}
+  - {id: limit1, process: FDM, role: switch_mount_only}
+  - {id: electronics_case, process: FDM, role: enclosure_only}
+constraints:
+  formal: []
+  narrative:
+    - {id: rail, requirement: Both 45.4mm blocks remain within 220mm rail with at least10mm end allowance over0..80mm motion}
+    - {id: pull_sleeve_lower, requirement: Sleeve and grips avoid screw intrusion throughout evaluated stroke}
+    - {id: base3030, requirement: Exactly one700mm3030; no2020 or withdrawnQ2 rail}
+decisions:
+  - Unknown owned3030 has no structural rating credit. Primary reaction path is independently specified steel spine and CNC adapters.
+  - Reaction spine is650x100x20mm; material screening E200GPa nu0.3, candidate certified S355J2+N stock; strength not established on actual stock.
+  - Working design envelope10kN; sensitivity load13kN is numerical and is not a performed proof test.
+  - CAS SBA2t rating19613.3N exceeds1.3x10000N; cell rating does not establish machine capacity.
+  - Inline5to1 drive avoids unverified gearbox belt radial load; complete envelope is about1m despite700mm base.
+  - 220mm rail with two MGN12H blocks70mm apart gives84.6mm theoretical travel with10mm end allowances; working travel80mm.
+  - ISO527-1:2019 and527-2:2025 are method targets; CF applicability and printed specimen preparation require normative review. No current ISO conformity claim.
+  - Nominal170mm specimen reference is a layout aid only; current normative shoulder geometry and tolerances are not a released manufacturing master.
+  - Purchased budget target600000KRW and strict ceiling800000KRW exclude owned3030 and CNC/print costs. Mandatory unquoted items remain null.
+  - Klipper motion plus independently supervised force/heartbeat/limit/estop is design intent; offline guard is not deployed firmware.
+release_gates:
+  - Actual CAS thread depth and stud engagement
+  - Gearbox pilot, key and mounting hole dimensions
+  - Coupling bores, insertion and retention; exact screw-end drawing and manufacturing process
+  - Grip slip, contact pressure, alignment and preload validation
+  - Fastener retention and motor-bed attachment detail
+  - Actual ADC common-mode and excitation compatibility, separate guard electronics and stop-time testing
+  - Current ISO specimen tables, strain measurement, calibration, conditioning and physical commissioning
+  - Rail mounting straightness under load and unknown3030 mounting interface
+validation_targets:
+  dimensions: {}
+  clearances: {}
+  features: {}
+backend:
+  default: build123d
+  override: null
+source:
+  entrypoint: source/model.py
+outputs:
+  assembly_step: outputs/step/single3030-iso-tensile-tester.step
+  per_part_step: true
+review:
+  manifest: review/manifest.json
+  annotations: review/annotations.json
+  parameter_patch: review/parameter_patch.json
+validation:
+  report: validation/report.json
+  current_context: validation/current_context.json
+  spec_coverage: validation/spec_coverage.json
+  feature_registry: validation/feature_registry.json
+  layout_report: validation/layout_report.json

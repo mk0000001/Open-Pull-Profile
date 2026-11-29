@@ -1,0 +1,33 @@
+schema: engineering-3d-modeling.parameters.v1
+units: mm
+parameters:
+  base_length_mm:
+    value: 700
+    unit: mm
+    role: owned_base_envelope
+    ui: {editable: false}
+    validation: {affects_geometry: true}
+  spine_length_mm:
+    value: 650
+    unit: mm
+    role: independent_steel_reaction_member
+    ui: {editable: false}
+    validation: {affects_geometry: true}
+  force_axis_z_mm:
+    value: 172
+    unit: mm
+    role: common_force_axis
+    ui: {editable: false}
+    validation: {affects_geometry: true}
+  rail_length_mm:
+    value: 220
+    unit: mm
+    role: selected_standard_rail_length
+    ui: {editable: false}
+    validation: {affects_geometry: true}
+  travel_mm:
+    value: 80
+    unit: mm
+    role: evaluated_crosshead_travel
+    ui: {editable: false}
+    validation: {affects_geometry: true}

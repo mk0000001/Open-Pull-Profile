@@ -1,0 +1,149 @@
+{
+  "schema": "engineering-3d-modeling.project_consistency_audit.v1",
+  "project": "D:\\Codex\\Projects\\3D_Printer\\Open-Pull-Profile-v0.3\\profile\\single3030-v0.5",
+  "generated_at": "2026-11-29T08:17:19.472090Z",
+  "phase": {
+    "value": "draft_review",
+    "source": "spec.lifecycle.phase"
+  },
+  "mode": "strict",
+  "strictness": "strict",
+  "status": "fail",
+  "checks": [
+    {
+      "check": "lifecycle-phase",
+      "status": "pass",
+      "phase": "draft_review",
+      "source": "spec.lifecycle.phase"
+    },
+    {
+      "check": "manifest-current-source",
+      "status": "pass",
+      "path": "source\\model.py"
+    },
+    {
+      "check": "step-files-present",
+      "status": "pass",
+      "count": 1
+    },
+    {
+      "check": "preview-mesh-json",
+      "status": "pass",
+      "path": "review\\cache\\assembly.json"
+    },
+    {
+      "check": "preview-mesh-provenance",
+      "status": "pass",
+      "path": "review\\cache\\assembly.json"
+    },
+    {
+      "check": "validation-report-generated-at",
+      "status": "pass",
+      "generated_at": "2026-11-29T08:16:13.802626Z"
+    },
+    {
+      "check": "validation-report-phase",
+      "status": "pass",
+      "phase": "draft_review"
+    },
+    {
+      "check": "validation-report-hash:source",
+      "status": "pass"
+    },
+    {
+      "check": "validation-report-hash:parameters",
+      "status": "pass"
+    },
+    {
+      "check": "validation-report-hash:manifest",
+      "status": "pass"
+    },
+    {
+      "check": "validation-report-hash:step_manifest",
+      "status": "pass"
+    },
+    {
+      "check": "validation-report-hash:mesh",
+      "status": "pass"
+    },
+    {
+      "check": "validation-report-hash:step",
+      "status": "pass"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "code": "validation_report_stale_parameter_value",
+      "message": "validation/report.json records a current parameter value that differs from parameters.yaml",
+      "details": {
+        "parameter_id": "spine_length_mm",
+        "report_path": "review_preview.mesh.part_face_counts.reaction_spine",
+        "report_value": 4328,
+        "parameters_yaml_value": 650
+      }
+    },
+    {
+      "severity": "warning",
+      "code": "brief_stale_parameter_value",
+      "message": "brief.md appears to mention an old parameter value",
+      "details": {
+        "parameter_id": "spine_length_mm",
+        "line": 3,
+        "brief_values": [
+          700.0,
+          3030.0,
+          220.0,
+          12.0,
+          80.0
+        ],
+        "parameters_yaml_value": 650,
+        "text": "One owned 700mm3030 base carries a horizontal tensile-test layout. A separate steel spine and self-machined adapters provide the intended primary reaction path. The selected short guide is a220mm MGN12 rail with two long blocks and80mm evaluated stroke."
+      }
+    }
+  ],
+  "errors": [
+    {
+      "severity": "error",
+      "code": "validation_report_stale_parameter_value",
+      "message": "validation/report.json records a current parameter value that differs from parameters.yaml",
+      "details": {
+        "parameter_id": "spine_length_mm",
+        "report_path": "review_preview.mesh.part_face_counts.reaction_spine",
+        "report_value": 4328,
+        "parameters_yaml_value": 650
+      }
+    }
+  ],
+  "warnings": [
+    {
+      "severity": "warning",
+      "code": "brief_stale_parameter_value",
+      "message": "brief.md appears to mention an old parameter value",
+      "details": {
+        "parameter_id": "spine_length_mm",
+        "line": 3,
+        "brief_values": [
+          700.0,
+          3030.0,
+          220.0,
+          12.0,
+          80.0
+        ],
+        "parameters_yaml_value": 650,
+        "text": "One owned 700mm3030 base carries a horizontal tensile-test layout. A separate steel spine and self-machined adapters provide the intended primary reaction path. The selected short guide is a220mm MGN12 rail with two long blocks and80mm evaluated stroke."
+      }
+    }
+  ],
+  "summary": {
+    "status_line": "fail: 1 error(s), 1 warning(s)",
+    "phase": "draft_review",
+    "strictness": "strict",
+    "top_errors": [
+      "validation/report.json records a current parameter value that differs from parameters.yaml"
+    ],
+    "top_warnings": [
+      "brief.md appears to mention an old parameter value"
+    ]
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "source": "electronics_lid.step",
+  "rotation_deg": {
+    "rx": 0.0,
+    "ry": 0.0
+  },
+  "build_direction": "+Z",
+  "overhang_threshold_deg": 45.0,
+  "part": {
+    "bbox_mm": [
+      160.0,
+      110.0,
+      3.0
+    ],
+    "center_of_mass": [
+      180.0,
+      135.0,
+      36.5
+    ],
+    "volume_mm3": 52800.0,
+    "n_faces": 6,
+    "valid": true
+  },
+  "features": [
+    {
+      "id": 0,
+      "surface_type": "Planar",
+      "area_mm2": 330.0,
+      "centroid": [
+        100.0,
+        135.0,
+        36.5
+      ],
+      "radius_of_gyration_mm": 31.754,
+      "elongation_index": 1.0,
+      "normal": [
+        -1.0,
+        -0.0,
+        0.0
+      ],
+      "tilt_about_x_deg": -0.0,
+      "tilt_about_y_deg": -90.0
+    },
+    {
+      "id": 1,
+      "surface_type": "Planar",
+      "area_mm2": 330.0,
+      "centroid": [
+        260.0,
+        135.0,
+        36.5
+      ],
+      "radius_of_gyration_mm": 31.754,
+      "elongation_index": 1.0,
+      "normal": [
+        1.0,
+        0.0,
+        -0.0
+      ],
+      "tilt_about_x_deg": 180.0,
+      "tilt_about_y_deg": 90.0
+    },
+    {
+      "id": 2,
+      "surface_type": "Planar",
+      "area_mm2": 480.0,
+      "centroid": [
+        180.0,
+        80.0,
+        36.5
+      ],
+      "radius_of_gyration_mm": 46.188,
+      "elongation_index": 1.0,
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "tilt_about_x_deg": -90.0,
+      "tilt_about_y_deg": -180.0
+    },
+    {
+      "id": 3,
+      "surface_type": "Planar",
+      "area_mm2": 480.0,
+      "centroid": [
+        180.0,
+        190.0,
+        36.5
+      ],
+      "radius_of_gyration_mm": 46.188,
+      "elongation_index": 1.0,
+      "normal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "tilt_about_x_deg": 90.0,
+      "tilt_about_y_deg": 0.0
+    },
+    {
+      "id": 4,
+      "surface_type": "Planar",
+      "area_mm2": 17600.0,
+      "centroid": [
+        180.0,
+        135.0,
+        35.0
+      ],
+      "radius_of_gyration_mm": 46.188,
+      "elongation_index": 1.214,
+      "normal": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "tilt_about_x_deg": -180.0,
+      "tilt_about_y_deg": -180.0
+    },
+    {
+      "id": 5,
+      "surface_type": "Planar",
+      "area_mm2": 17600.0,
+      "centroid": [
+        180.0,
+        135.0,
+        38.0
+      ],
+      "radius_of_gyration_mm": 46.188,
+      "elongation_index": 1.214,
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "tilt_about_x_deg": 0.0,
+      "tilt_about_y_deg": 0.0
+    }
+  ],
+  "links": [
+    {
+      "a": 0,
+      "b": 2,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 0,
+      "b": 3,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 0,
+      "b": 4,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 0,
+      "b": 5,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 1,
+      "b": 4,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 1,
+      "b": 5,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 2,
+      "b": 4,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 2,
+      "b": 5,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "relation": "adjacent_to"
+    },
+    {
+      "a": 3,
+      "b": 5,
+      "relation": "adjacent_to"
+    }
+  ],
+  "feature_hints": {},
+  "overhangs": [],
+  "summary": {
+    "actionable": 0,
+    "actionable_area_mm2": 0
+  }
+}
