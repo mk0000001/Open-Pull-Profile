@@ -1,0 +1,96 @@
+{
+  "date": "2026-11-29",
+  "scope": "Analytical structural and 3-axis CNC DFM screen; no FEA, no hardware or CAD modifications",
+  "verdict": "Latest requirement adds ISO testing and a 10 kN structural envelope. Recommend studying an independent upright steel spine and double-sided metal end adapters; owned 3030 provides positioning/support only. No ISO compliance or force rating is established. Preserve original 2 kN bare/composite comparisons as reference, not current recommendations.",
+  "requirements": {"original_comparison_load_N": 2000, "current_structural_envelope_N":10000,"sensitivity_load_N":13000,"ISO_testing_required":true,"ISO_compliance_verified_by_this_screen":false,"ambient_C": 23, "owned_spine_mm": [30, 30, 700], "orientation":"horizontal owned 3030 with independent upright steel plate above, short guide on upper steel edge, coaxial screw/specimen force intended", "optional_2020_length_mm": 200, "prefer_no_2020":true, "preferred_budget_KRW": 600000, "max_budget_KRW": 800000, "printing_cost_excluded": true, "owned_spine_and_rail_cost_KRW":0, "direct_CNC_parts_and_material_machining_cost_excluded_from_parts_total":true, "CNC_material_machining_separate_list_required":true},
+  "owned_section_identity_confirmed": false,
+  "reference_section": {
+    "path": "FilamentTester_B80/revision_R2/fea/LCF8_3030_vector_section.json",
+    "scope": "Drawing-derived approximate vector geometry; not manufacturer CAD and not identified as user's owned profile",
+    "sha256": "E8C2F7A80BDDBCF930AEA2270350E07090A00F46882456CCD88252AB5345F796",
+    "A_mm2": 297.35356082731823,
+    "Ix_mm4": 26228.337896813075,
+    "Iy_mm4": 26229.33921144968,
+    "c_mm": 15,
+    "same_json_catalog_Ix_mm4": 28600,
+    "same_json_catalog_Iy_mm4": 28500,
+    "same_json_Ix_error_percent": -8.292524836317922,
+    "brep_path": "FilamentTester_B80/revision_R2/fea/LCF8_3030_drawing_face.brep",
+    "brep_sha256": "7ED49C3FB49149AE382B4F7E6353BFC437EE6937B1B32CDD6CC9EC154E2988B0",
+    "brep_kernel_recomputed": false
+  },
+  "material_model": {"reference_E_MPa": 69000, "E_sensitivity_MPa": [65000, 72000], "sensitivity_range_is_vendor_guarantee": false, "actual_alloy_and_temper_unknown": true, "yield_strength_assigned": false},
+  "catalog_examples": {"family": "MISUMI European economy 3030", "material": "6063-T5", "I_light_mm4": 16700, "I_standard_mm4": [28500, 28600], "I_heavy_mm4": 33500, "is_bound_on_all_3030_profiles": false, "assembled_effective_I_mm4": null},
+  "load_path": {"e_range_mm": [20, 100], "h_range_mm": [150, 500], "h_definition": "Longitudinal distance between fixed grip reaction transfer center and screw fixed-bearing reaction transfer center, not total spine length or rail block spacing; horizontal spine orientation", "ideal_member_forces": {"compression_N": "F", "bending_Nmm": "F*e"}, "idealization": "Rigid end arms, constant prismatic member, no joint slip, linear Euler-Bernoulli beam. Remove rigid motion using end chord. Rail stiffness not credited."},
+  "formulas": {"moment_Nmm": "F*e", "nominal_max_compression_MPa": "F/A + F*e*c/I", "curvature_per_mm": "F*e/(E*I)", "relative_end_rotation_rad": "F*e*h/(E*I)", "gap_bending_mm": "F*e^2*h/(E*I)", "gap_axial_mm": "F*h/(E*A)", "chord_bow_mm": "F*e*h^2/(8*E*I)", "strain_energy_Nmm": "F^2*h/(2*E*A) + F^2*e^2*h/(2*E*I)", "rail_moment_reaction_N": "F*d/b, where d is screw-to-specimen offset and b is block spacing"},
+  "baseline_results": [
+    {"e_mm":20,"h_mm":150,"M_Nmm":40000,"sigma_nom_MPa":29.60,"gap_bending_mm":0.0663,"gap_axial_mm":0.0146,"chord_bow_mm":0.0622,"relative_rotation_deg":0.190},
+    {"e_mm":20,"h_mm":300,"M_Nmm":40000,"sigma_nom_MPa":29.60,"gap_bending_mm":0.1326,"gap_axial_mm":0.0292,"chord_bow_mm":0.2487,"relative_rotation_deg":0.380},
+    {"e_mm":20,"h_mm":500,"M_Nmm":40000,"sigma_nom_MPa":29.60,"gap_bending_mm":0.2210,"gap_axial_mm":0.0487,"chord_bow_mm":0.6907,"relative_rotation_deg":0.633},
+    {"e_mm":40,"h_mm":150,"M_Nmm":80000,"sigma_nom_MPa":52.48,"gap_bending_mm":0.2652,"gap_axial_mm":0.0146,"chord_bow_mm":0.1243,"relative_rotation_deg":0.380},
+    {"e_mm":40,"h_mm":300,"M_Nmm":80000,"sigma_nom_MPa":52.48,"gap_bending_mm":0.5305,"gap_axial_mm":0.0292,"chord_bow_mm":0.4973,"relative_rotation_deg":0.760},
+    {"e_mm":40,"h_mm":500,"M_Nmm":80000,"sigma_nom_MPa":52.48,"gap_bending_mm":0.8841,"gap_axial_mm":0.0487,"chord_bow_mm":1.3814,"relative_rotation_deg":1.266},
+    {"e_mm":60,"h_mm":150,"M_Nmm":120000,"sigma_nom_MPa":75.35,"gap_bending_mm":0.5968,"gap_axial_mm":0.0146,"chord_bow_mm":0.1865,"relative_rotation_deg":0.570},
+    {"e_mm":60,"h_mm":300,"M_Nmm":120000,"sigma_nom_MPa":75.35,"gap_bending_mm":1.1935,"gap_axial_mm":0.0292,"chord_bow_mm":0.7460,"relative_rotation_deg":1.140},
+    {"e_mm":60,"h_mm":500,"M_Nmm":120000,"sigma_nom_MPa":75.35,"gap_bending_mm":1.9892,"gap_axial_mm":0.0487,"chord_bow_mm":2.0721,"relative_rotation_deg":1.900},
+    {"e_mm":100,"h_mm":150,"M_Nmm":200000,"sigma_nom_MPa":121.11,"gap_bending_mm":1.6577,"gap_axial_mm":0.0146,"chord_bow_mm":0.3108,"relative_rotation_deg":0.950},
+    {"e_mm":100,"h_mm":300,"M_Nmm":200000,"sigma_nom_MPa":121.11,"gap_bending_mm":3.3154,"gap_axial_mm":0.0292,"chord_bow_mm":1.2433,"relative_rotation_deg":1.900},
+    {"e_mm":100,"h_mm":500,"M_Nmm":200000,"sigma_nom_MPa":121.11,"gap_bending_mm":5.5256,"gap_axial_mm":0.0487,"chord_bow_mm":3.4535,"relative_rotation_deg":3.166}
+  ],
+  "illustrative_stiffness_targets": {"e_mm":40,"h_mm":300,"E_MPa":69000,"chord_bow_target_mm":0.05,"I_required_for_bow_mm4":260869.5652,"gap_bending_target_mm":0.1,"I_required_for_gap_mm4":139130.4348,"targets_are_q2_rail_specifications":false},
+  "rail_local_example": {"e_mm":40,"curvature_per_mm":0.00004420487087,"block_span_mm":60,"tangent_angle_change_deg":0.152,"local_chord_bow_mm":0.0199,"rail_model_confirmed":false,"allowable_error_assigned":false},
+  "archived_2kN_topologies": [
+    {"id": "A", "name": "Minimal-eccentricity single 3030 with short metal saddles", "status": "Conditional study only; 2 kN approval not established", "load_bearing_long_members": ["owned 3030 only"], "key_constraints": ["Verify physical e and h with actual CAS cell, rail, grip and stroke", "Do not assume e20/h150 is geometrically feasible", "Verify slot lips, T-nut pullout, saddle couple and preload", "Keep screw and specimen force aligned or calculate guide moment", "Independent strain measurement needed if accurate specimen strain is required"]},
+    {"id": "B", "name": "Upper-face steel long plate and load-introduction collars on reused 3030", "status": "Minimal-addition candidate for further verification; full composite performance and 2 kN rating unproven", "load_bearing_long_members": ["owned 3030", "added steel plate 30 x 10 or 12 x approximately 500 mm"], "additional_metal_is_primary_structure": true, "steel_E_MPa_assumed":200000, "full_composite_requires_no_relative_slip":true, "plate_length_condition":"plate length must exceed h plus both load-introduction development lengths; 500 mm plate not automatically adequate for h500", "section_formulas":{"EA_sum":"Ea*Aa + Es*As","elastic_NA":"Es*As*ys/EA_sum","EI_full":"Ea*Ia + Es*Is + (Ea*Aa*Es*As/EA_sum)*ys^2","EI_noncomposite":"Ea*Ia + Es*Is"}, "noncomposite_comparison_assumptions":"Common transverse curvature enforced, axial slip permitted, axial load assigned to aluminum spine, no axial-couple or shifted-neutral-axis credit. Not guaranteed for arbitrary bolting. Without validated connection, credit zero plate stiffness and use bare spine.", "plate_examples":[
+      {"width_mm":30,"thickness_mm":10,"steel_center_y_mm":20,"elastic_NA_y_mm":14.90361169,"EI_full_Nmm2":8425421283.29,"EI_noncomposite_Nmm2":2309755314.88,"h_mm":300,"force_height_from_original_3030_center_mm":40,"e_eff_full_mm":25.09638831,"full_gap_bending_mm":0.04485203,"full_gap_axial_mm":0.00745181,"full_chord_bow_mm":0.06701964,"noncomposite_gap_bending_mm":0.41562844,"noncomposite_gap_axial_mm":0.02924348,"noncomposite_chord_bow_mm":0.38965166,"full_steel_axial_force_abs_N":3312.00,"raised_stack":{"force_height_mm":50,"full_total_gap_mm":0.09516895,"full_chord_bow_mm":0.09372454,"full_steel_axial_force_abs_N":4037.86}},
+      {"width_mm":30,"thickness_mm":12,"steel_center_y_mm":21,"elastic_NA_y_mm":16.34287248,"EI_full_Nmm2":9715332126.09,"EI_noncomposite_Nmm2":2673755314.88,"h_mm":300,"force_height_from_original_3030_center_mm":40,"e_eff_full_mm":23.65712752,"full_gap_bending_mm":0.03456349,"full_gap_axial_mm":0.00648527,"full_chord_bow_mm":0.05478818,"noncomposite_gap_bending_mm":0.35904557,"noncomposite_gap_axial_mm":0.02924348,"noncomposite_chord_bow_mm":0.33660522,"full_steel_axial_force_abs_N":3189.46,"raised_stack":{"force_height_mm":52,"full_total_gap_mm":0.08500635,"full_chord_bow_mm":0.08257930,"full_steel_axial_force_abs_N":4017.79}}
+    ],"key_constraints":["Actual steel grade/yield not assigned","Recompute force-axis height after rail/plate installation","Do not credit rail bolts alone with composite action","End collars must introduce approximately 3.2-4.1 kN steel axial load in stated scenarios","Verify slot lips, collar moment/prying, friction or shear keys, preload and net section around holes","CNC materials and machining kept in separate list from purchased-parts budget"]}
+  ],
+  "active_topology": {
+    "name":"Independent upright steel spine with double-sided end adapters",
+    "recommended_CAD_starting_section_mm":{"length_X":500,"thickness_Y":20,"height_Z":70},
+    "alternate_thickness_Y_mm":16,
+    "owned_3030_is_primary_reaction_member":false,
+    "steel_3030_composite_action_credited":false,
+    "load_path":"fixed grip adapter -> steel spine -> screw fixed-bearing adapter -> screw; owned 3030 for positioning/support only",
+    "model":{"steel_E_MPa_assumed":200000,"steel_grade_and_yield_unassigned":true,"force_axis_height_from_steel_centroid_mm":70,"force_axis_height_above_plate_top_mm":35,"force_axis_thickness_offset_mm":0,"reaction_span_mm":[300,400],"solid_section_no_holes":true,"rigid_end_adapters":true,"joint_and_guide_compliance_excluded":true},
+    "section_data":[{"thickness_mm":16,"height_mm":70,"A_mm2":1120,"strong_I_mm4":457333.3333,"weak_I_mm4":23893.3333},{"thickness_mm":20,"height_mm":70,"A_mm2":1400,"strong_I_mm4":571666.6667,"weak_I_mm4":46666.6667}],
+    "member_results":[
+      {"F_N":10000,"thickness_mm":16,"h_mm":300,"nominal_stress_MPa":62.5,"gap_bending_mm":0.16071429,"gap_axial_mm":0.01339286,"gap_total_mm":0.17410714,"chord_bow_mm":0.08609694,"relative_rotation_deg":0.13154643},
+      {"F_N":10000,"thickness_mm":16,"h_mm":400,"nominal_stress_MPa":62.5,"gap_bending_mm":0.21428571,"gap_axial_mm":0.01785714,"gap_total_mm":0.23214286,"chord_bow_mm":0.15306122,"relative_rotation_deg":0.17539524},
+      {"F_N":10000,"thickness_mm":20,"h_mm":300,"nominal_stress_MPa":50,"gap_bending_mm":0.12857143,"gap_axial_mm":0.01071429,"gap_total_mm":0.13928571,"chord_bow_mm":0.06887755,"relative_rotation_deg":0.10523715},
+      {"F_N":10000,"thickness_mm":20,"h_mm":400,"nominal_stress_MPa":50,"gap_bending_mm":0.17142857,"gap_axial_mm":0.01428571,"gap_total_mm":0.18571429,"chord_bow_mm":0.12244898,"relative_rotation_deg":0.14031619},
+      {"F_N":13000,"thickness_mm":16,"h_mm":300,"nominal_stress_MPa":81.25,"gap_bending_mm":0.20892857,"gap_axial_mm":0.01741071,"gap_total_mm":0.22633929,"chord_bow_mm":0.11192602,"relative_rotation_deg":0.17101036},
+      {"F_N":13000,"thickness_mm":16,"h_mm":400,"nominal_stress_MPa":81.25,"gap_bending_mm":0.27857143,"gap_axial_mm":0.02321429,"gap_total_mm":0.30178571,"chord_bow_mm":0.19897959,"relative_rotation_deg":0.22801382},
+      {"F_N":13000,"thickness_mm":20,"h_mm":300,"nominal_stress_MPa":65,"gap_bending_mm":0.16714286,"gap_axial_mm":0.01392857,"gap_total_mm":0.18107143,"chord_bow_mm":0.08954082,"relative_rotation_deg":0.13680829},
+      {"F_N":13000,"thickness_mm":20,"h_mm":400,"nominal_stress_MPa":65,"gap_bending_mm":0.22285714,"gap_axial_mm":0.01857143,"gap_total_mm":0.24142857,"chord_bow_mm":0.15918367,"relative_rotation_deg":0.18241105}
+    ],
+    "local_rail_200mm_example_at_10kN":{"thickness16_chord_bow_mm":0.03826531,"thickness20_chord_bow_mm":0.03061224,"is_allowable_error_or_measurement":false},
+    "weak_axis_offset_example_at_10kN_h400":{"offset_y_mm":1,"thickness16_chord_bow_mm":0.04185268,"thickness20_chord_bow_mm":0.02142857,"scales_linearly_with_offset":true},
+    "end_load_introduction":{
+      "F_10kN_N":10000,"M_10kN_Nmm":700000,"F_sensitivity_N":13000,"M_sensitivity_Nmm":910000,
+      "couple_force_example":{"separation_a_mm":[40,50,60],"at_10kN_N":[17500,14000,11666.6667],"at_13kN_N":[22750,18200,15166.6667],"not_automatically_bolt_tension":true},
+      "boltgroup_model":{"bolt_count_each_end":4,"axes":"bolt axes Y; rectangular pattern in XZ","longitudinal_pitch_b_mm":60,"vertical_pitch_a_mm":40,"double_shear_required_for_values":true,"unthreaded_shank_in_shear_planes_required":true,"friction_preload_not_credited":true,"bolt_grade_unassigned":true},
+      "boltgroup_loads":[{"F_N":10000,"maximum_bolt_resultant_N":6577.9351,"bolt_X_component_N":5192.3077,"bolt_Z_component_N":4038.4615},{"F_N":13000,"maximum_bolt_resultant_N":8551.3157,"bolt_X_component_N":6750,"bolt_Z_component_N":5250}],
+      "bolt_average_stress_at_13kN":[{"shank_d_mm":8,"central_plate_t_mm":16,"double_shear_MPa":85.06151,"central_plate_bearing_MPa":66.80715},{"shank_d_mm":8,"central_plate_t_mm":20,"double_shear_MPa":85.06151,"central_plate_bearing_MPa":53.44572},{"shank_d_mm":10,"central_plate_t_mm":16,"double_shear_MPa":54.43937,"central_plate_bearing_MPa":53.44572},{"shank_d_mm":10,"central_plate_t_mm":20,"double_shear_MPa":54.43937,"central_plate_bearing_MPa":42.75658}],
+      "net_section_at_bolt_column_13kN":[{"plate_t_mm":16,"hole_d_mm":9,"net_A_mm2":832,"net_I_mm4":340189.3333,"nominal_stress_MPa":109.24933},{"plate_t_mm":20,"hole_d_mm":9,"net_A_mm2":1040,"net_I_mm4":425236.6667,"nominal_stress_MPa":87.39947},{"plate_t_mm":16,"hole_d_mm":11,"net_A_mm2":768,"net_I_mm4":312984,"nominal_stress_MPa":118.68947},{"plate_t_mm":20,"hole_d_mm":11,"net_A_mm2":960,"net_I_mm4":391230,"nominal_stress_MPa":94.95158}],
+      "net_section_notch_factor_included":false,
+      "layout_example":{"length_X_mm":500,"reaction_centers_X_mm":[50,450],"outer_bolt_center_edge_X_mm":20,"outer_bolt_center_edge_Z_mm":15,"edge_tearout_or_block_shear_verified":false},
+      "preferred_connection_candidate":"Double-sided metal adapters with M10 through bolts; final pattern/grade/contact/preload pending"
+    },
+    "dfm":{"setups_target":2,"setup1":"broad face normal Y: end through holes and datum","setup2":"narrow top edge normal Z: rail datum and rail taps","key_constraints":["Avoid collision between top rail tapped holes and side end through holes","Verify 500 mm CNC travel and workholding","Use split double-sided adapters rather than deep one-piece U pockets","Keep bolt wrench access after guide assembly","16 mm top width provides only 0.5 mm each side with 15 mm rail before shoulder/relief","Actual rail model and allowable mounting error pending"]},
+    "ISO_compliance_verified":false,"force_rating_verified":false,"physical_testing_performed":false
+  },
+  "dfm": {"process":"3-axis CNC","target_setups_per_part":[1,2],"geometry_measured":false,"overall_verdict":"Manufacturable direction with drawing-dependent changes; no as-is final approval","starting_guidelines":["Collar/saddle internal corner R6 or larger candidate; R3.2 for 6 mm tool is access minimum, not strength approval","Verify 500 mm plate datum flatness, available CNC travel and jigging","Prefer through holes and split collars over deep pockets or side tapping","Standard general outline tolerance +/-0.1 mm; function-specific datum tolerances after rail identification","Keep tool and bolt access after all rail/grip/loadcell assembly","Use slots for adjustment, not unverified load stops","Check actual rail chamfer against datum-corner relief","List materials/machining separately from purchased-parts budget"],"dfa_index":null,"dfa_index_reason":"No final part count or assembly time estimate"},
+  "excluded_effects": ["crossarm bending in baseline","joint rotation/slip","slot-lip pullout/local deformation","section warping/local buckling","screw/bearing/nut/loadcell/grip compliance","two-axis offsets and rail load sharing","cyclic load and rupture impact","geometric nonlinearities and second-order effects"],
+  "next_inputs": ["owned 3030 end section/manufacturer/material/temper/slot data","exact CAS model and mounting limits","exact Q2 rail and carriage model, dimensions, preload and allowable installation errors","specimen and stroke","CAD-measured specimen/screw/primary neutral axes and reaction centers","actual bolted load path and bearing thrust support"],
+  "verification": {"arithmetic_checked":true,"software_artifact_generated":false,"tdd_red_green_claimed":false,"FEA_performed":false,"physical_measurement_performed":false,"certification_claimed":false},
+  "sources": [
+    {"url":"https://sg.misumi-ec.com/vona2/detail/110310152729/","supports":"6063-T5 and named 3030 family I and mass data","checked":"2026-11-29"},
+    {"url":"https://www.hydro.com/globalassets/08-about-hydro/hydro-worldwide/austria/nenzing/datenblatter-legierungen/hydro-en-aw-6063/","supports":"6063 typical room-temperature E69GPa from Rev.4 indexed data","checked":"2026-11-29","note":"Older Rev.2 direct links returned 404"},
+    {"url":"https://www.thyssenkrupp-materials.co.uk/aluminium-6063.html","supports":"6063 typical E69.5GPa; not assumed owned temper or yield","checked":"2026-11-29"},
+    {"url":"https://www.thk.com/eu/en/products/lm_guide/selection/0009/","supports":"Low-rigidity aluminum rail base affects accuracy; define rail straightness","checked":"2026-11-29"},
+    {"url":"https://www.thk.com/jp/en/products/lm_guide/design/0002/","supports":"Rail datum corner and perpendicularity clearance principles","checked":"2026-11-29"}
+  ],
+  "memory_use":"Previous CAS candidate and former design were not treated as current confirmed hardware. Memory not used for current structural dimensions or rating."
+}

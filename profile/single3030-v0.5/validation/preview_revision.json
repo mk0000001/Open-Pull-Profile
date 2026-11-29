@@ -1,0 +1,25 @@
+{
+  "schema": "engineering-3d-modeling.preview_revision.v1",
+  "status": "available",
+  "created_at": "2026-11-29T08:03:38.141845Z",
+  "created_by": "scripts/checkpoint_preview_revision.py",
+  "reason": "Add explicit full-size specimen layout reference after failing geometry test",
+  "checkpoint": "checkpoints/preview_previous",
+  "hashes_before": {
+    "spec": "21e56bbf245df1ea231e3c987208cf55050afaed8d0d10d05079df48e255c625",
+    "parameters": "bf1d7676d4cca88a2c7e6ff27c6e08fd1a618a713a3691bad067cec43aaae070",
+    "source": "31edda83e7d2b5bca124aba9b7282fded17b22ae926e6d6dc9e545b02f47fcb2",
+    "review_manifest": "72614df40065a695bd6e530c69e7ca59142e0c104de163ae82e9e98391c15682",
+    "review_mesh": null
+  },
+  "files": [
+    "spec/current.yaml",
+    "parameters.yaml",
+    "source",
+    "review/manifest.json",
+    "review/cache",
+    "outputs/step"
+  ],
+  "missing": [],
+  "checkpoint_hash": "10f1b915df094871d7da4760d64304e3fa3a4969f1460b77bca483947e05fc79"
+}

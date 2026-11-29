@@ -1,0 +1,910 @@
+{
+  "parts": [
+    {
+      "id": "base3030",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 208146.5242329316,
+      "bbox_min_mm": [
+        0.0,
+        -15.0000001,
+        -15.0000001
+      ],
+      "bbox_max_mm": [
+        700.0000001999999,
+        15.0000001,
+        15.0000001
+      ]
+    },
+    {
+      "id": "reaction_spine",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 1284441.2623830966,
+      "bbox_min_mm": [
+        20.0,
+        -10.0,
+        15.0
+      ],
+      "bbox_max_mm": [
+        670.0,
+        10.0,
+        115.0
+      ]
+    },
+    {
+      "id": "left_reaction_adapter",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 1229988.4007377245,
+      "bbox_min_mm": [
+        -1.0103029524088924e-15,
+        -60.0,
+        15.0
+      ],
+      "bbox_max_mm": [
+        140.0,
+        60.0,
+        197.0
+      ]
+    },
+    {
+      "id": "right_reaction_adapter",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 1300077.5539603652,
+      "bbox_min_mm": [
+        550.0,
+        -60.0,
+        15.0
+      ],
+      "bbox_max_mm": [
+        698.0,
+        60.0,
+        235.0
+      ]
+    },
+    {
+      "id": "clamp_spacer_L0",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 1425.4976665663685,
+      "bbox_min_mm": [
+        39.0,
+        -15.000000000000002,
+        24.0
+      ],
+      "bbox_max_mm": [
+        61.0,
+        -9.999999999999998,
+        46.0
+      ]
+    },
+    {
+      "id": "clamp_spacer_L1",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 1425.4976665663685,
+      "bbox_min_mm": [
+        39.0,
+        -15.000000000000002,
+        84.0
+      ],
+      "bbox_max_mm": [
+        61.0,
+        -9.999999999999998,
+        106.0
+      ]
+    },
+    {
+      "id": "clamp_spacer_L2",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 1425.4976665663685,
+      "bbox_min_mm": [
+        99.0,
+        -15.000000000000002,
+        24.0
+      ],
+      "bbox_max_mm": [
+        121.0,
+        -9.999999999999998,
+        46.0
+      ]
+    },
+    {
+      "id": "clamp_spacer_L3",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 1425.4976665663685,
+      "bbox_min_mm": [
+        99.0,
+        -15.000000000000002,
+        84.0
+      ],
+      "bbox_max_mm": [
+        121.0,
+        -9.999999999999998,
+        106.0
+      ]
+    },
+    {
+      "id": "clamp_spacer_L4",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 1425.4976665663692,
+      "bbox_min_mm": [
+        579.0,
+        -15.000000000000002,
+        24.0
+      ],
+      "bbox_max_mm": [
+        601.0,
+        -9.999999999999998,
+        46.0
+      ]
+    },
+    {
+      "id": "clamp_spacer_L5",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 1425.497666566369,
+      "bbox_min_mm": [
+        579.0,
+        -15.000000000000002,
+        84.0
+      ],
+      "bbox_max_mm": [
+        601.0,
+        -9.999999999999998,
+        106.0
+      ]
+    },
+    {
+      "id": "clamp_spacer_L6",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 1425.4976665663692,
+      "bbox_min_mm": [
+        639.0,
+        -15.000000000000002,
+        24.0
+      ],
+      "bbox_max_mm": [
+        661.0,
+        -9.999999999999998,
+        46.0
+      ]
+    },
+    {
+      "id": "clamp_spacer_L7",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 1425.497666566369,
+      "bbox_min_mm": [
+        639.0,
+        -15.000000000000002,
+        84.0
+      ],
+      "bbox_max_mm": [
+        661.0,
+        -9.999999999999998,
+        106.0
+      ]
+    },
+    {
+      "id": "clamp_spacer_R0",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 1425.4976665663685,
+      "bbox_min_mm": [
+        39.0,
+        9.999999999999998,
+        24.0
+      ],
+      "bbox_max_mm": [
+        61.0,
+        15.000000000000002,
+        46.0
+      ]
+    },
+    {
+      "id": "clamp_spacer_R1",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 1425.4976665663685,
+      "bbox_min_mm": [
+        39.0,
+        9.999999999999998,
+        84.0
+      ],
+      "bbox_max_mm": [
+        61.0,
+        15.000000000000002,
+        106.0
+      ]
+    },
+    {
+      "id": "clamp_spacer_R2",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 1425.4976665663685,
+      "bbox_min_mm": [
+        99.0,
+        9.999999999999998,
+        24.0
+      ],
+      "bbox_max_mm": [
+        121.0,
+        15.000000000000002,
+        46.0
+      ]
+    },
+    {
+      "id": "clamp_spacer_R3",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 1425.4976665663685,
+      "bbox_min_mm": [
+        99.0,
+        9.999999999999998,
+        84.0
+      ],
+      "bbox_max_mm": [
+        121.0,
+        15.000000000000002,
+        106.0
+      ]
+    },
+    {
+      "id": "clamp_spacer_R4",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 1425.4976665663692,
+      "bbox_min_mm": [
+        579.0,
+        9.999999999999998,
+        24.0
+      ],
+      "bbox_max_mm": [
+        601.0,
+        15.000000000000002,
+        46.0
+      ]
+    },
+    {
+      "id": "clamp_spacer_R5",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 1425.497666566369,
+      "bbox_min_mm": [
+        579.0,
+        9.999999999999998,
+        84.0
+      ],
+      "bbox_max_mm": [
+        601.0,
+        15.000000000000002,
+        106.0
+      ]
+    },
+    {
+      "id": "clamp_spacer_R6",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 1425.4976665663692,
+      "bbox_min_mm": [
+        639.0,
+        9.999999999999998,
+        24.0
+      ],
+      "bbox_max_mm": [
+        661.0,
+        15.000000000000002,
+        46.0
+      ]
+    },
+    {
+      "id": "clamp_spacer_R7",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 1425.497666566369,
+      "bbox_min_mm": [
+        639.0,
+        9.999999999999998,
+        84.0
+      ],
+      "bbox_max_mm": [
+        661.0,
+        15.000000000000002,
+        106.0
+      ]
+    },
+    {
+      "id": "load_cell",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 230236.79723112556,
+      "bbox_min_mm": [
+        20.0,
+        -38.5,
+        155.5
+      ],
+      "bbox_max_mm": [
+        128.0,
+        38.5,
+        188.5
+      ]
+    },
+    {
+      "id": "cell_anchor_stud",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 12214.512237157118,
+      "bbox_min_mm": [
+        -10.000000000000002,
+        -9.0,
+        163.0
+      ],
+      "bbox_max_mm": [
+        38.0,
+        9.0,
+        181.0
+      ]
+    },
+    {
+      "id": "cell_grip_stud",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 10178.760197630932,
+      "bbox_min_mm": [
+        110.0,
+        -9.0,
+        163.0
+      ],
+      "bbox_max_mm": [
+        150.0,
+        9.0,
+        181.0
+      ]
+    },
+    {
+      "id": "rail",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 19671.823961465558,
+      "bbox_min_mm": [
+        380.0,
+        -6.0,
+        115.0
+      ],
+      "bbox_max_mm": [
+        600.0,
+        6.0,
+        123.0
+      ]
+    },
+    {
+      "id": "block1",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 9419.877660702721,
+      "bbox_min_mm": [
+        390.3,
+        -13.5,
+        118.0
+      ],
+      "bbox_max_mm": [
+        435.7,
+        13.5,
+        128.0
+      ]
+    },
+    {
+      "id": "block2",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 9419.877660702721,
+      "bbox_min_mm": [
+        460.3,
+        -13.5,
+        118.0
+      ],
+      "bbox_max_mm": [
+        505.7,
+        13.5,
+        128.0
+      ]
+    },
+    {
+      "id": "carriage_deck",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 85818.93102279198,
+      "bbox_min_mm": [
+        385.0,
+        -40.0,
+        128.0
+      ],
+      "bbox_max_mm": [
+        520.0,
+        40.0,
+        136.0
+      ]
+    },
+    {
+      "id": "sleeve_pedestal1",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 14080.0,
+      "bbox_min_mm": [
+        400.0,
+        -22.0,
+        136.0
+      ],
+      "bbox_max_mm": [
+        420.0,
+        22.0,
+        152.0
+      ]
+    },
+    {
+      "id": "sleeve_pedestal2",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 14080.0,
+      "bbox_min_mm": [
+        450.0,
+        -22.0,
+        136.0
+      ],
+      "bbox_max_mm": [
+        470.0,
+        22.0,
+        152.0
+      ]
+    },
+    {
+      "id": "pull_sleeve_lower",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 78479.36298679507,
+      "bbox_min_mm": [
+        374.0,
+        -28.0,
+        152.0
+      ],
+      "bbox_max_mm": [
+        480.0,
+        28.0,
+        172.0
+      ]
+    },
+    {
+      "id": "pull_sleeve_upper",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 78479.36298679507,
+      "bbox_min_mm": [
+        374.0,
+        -28.0,
+        172.0
+      ],
+      "bbox_max_mm": [
+        480.0,
+        28.0,
+        192.0
+      ]
+    },
+    {
+      "id": "sleeve_nut_adapter",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 54083.714110930094,
+      "bbox_min_mm": [
+        480.0,
+        -37.0,
+        136.0
+      ],
+      "bbox_max_mm": [
+        492.0,
+        37.0,
+        208.0
+      ]
+    },
+    {
+      "id": "ballscrew_nut",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 50063.75800272476,
+      "bbox_min_mm": [
+        492.0,
+        -24.000000000000004,
+        141.0
+      ],
+      "bbox_max_mm": [
+        543.0,
+        24.000000000000004,
+        203.0
+      ]
+    },
+    {
+      "id": "lead_screw",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 97023.37671714037,
+      "bbox_min_mm": [
+        477.0,
+        -12.5,
+        159.5
+      ],
+      "bbox_max_mm": [
+        731.0,
+        12.5,
+        184.50000000000003
+      ]
+    },
+    {
+      "id": "fixed_bearing_WBK17DF",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 265601.3631273192,
+      "bbox_min_mm": [
+        630.0,
+        -40.00000000000001,
+        119.0
+      ],
+      "bbox_max_mm": [
+        690.0,
+        40.00000000000001,
+        225.0
+      ]
+    },
+    {
+      "id": "shaft_locknut",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 14519.43593524288,
+      "bbox_min_mm": [
+        692.0,
+        -18.0,
+        154.0
+      ],
+      "bbox_max_mm": [
+        710.0,
+        18.0,
+        190.0
+      ]
+    },
+    {
+      "id": "coupler_envelope",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 70961.79220446167,
+      "bbox_min_mm": [
+        711.0,
+        -20.0,
+        152.0
+      ],
+      "bbox_max_mm": [
+        777.0,
+        20.0,
+        192.0
+      ]
+    },
+    {
+      "id": "gear_output_shaft",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 5233.8933608805955,
+      "bbox_min_mm": [
+        751.0,
+        -7.0,
+        165.0
+      ],
+      "bbox_max_mm": [
+        785.0,
+        7.0,
+        179.0
+      ]
+    },
+    {
+      "id": "gearbox_envelope",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 180319.5,
+      "bbox_min_mm": [
+        785.0,
+        -28.5,
+        143.5
+      ],
+      "bbox_max_mm": [
+        840.5,
+        28.5,
+        200.5
+      ]
+    },
+    {
+      "id": "motor_gear_adapter_blank",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 33785.24025639516,
+      "bbox_min_mm": [
+        840.5,
+        -35.0,
+        137.0
+      ],
+      "bbox_max_mm": [
+        849.5,
+        35.0,
+        207.0
+      ]
+    },
+    {
+      "id": "motor_envelope",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 371011.7699999999,
+      "bbox_min_mm": [
+        849.5,
+        -28.65,
+        143.35
+      ],
+      "bbox_max_mm": [
+        962.5,
+        28.65,
+        200.64999999999998
+      ]
+    },
+    {
+      "id": "motor_encoder_envelope",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 75515.66999999998,
+      "bbox_min_mm": [
+        962.5,
+        -28.65,
+        143.35
+      ],
+      "bbox_max_mm": [
+        985.5,
+        28.65,
+        200.64999999999998
+      ]
+    },
+    {
+      "id": "motor_bed_blank",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 362400.0,
+      "bbox_min_mm": [
+        698.0,
+        -50.0,
+        125.0
+      ],
+      "bbox_max_mm": [
+        1000.0,
+        50.0,
+        137.0
+      ]
+    },
+    {
+      "id": "fixed_grip_lower",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 119599.66143444626,
+      "bbox_min_mm": [
+        131.0,
+        -40.0,
+        152.0
+      ],
+      "bbox_max_mm": [
+        195.0,
+        40.0,
+        192.0
+      ]
+    },
+    {
+      "id": "fixed_grip_upper",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 60896.740032173315,
+      "bbox_min_mm": [
+        151.0,
+        -40.0,
+        174.0
+      ],
+      "bbox_max_mm": [
+        195.0,
+        40.0,
+        192.0
+      ]
+    },
+    {
+      "id": "moving_grip_lower",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 119599.66143444624,
+      "bbox_min_mm": [
+        310.0,
+        -40.0,
+        152.0
+      ],
+      "bbox_max_mm": [
+        374.0,
+        40.0,
+        192.0
+      ]
+    },
+    {
+      "id": "moving_grip_upper",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 60896.740032173315,
+      "bbox_min_mm": [
+        310.0,
+        -40.0,
+        174.0
+      ],
+      "bbox_max_mm": [
+        354.0,
+        40.0,
+        192.0
+      ]
+    },
+    {
+      "id": "specimen_layout_REFERENCE",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 9399.999999999998,
+      "bbox_min_mm": [
+        167.5,
+        -10.0,
+        170.0
+      ],
+      "bbox_max_mm": [
+        337.5,
+        10.0,
+        174.0
+      ]
+    },
+    {
+      "id": "gauge75_left_REFERENCE",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 0.07500000000000663,
+      "bbox_min_mm": [
+        214.925,
+        -5.0,
+        174.0
+      ],
+      "bbox_max_mm": [
+        215.07500000000002,
+        5.0,
+        174.05
+      ]
+    },
+    {
+      "id": "gauge75_right_REFERENCE",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 0.0750000000000019,
+      "bbox_min_mm": [
+        289.925,
+        -5.0,
+        174.0
+      ],
+      "bbox_max_mm": [
+        290.075,
+        5.0,
+        174.05
+      ]
+    },
+    {
+      "id": "foot1",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 143429.80093337342,
+      "bbox_min_mm": [
+        50.0,
+        -80.0,
+        -27.0
+      ],
+      "bbox_max_mm": [
+        110.0,
+        80.0,
+        15.0
+      ]
+    },
+    {
+      "id": "foot2",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 143429.80093337342,
+      "bbox_min_mm": [
+        570.0,
+        -80.0,
+        -27.0
+      ],
+      "bbox_max_mm": [
+        630.0,
+        80.0,
+        15.0
+      ]
+    },
+    {
+      "id": "limit1",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 4999.999999999999,
+      "bbox_min_mm": [
+        375.0,
+        20.0,
+        105.0
+      ],
+      "bbox_max_mm": [
+        400.0,
+        40.0,
+        136.0
+      ]
+    },
+    {
+      "id": "limit2",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 4999.999999999999,
+      "bbox_min_mm": [
+        602.0,
+        60.0,
+        105.0
+      ],
+      "bbox_max_mm": [
+        627.0,
+        80.0,
+        136.0
+      ]
+    },
+    {
+      "id": "electronics_case",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 101332.89599999975,
+      "bbox_min_mm": [
+        100.0,
+        80.0,
+        -15.0
+      ],
+      "bbox_max_mm": [
+        260.0,
+        190.0,
+        35.0
+      ]
+    },
+    {
+      "id": "electronics_lid",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 52800.0,
+      "bbox_min_mm": [
+        100.0,
+        80.0,
+        35.0
+      ],
+      "bbox_max_mm": [
+        260.0,
+        190.0,
+        38.0
+      ]
+    }
+  ],
+  "provenance": {
+    "source_path": "source/model.py",
+    "source_sha256": "fd3b567e9028b61023b773b79fd8bc103e7179a8d920ead8a26a4c2ccb08cca5",
+    "source_hash": "fd3b567e9028b61023b773b79fd8bc103e7179a8d920ead8a26a4c2ccb08cca5",
+    "parameters_hash": "0c66f3b81ff0e2390d7b4ca6d2858f4f95eb464302211380524b775bf11fe345",
+    "spec_hash": "94f62660aa6fec00d520affff5c1e3800d7b4a9a1e6a7e404f92dda26442a3ca",
+    "generated_by": "tools/build_review.py",
+    "method": "OCCT tessellate of actual assembly components",
+    "manifest_hash": "c6d507b129d23969a577cec17d46728f50abcbbbd5d0f2952aebd201188c8811"
+  }
+}

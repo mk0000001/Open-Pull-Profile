@@ -1,0 +1,197 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-11-29",
+  "search_queries_used": 6,
+  "research_status": "limited_primary_source_shortlist",
+  "purchase_made": false,
+  "quote_requested": false,
+  "external_contact_made": false,
+  "hardware_accessed": false,
+  "candidate_product_families": 1,
+  "candidates": [
+    {
+      "manufacturer": "Epsilon Technology",
+      "family": "3542",
+      "configuration_candidate": "3542-075M-050-ST",
+      "gauge_mm": 75,
+      "tension_range_fraction": 0.5,
+      "tension_range_mm": 37.5,
+      "compression_range_mm": -6,
+      "manufacturer_ISO9513_class": 0.5,
+      "manufacturer_test_certificate_included": true,
+      "system_calibrated": false,
+      "full_system_conformance_verified": false,
+      "mount_CAD_dimensions_verified": false,
+      "price_KRW": null,
+      "price_status": "not_public_unquoted",
+      "source": "E1",
+      "priority": "fullsize A1 75mm preferred"
+    },
+    {
+      "manufacturer": "Epsilon Technology",
+      "family": "3542",
+      "configuration_candidate": "3542-050M-050-ST",
+      "gauge_mm": 50,
+      "tension_range_fraction": 0.5,
+      "tension_range_mm": 25.0,
+      "compression_range_mm": -5,
+      "manufacturer_ISO9513_class": 0.5,
+      "manufacturer_test_certificate_included": true,
+      "system_calibrated": false,
+      "full_system_conformance_verified": false,
+      "mount_CAD_dimensions_verified": false,
+      "price_KRW": null,
+      "price_status": "not_public_unquoted",
+      "source": "E1",
+      "priority": "50mm specimen/profile if normative manufacturing conditions confirmed"
+    }
+  ],
+  "Chinese_YYU75_10": {
+    "approved_candidate": false,
+    "manufacturer_ISO9513_class_verified": false,
+    "exact_gauge_and_range_verified": false,
+    "domestic_source_verified": false,
+    "price_KRW": null,
+    "conditional_calculation_only_if_gauge75_travel10": {
+      "strain_fraction": 0.13333333333333333,
+      "would_cover_20_to_50_percent": false
+    },
+    "reason": "No exact manufacturer class/gauge/range/source combination verified within 6 search queries. Model-name inference is not a specification."
+  },
+  "shared_hardware": {
+    "bridge_ohm": 350,
+    "recommended_excitation_V": [
+      5,
+      10
+    ],
+    "nominal_output_mV_per_V": [
+      2,
+      4
+    ],
+    "flat_specimen_max_thickness_mm": 12,
+    "flat_specimen_max_width_mm": 31,
+    "attachment": "knife edge quick attach wireforms / springs / rubber bands",
+    "ST_temperature_C": [
+      -40,
+      100
+    ],
+    "source": "E1",
+    "through_failure_approved_for_this_machine": false,
+    "manufacturer_remove_before_failure_exceptions": [
+      "UD composites or similar materials that explode/disintegrate at failure",
+      "nonrigid grips",
+      "expected extension beyond measuring range"
+    ],
+    "source_of_actual_configuration_envelope": null
+  },
+  "korean_procurement": {
+    "manufacturer_designated_primary_representative": "ISG Co., Ltd.",
+    "verified_channel_exists": true,
+    "stock_verified": false,
+    "lead_time_days": null,
+    "price_KRW": null,
+    "source": "E2",
+    "additional_public_seller": "Gageworld",
+    "additional_seller_source": "E3"
+  },
+  "integration": {
+    "forceport_implemented": false,
+    "Pi_Linux_driver_verified": false,
+    "force_strain_time_sync_verified": false,
+    "dedicated_channel_required": true,
+    "reuse_single_force_bridge_channel_approved": false,
+    "options": [
+      {
+        "name": "Epsilon DSCUSB",
+        "interface": "virtual COM ASCII commands over USB",
+        "sample_rate_SPS": [
+          1,
+          200
+        ],
+        "calibrated_output_units": [
+          "mm",
+          "inch",
+          "mV/V"
+        ],
+        "source": "E4",
+        "price_KRW": null,
+        "Pi_integration_tested": false
+      },
+      {
+        "name": "Separate bridge conditioner/ADC",
+        "status": "design candidate only",
+        "system_class_verified": false,
+        "price_KRW": null
+      }
+    ],
+    "Klipper_force_g_is_strain_mm": false
+  },
+  "mandatory_BOM": [
+    {
+      "id": "EXT-01",
+      "item": "ISO9513 class1 or better contact extensometer, selected gauge/range",
+      "qty": 1,
+      "price_KRW": null,
+      "status": "mandatory_unquoted"
+    },
+    {
+      "id": "EXT-02",
+      "item": "Dedicated bridge conditioner/ADC or DSCUSB, connectors/cable and forceport integration",
+      "qty": 1,
+      "price_KRW": null,
+      "status": "mandatory_unquoted"
+    },
+    {
+      "id": "EXT-03",
+      "item": "Calibration/verification of selected actual configuration and complete strain measurement chain",
+      "qty": 1,
+      "price_KRW": null,
+      "status": "mandatory_incomplete_unquoted"
+    },
+    {
+      "id": "EXT-04",
+      "item": "Mounting, protective arrangement, cable routing",
+      "qty": 1,
+      "price_KRW": null,
+      "status": "mandatory_unquoted"
+    }
+  ],
+  "budget_status": {
+    "budget_KRW": 800000,
+    "complete_total_known": false,
+    "mandatory_missing_costs_zeroed": false,
+    "fits_budget_verified": false
+  },
+  "DIY_alternatives": {
+    "allowed_as_development_candidates": [
+      "LVDT",
+      "video encoder",
+      "camera",
+      "caliper"
+    ],
+    "ISO_class1_assumed": false,
+    "class_validation_complete": false
+  },
+  "sources": [
+    {
+      "id": "E1",
+      "title": "Epsilon 제조사 3542 사양·ordering table",
+      "url": "https://www.epsilontech.com/products/axial-extensometer-model-3542/"
+    },
+    {
+      "id": "E2",
+      "title": "Epsilon 제조사의 한국 공식 대표 안내",
+      "url": "https://www.epsilontech.com/south-korea/"
+    },
+    {
+      "id": "E3",
+      "title": "게이지월드 국내 3542 판매·기술 안내",
+      "url": "https://gageworld.co.kr/solution/epsilon/extensometer-3542/"
+    },
+    {
+      "id": "E4",
+      "title": "Epsilon 제조사 DSCUSB interface",
+      "url": "https://www.epsilontech.com/products/usb-interface-for-extensometers-model-dscusb/"
+    }
+  ]
+}

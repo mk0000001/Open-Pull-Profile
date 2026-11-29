@@ -1,0 +1,4 @@
+"""Open the saved design in FreeCAD and refresh the saved native review view."""
+from pathlib import Path
+p=Path(__file__).resolve().with_name('save_freecad.py')
+exec(compile(p.read_text(encoding='utf-8'),str(p),'exec'),{'__file__':str(p)})

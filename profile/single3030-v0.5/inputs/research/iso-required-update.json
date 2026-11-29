@@ -1,0 +1,470 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-11-29",
+  "timezone": "Asia/Seoul",
+  "latest_user_requirement": "ISO international standard measurement mandatory",
+  "status": "ISO_conformance_unverified",
+  "conformance_verified": false,
+  "hardware_validated": false,
+  "paid_standard_purchased": false,
+  "external_certification_required_by_user": false,
+  "ISO_IEC_17025_accreditation_required_by_user": false,
+  "precedence": {
+    "supersedes": "2kN/SBA-500L design envelope in control-review.md/json",
+    "preserves": [
+      "Pi + SKR primary motion architecture",
+      "all-mode local force/health/limit/heartbeat guard required",
+      "independent hardware inhibit required"
+    ],
+    "new_working_force_candidate_N": 10000,
+    "new_cell_candidate": "CAS SBA 2 tf",
+    "mechanical_10kN_rating_proven": false
+  },
+  "standards": [
+    {
+      "id": "ISO 527-1:2019",
+      "status": "published_current_to_be_revised",
+      "stage": "90.92",
+      "successor": "ISO/AWI 527-1 under development",
+      "source": "I1"
+    },
+    {
+      "id": "ISO 527-2:2025",
+      "status": "published_current",
+      "publication_date": "2025-06-18",
+      "replaces": "ISO 527-2:2012",
+      "source": "I2"
+    },
+    {
+      "id": "ISO 20753:2023",
+      "status": "published_current_to_be_revised",
+      "stage": "90.92",
+      "successor": "ISO/CD 20753 under development",
+      "source": "I4"
+    },
+    {
+      "id": "ISO 527-4:2023",
+      "status": "published_current",
+      "short_milled_fibres_in_scope": true,
+      "injection_moulded_specimens_note_refers_to_527_2": true,
+      "source": "I6"
+    },
+    {
+      "id": "ISO 7500-1:2018",
+      "status": "confirmed_2026_current",
+      "source": "I7"
+    },
+    {
+      "id": "ISO 9513:2012",
+      "status": "confirmed_2022_current",
+      "corrigendum": "Cor 1:2013",
+      "source": "I8"
+    },
+    {
+      "id": "ISO/ASTM 52924:2023",
+      "status": "published_current",
+      "role": "MEX/PBF thermoplastic AM part property classification",
+      "source": "I9"
+    },
+    {
+      "id": "ISO/ASTM 52927:2024",
+      "status": "published_current",
+      "role": "AM specimen/test requirements and agreements",
+      "source": "I10"
+    },
+    {
+      "id": "ISO 17295:2023",
+      "status": "published_current",
+      "role": "AM positioning coordinates orientation",
+      "source": "I11"
+    }
+  ],
+  "material_scope": {
+    "short_CF_automatically_requires_part4": false,
+    "short_CF_automatically_excludes_part4": false,
+    "selection_requires": [
+      "fibre continuity/length",
+      "actual alignment",
+      "specimen manufacture",
+      "material/AM method",
+      "test report purpose"
+    ],
+    "direct_printed_A1_equals_injection_moulded_A1": false,
+    "FFF_full_normative_route_verified": false,
+    "sources": [
+      "I3",
+      "I5",
+      "I6",
+      "I9",
+      "I10"
+    ]
+  },
+  "specimens": {
+    "A1": {
+      "manufacturing_designation": "injection moulded",
+      "nominal_narrow_width_mm": 10,
+      "preferred_thickness_mm": 4,
+      "nominal_parallel_length_mm": 80,
+      "nominal_tab_width_mm": 20,
+      "nominal_overall_length_min_mm": 170,
+      "nominal_initial_grip_distance_mm": 115,
+      "preferred_gauge_mm": 75,
+      "conditional_gauge_mm": 50,
+      "gauge_50_condition": "quality control or where specified",
+      "current_full_dimension_tolerance_table_verified": false,
+      "use": "preliminary machine layout only"
+    },
+    "A2": {
+      "manufacturing_designation": "machined from sheet/shaped article",
+      "nominal_narrow_width_mm": 10,
+      "preferred_thickness_mm": 4,
+      "nominal_parallel_length_mm": 60,
+      "nominal_tab_width_mm": 20,
+      "nominal_overall_length_min_mm": 150,
+      "nominal_initial_grip_distance_mm": 115,
+      "gauge_mm": 50,
+      "gauge_source": "current test-machine manufacturer guidance",
+      "current_full_dimension_tolerance_table_verified": false,
+      "use": "preliminary machine layout only"
+    },
+    "reduced": {
+      "A22_A25_exist": true,
+      "arbitrary_scaling_ISO_release_allowed": false,
+      "public_20753_2023_Axy_explanation": "y denotes 1:y scale; examples when full size inconvenient or limited material",
+      "full_final_Table3_Table4_available": false,
+      "527_2_2025_AnnexA_full_available": false,
+      "current_dimensions": null,
+      "radii_tolerances": null,
+      "gauge_mm": null,
+      "grip_distance_mm": null,
+      "required_speed": null,
+      "FFF_production_route": null,
+      "release_status": "unknown_pending_final_normative_table_and_conditions"
+    },
+    "sources": [
+      "I5",
+      "I12",
+      "I13",
+      "I14"
+    ]
+  },
+  "rail": {
+    "available_length_mm": 200,
+    "blocks": 2,
+    "normative_fixed_rail_length_found_in_public_clauses": false,
+    "reject_200mm_by_ISO_length_alone": false,
+    "carriage_group_envelope_mm": null,
+    "end_margins_mm": null,
+    "available_stroke_mm": null,
+    "required_stroke_mm": null,
+    "initial_grip_gap_equals_required_stroke": false,
+    "available_upper_bound_formula": "200 - carriage_group_envelope - end_margins",
+    "required_stroke_components": [
+      "mounting/zeroing adjustment",
+      "defined grip displacement to endpoint",
+      "compliance and grip seating",
+      "braking/limit margin"
+    ],
+    "example_at_L115mm": {
+      "nominal_strain_0_10_grip_travel_mm": 11.5,
+      "nominal_strain_1_00_grip_travel_mm": 115
+    },
+    "status": "geometrically_reviewable_not_validated",
+    "10kN_force_moment_capability_verified": false
+  },
+  "measurement": {
+    "strength_calculation": "force at first local maximum / measured initial area",
+    "strength_math_requires_gauge_strain": false,
+    "strength_only_blanket_extensometer_exemption_verified": false,
+    "public_527_1_clause4_1": "load and elongation measured",
+    "public_527_1_clause5_1_1": "ISO 7500-1 and ISO 9513 plus apparatus requirements",
+    "public_527_1_clause5_1_4_force_class": 1,
+    "public_527_1_clause5_1_5_1_contact_extensometer_class": 1,
+    "non_contact_extensometer": "same accuracy requirement",
+    "E_strain_interval": [
+      0.0005,
+      0.0025
+    ],
+    "E_extra_accuracy": {
+      "L0_50_mm_absolute_um": 1.0,
+      "L0_75_mm_absolute_um": 1.5,
+      "L0_20_to_50_mm_absolute_um": 1.0
+    },
+    "E_extra_accuracy_automatically_applies_to_strength_math": false,
+    "motor_step_displacement_is_gauge_strain": false,
+    "unverified_strength_only_ISO_report_pass_allowed": false,
+    "full_procedure_and_report_clauses_available": false,
+    "sources": [
+      "I7",
+      "I8",
+      "I12",
+      "I15",
+      "I16"
+    ]
+  },
+  "force_envelope": {
+    "formula": "N = MPa * mm2",
+    "reference_area_mm2": 40,
+    "materials": [
+      {
+        "name": "Bambu PPS-CF",
+        "TDS_version_checked_2026_10_25": "TDS V1.0, currently linked 2026-10-25",
+        "tensile_strength_XY_MPa": 87,
+        "tensile_strength_plusminus_MPa": 5,
+        "area_mm2": 40,
+        "predicted_force_N": 3480,
+        "fits_2kN": false,
+        "conditions": "Printed X1E; 320°C nozzle /110°C bed /60°C chamber /60mm/s /100% infill; not annealed. Specimen moisture/test temperature not explicitly quantified in this TDS.",
+        "source_url": "https://store.bblcdn.eu/s8/default/623b28bf2fbe495fa9dd559a85f494ed/Bambu_PPS-CF_Technical_Data_Sheet.pdf",
+        "current_product_revision_reverified": false,
+        "actual_specimen_measured": false
+      },
+      {
+        "name": "Bambu PA6-CF",
+        "TDS_version_checked_2026_10_25": "TDS V3.0, currently linked 2026-10-25",
+        "tensile_strength_XY_MPa": 102,
+        "tensile_strength_plusminus_MPa": 7,
+        "area_mm2": 40,
+        "predicted_force_N": 4080,
+        "fits_2kN": false,
+        "conditions": "Printed280°C nozzle /100°C bed /100mm/s /100% infill; annealed and dried80°C12h. Dry-condition values, not wet-conditioned equivalents.",
+        "source_url": "https://store.bblcdn.com/b2abc59ac250492b979a52f1ce3e61b3.pdf",
+        "current_product_revision_reverified": false,
+        "actual_specimen_measured": false
+      },
+      {
+        "name": "Bambu PPA-CF",
+        "TDS_version_checked_2026_10_25": "TDS V1.0, currently linked 2026-10-25",
+        "tensile_strength_XY_MPa": 168,
+        "tensile_strength_plusminus_MPa": 4,
+        "area_mm2": 40,
+        "predicted_force_N": 6720,
+        "fits_2kN": false,
+        "conditions": "Printed X1C;290°C nozzle /110°C bed /52°C chamber /80mm/s /100% infill; not annealed. Specimen moisture/test temperature not explicitly quantified.",
+        "source_url": "https://store.bblcdn.eu/s8/default/f592e57fe69c40289897513bdd2b61bc/Bambus_PPA-CF_Technical_Data_Sheet_2ab26420-79f5-4692-888e-090006814050.pdf",
+        "current_product_revision_reverified": false,
+        "actual_specimen_measured": false
+      }
+    ],
+    "2kN_corresponding_stress_MPa": 50,
+    "10kN_corresponding_stress_MPa": 250,
+    "10kN_required_universally_by_ISO": false,
+    "10kN_candidate_bounded_scope": "specified grade/condition, <=250MPa and <=40mm2 at approximately 23C; actual capacity unverified"
+  },
+  "cell_selection": {
+    "working_force_N": 10000,
+    "margin_factor": 1.3,
+    "required_capacity_N": 13000,
+    "required_capacity_kgf": 1325.6310768713067,
+    "one_tf_capacity_N": 9806.65,
+    "one_tf_satisfies_10kN": false,
+    "one_tf_satisfies_margin": false,
+    "two_tf_capacity_N": 19613.3,
+    "two_tf_satisfies_margin": true,
+    "candidate": "CAS SBA 2 tf",
+    "500kg_mount_mm": [
+      51,
+      76,
+      19
+    ],
+    "500kg_thread": "M12 x 1.75",
+    "2tf_mount_mm": [
+      77,
+      108,
+      25.4
+    ],
+    "2tf_thread": "M18 x 1.5",
+    "class1_system_achieved": false,
+    "source": "C1"
+  },
+  "additional_design_tests": [
+    {
+      "id": "ISO01",
+      "case": "Custom scaled geometry advertised as ISO",
+      "expect": "reject conformance release"
+    },
+    {
+      "id": "ISO02",
+      "case": "A22/A25 without final table/conditions",
+      "expect": "unknown; no fabrication/conformance approval"
+    },
+    {
+      "id": "ISO03",
+      "case": "Strength-only profile attempts E/strain result",
+      "expect": "reject unsupported metric"
+    },
+    {
+      "id": "ISO04",
+      "case": "40mm2 PPS/PA6/PPA on 2kN machine",
+      "expect": "reject envelope"
+    },
+    {
+      "id": "ISO05",
+      "case": "10kN working force with 30% cell margin",
+      "expect": "reject SBA 1tf, permit SBA 2tf capacity candidate only"
+    },
+    {
+      "id": "ISO06",
+      "case": "200mm rail with missing blocks/envelope/stroke",
+      "expect": "do not mark stroke verified"
+    },
+    {
+      "id": "ISO07",
+      "case": "Software TDD/native simulation pass",
+      "expect": "hardware/ISO conformance remains false"
+    },
+    {
+      "id": "ISO08",
+      "case": "10kN target reuses 2kN hardware approval",
+      "expect": "reject and re-review complete load path"
+    },
+    {
+      "id": "ISO09",
+      "case": "Nominal crosshead strain substituted for E gauge strain",
+      "expect": "reject"
+    },
+    {
+      "id": "ISO10",
+      "case": "First local maximum differs from global maximum",
+      "expect": "keep definitions/metrics distinct"
+    }
+  ],
+  "open_issues": [
+    "final current A1/A2 dimension tables and tolerances",
+    "final reduced specimen dimensions/conditions/speed and FFF route",
+    "strength-only full normative procedure/report scope",
+    "actual force range class1 verification",
+    "required elongation/strain measurement accuracy and implementation",
+    "actual 200mm rail useful travel and 10kN force/moment performance",
+    "motor/screw/bearing/frame/grips/relay upgrade for 10kN",
+    "actual environmental/moisture conditioning and report"
+  ],
+  "sources": [
+    {
+      "id": "I1",
+      "title": "ISO 527-1:2019 공식 상태",
+      "url": "https://committee.iso.org/standard/527-1?browse=ics",
+      "verification": "current official catalogue or public original document/author guidance reviewed 2026-11-29"
+    },
+    {
+      "id": "I2",
+      "title": "ISO 527-2:2025 공식 상태",
+      "url": "https://www.iso.org/standard/527-2",
+      "verification": "current official catalogue or public original document/author guidance reviewed 2026-11-29"
+    },
+    {
+      "id": "I3",
+      "title": "EVS 국가표준기관 527-2:2025 범위·발행일",
+      "url": "https://www.evs.ee/en/iso-527-2-2025",
+      "verification": "current official catalogue or public original document/author guidance reviewed 2026-11-29"
+    },
+    {
+      "id": "I4",
+      "title": "ISO 20753:2023 공식 상태",
+      "url": "https://committee.iso.org/cms/live/live/en/sites/isoorg/contents/data/standard/08/36/83642.html",
+      "verification": "current official catalogue or public original document/author guidance reviewed 2026-11-29"
+    },
+    {
+      "id": "I5",
+      "title": "ISO 작성 20753:2023 최종판 공개 미리보기",
+      "url": "https://cdn.standards.iteh.ai/samples/83642/3f31c860b40e4957b873a9fabbf2153d/ISO-20753-2023.pdf",
+      "verification": "current official catalogue or public original document/author guidance reviewed 2026-11-29"
+    },
+    {
+      "id": "I6",
+      "title": "ISO 527-4:2023 공식 범위",
+      "url": "https://www.iso.org/standard/85809.html",
+      "verification": "current official catalogue or public original document/author guidance reviewed 2026-11-29"
+    },
+    {
+      "id": "I7",
+      "title": "ISO 7500-1:2018 공식 상태·범위",
+      "url": "https://www.iso.org/standard/72572.html",
+      "verification": "current official catalogue or public original document/author guidance reviewed 2026-11-29"
+    },
+    {
+      "id": "I8",
+      "title": "ISO 9513:2012 공식 상태·범위",
+      "url": "https://www.iso.org/standard/41619.html",
+      "verification": "current official catalogue or public original document/author guidance reviewed 2026-11-29"
+    },
+    {
+      "id": "I9",
+      "title": "ISO/ASTM 52924:2023 공식 범위",
+      "url": "https://www.iso.org/standard/76909.html",
+      "verification": "current official catalogue or public original document/author guidance reviewed 2026-11-29"
+    },
+    {
+      "id": "I10",
+      "title": "ISO/ASTM 52927:2024 공식 범위",
+      "url": "https://www.iso.org/standard/81802.html?browse=tc",
+      "verification": "current official catalogue or public original document/author guidance reviewed 2026-11-29"
+    },
+    {
+      "id": "I11",
+      "title": "ISO 17295:2023 공식 범위",
+      "url": "https://www.iso.org/standard/76471.html?browse=tc",
+      "verification": "current official catalogue or public original document/author guidance reviewed 2026-11-29"
+    },
+    {
+      "id": "I12",
+      "title": "SIST 국가표준기관 527-2:2025 공개 원문 색인·미리보기",
+      "url": "https://ecommerce.sist.si/catalog/standards/iso/9d55cbc8-5096-4e1e-bb26-ce74eea5c4d9/iso-527-2-2025",
+      "verification": "current official catalogue or public original document/author guidance reviewed 2026-11-29"
+    },
+    {
+      "id": "I13",
+      "title": "ZwickRoell 현재 527-1/-2 기술 안내",
+      "url": "https://www.zwickroell.com/industries/plastics/thermoplastics-and-thermosetting-molding-materials/tensile-test-iso-527-1-2/",
+      "verification": "current official catalogue or public original document/author guidance reviewed 2026-11-29"
+    },
+    {
+      "id": "I14",
+      "title": "ZwickRoell 독일어 브로슈어, 명목 치수 참고",
+      "url": "https://www.zwickroell.com/fileadmin/content/Files/SharePoint/user_upload/Brochures_DE/Industry_Brochures/99_269_Pruefmaschinen_und_Pruefsysteme_fuer_Kunststoffe_und_Gummi_D_DE.pdf",
+      "verification": "current official catalogue or public original document/author guidance reviewed 2026-11-29"
+    },
+    {
+      "id": "I15",
+      "title": "SIST 국가표준기관 527-1:2019 공개 원문 색인·미리보기",
+      "url": "https://ecommerce.sist.si/catalog/standards/sist/5f6896fc-3ba6-4a7a-a29d-9493ff6daf2f/sist-en-iso-527-1-2019",
+      "verification": "current official catalogue or public original document/author guidance reviewed 2026-11-29"
+    },
+    {
+      "id": "I16",
+      "title": "Instron 527-2 기술 안내",
+      "url": "https://www.instron.com/en/testing-solutions/iso-standards/iso-527-2/",
+      "verification": "current official catalogue or public original document/author guidance reviewed 2026-11-29"
+    },
+    {
+      "id": "M1",
+      "title": "Bambu PPS-CF TDS V1.0, 2026-10-25 확인된 고정 링크",
+      "url": "https://store.bblcdn.eu/s8/default/623b28bf2fbe495fa9dd559a85f494ed/Bambu_PPS-CF_Technical_Data_Sheet.pdf",
+      "verification": "2026-10-25 version-fixed TDS input; current product revision not reverified"
+    },
+    {
+      "id": "M2",
+      "title": "Bambu PA6-CF TDS V3.0, 2026-10-25 확인된 고정 링크",
+      "url": "https://store.bblcdn.com/b2abc59ac250492b979a52f1ce3e61b3.pdf",
+      "verification": "2026-10-25 version-fixed TDS input; current product revision not reverified"
+    },
+    {
+      "id": "M3",
+      "title": "Bambu PPA-CF TDS V1.0, 2026-10-25 확인된 고정 링크",
+      "url": "https://store.bblcdn.eu/s8/default/f592e57fe69c40289897513bdd2b61bc/Bambus_PPA-CF_Technical_Data_Sheet_2ab26420-79f5-4692-888e-090006814050.pdf",
+      "verification": "2026-10-25 version-fixed TDS input; current product revision not reverified"
+    },
+    {
+      "id": "C1",
+      "title": "CAS 작성 SBA 카탈로그",
+      "url": "https://www.caskorea.co.kr/data/item/1615273098/SBACATALOG.pdf",
+      "verification": "current official catalogue or public original document/author guidance reviewed 2026-11-29"
+    }
+  ],
+  "previous_workspace_inputs": [
+    "Open-Pull-Profile-v0.3/profile/study-v0.4/research/iso.md",
+    "Open-Pull-Profile-v0.3/profile/study-v0.4/research/engineering-iso-addendum.md",
+    "Open-Pull-Profile-v0.3/profile/study-v0.4/research/engineering-filament-envelope.json"
+  ],
+  "validation_scope": "document consistency and arithmetic only; ISO test qualification not performed"
+}

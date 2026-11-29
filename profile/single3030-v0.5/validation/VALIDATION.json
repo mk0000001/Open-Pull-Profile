@@ -1,0 +1,112 @@
+{
+  "version": "0.5.0-single3030-iso-review",
+  "recorded_at": "2026-11-29T08:19:18.483439+00:00",
+  "status": "LAYOUT_AND_NUMERICAL_REVIEW_MANUFACTURING_HOLD",
+  "assembly_ready": false,
+  "load_rating_validated": false,
+  "ISO_conformance_established": false,
+  "physical_test_performed": false,
+  "test_run": {
+    "command": "python -m unittest discover -s tests",
+    "exit_code": 0,
+    "output": "..................................................\n----------------------------------------------------------------------\nRan 50 tests in 16.715s\n\nOK\n"
+  },
+  "parts": 56,
+  "invalid_shapes": [],
+  "travel_positions_mm": [
+    0,
+    20,
+    40,
+    60,
+    80
+  ],
+  "dfam": [
+    {
+      "part": "foot1",
+      "actionable": 0,
+      "evidence": "validation/dfam/foot1.json",
+      "modifier_executed": false,
+      "reason": "Zero actionable overhangs; stop per requested skill"
+    },
+    {
+      "part": "foot2",
+      "actionable": 0,
+      "evidence": "validation/dfam/foot2.json",
+      "modifier_executed": false,
+      "reason": "Zero actionable overhangs; stop per requested skill"
+    },
+    {
+      "part": "limit1",
+      "actionable": 0,
+      "evidence": "validation/dfam/limit1.json",
+      "modifier_executed": false,
+      "reason": "Zero actionable overhangs; stop per requested skill"
+    },
+    {
+      "part": "limit2",
+      "actionable": 0,
+      "evidence": "validation/dfam/limit2.json",
+      "modifier_executed": false,
+      "reason": "Zero actionable overhangs; stop per requested skill"
+    },
+    {
+      "part": "electronics_case",
+      "actionable": 0,
+      "evidence": "validation/dfam/electronics_case.json",
+      "modifier_executed": false,
+      "reason": "Zero actionable overhangs; stop per requested skill"
+    },
+    {
+      "part": "electronics_lid",
+      "actionable": 0,
+      "evidence": "validation/dfam/electronics_lid.json",
+      "modifier_executed": false,
+      "reason": "Zero actionable overhangs; stop per requested skill"
+    }
+  ],
+  "beam_FE_scope": "Ideal prismatic reaction spine; no joint compliance or hole effects",
+  "grip_3d_FE_status": "INCONCLUSIVE: 8-to-4mm convergence criteria not met; attachment and preload assumptions unresolved",
+  "strict_skill_audit_status": "FAIL: parameter-name heuristic misclassifies reaction_spine mesh face count4328 as spine length650; see CONSISTENCY_NOTE.md",
+  "artifacts": [
+    {
+      "path": "source/model.py",
+      "sha256": "fd3b567e9028b61023b773b79fd8bc103e7179a8d920ead8a26a4c2ccb08cca5",
+      "bytes": 8402
+    },
+    {
+      "path": "parameters.yaml",
+      "sha256": "0c66f3b81ff0e2390d7b4ca6d2858f4f95eb464302211380524b775bf11fe345",
+      "bytes": 949
+    },
+    {
+      "path": "spec/current.yaml",
+      "sha256": "94f62660aa6fec00d520affff5c1e3800d7b4a9a1e6a7e404f92dda26442a3ca",
+      "bytes": 5654
+    },
+    {
+      "path": "outputs/Single3030_v0.5.0_ISO_review.FCStd",
+      "sha256": "bb3f3feb4d7981328aa9961caa84ea55dd6e025811441671fa3fd56c381d079c",
+      "bytes": 146374
+    },
+    {
+      "path": "outputs/step/single3030-iso-tensile-tester.step",
+      "sha256": "d1f30e2398ec789dbc8dbdd19f9fc91ac9facce61a4cc6edfc2b22ca79b326d8",
+      "bytes": 2650623
+    },
+    {
+      "path": "review/assembly-review.png",
+      "sha256": "4c041589f63f27bcceb0e048cf44b7c2e0b6417af18d09d552c8a98442f65fc3",
+      "bytes": 68024
+    },
+    {
+      "path": "validation/BEAM_FEM.json",
+      "sha256": "8c6a1d110e95af85beed5ebc35fc4b45559952ff7a9ebe22ee8ce49bc9cb31af",
+      "bytes": 20220
+    },
+    {
+      "path": "validation/fea/grip_study/SUMMARY.json",
+      "sha256": "0d59c5d3ccaac31a74f06644de01078fa54a93eb63481da325a00a5721dd8605",
+      "bytes": 13829
+    }
+  ]
+}

@@ -1,0 +1,754 @@
+{
+  "schema": "components-dimensions.v1",
+  "checked_on": "2026-11-29",
+  "purpose": "CAD input manifest only. Parent owns layout/model. No model/source code modified.",
+  "units": {
+    "length": "mm",
+    "angle": "degree",
+    "force": "N",
+    "torque": "N*m"
+  },
+  "null_policy": "null means not verified for this exact brand/model/revision, or not defined by the manufacturer. Do not fill from another brand/model. No component in this manifest is a machining release by itself.",
+  "coordinate_convention": {
+    "component_axis": "Local X is shaft/rail travel axis. Front-face hole coordinates use local Y horizontal right and Z vertical up, angles CCW from+Y. Assembly placement belongs to parent.",
+    "manufacturer_flange_orientation": "WBK and FON nut are shown with clipped flats parallel to local Z; widths across flats are localY. Circular patterns are not assumed uniformly60deg."
+  },
+  "sources": {
+    "MOTOR_DRAWING": {
+      "authority": "manufacturer drawing, official current linked PDF; web text extracted, local visual download unavailable",
+      "manufacturer": "STEPPERONLINE",
+      "model": "23HS45-4204D-E1000",
+      "revision": "0",
+      "drawing_number": "A1294",
+      "drawing_date": "2023-06-20",
+      "url": "https://files.omc-stepperonline.com/23HS45-4204D-E1000_Full_Datasheet.pdf",
+      "local_file": null,
+      "verified_mode": "Official PDF text extraction; remote download403. Axial body/encoder datum interpretation not visually verified."
+    },
+    "MOTOR_PRODUCT": {
+      "authority": "manufacturer product specification",
+      "url": "https://www.omc-stepperonline.com/nema-23-closed-loop-stepper-motor-3-0nm-424oz-in-encoder-1000ppr-4000cpr-23hs45-4204d-e1000",
+      "notes": "Body-length135/138mm conflict in live page is unresolved. Do not treat this as approved body envelope."
+    },
+    "MOTOR_CURVE": {
+      "authority": "manufacturer pull-out torque curve",
+      "url": "https://www.omc-stepperonline.com/download/23HS45-4204D-E1000_Torque_Curve.pdf",
+      "notes": "DM556T,36V,4.0A printed current,2000microsteps/rev. Current convention not confirmed; selectedCL57T-V41 is a different driver."
+    },
+    "GEAR_PRODUCT": {
+      "authority": "manufacturer product specification; detailed mounting drawing not retrieved",
+      "url": "https://www.omc-stepperonline.com/mg-series-planetary-gearbox-gear-ratio-5-1-backlash-30arc-min-for-8mm-shaft-nema-23-stepper-motor-mg23-g5-d8",
+      "drawing_url": "https://files.omc-stepperonline.com/MG23-G5-D8_Full_Datasheet.pdf",
+      "notes": "Detailed drawing URL unavailable in current tool. Mount holes/pilots/key dimensions remain null."
+    },
+    "GEAR_SERIES": {
+      "authority": "manufacturer MG23/MGL23 series table",
+      "url": "https://www.omc-stepperonline.com/nema-23-mg-series-planetary-gearbox",
+      "notes": "MG23 radial300N/axial100N are published series values; load-point/overhang conditions not established here."
+    },
+    "FON_DRAWING": {
+      "authority": "manufacturer SFU/SFNU table and flange drawing, downloaded and visually inspected",
+      "manufacturer": "Asia FON(Tianjin)Technology",
+      "exact_table_model": "SFNU02505-4",
+      "url": "https://www.fonlinearguide.com/product/en/ballscrew.html",
+      "image_urls": [
+        "https://www.fonlinearguide.com/Uploads/images/product/2021-02-03/en-SFU-1-165405.jpg",
+        "https://www.fonlinearguide.com/Uploads/images/product/2021-02-05/en-SFU-2-145817.jpg"
+      ],
+      "local_files": [
+        "FON-SFU-manufacturer-table.jpg",
+        "FON-SFU-manufacturer-ratings.jpg"
+      ],
+      "revision": null
+    },
+    "SYK_CATALOG": {
+      "authority": "manufacturer heavy-load WBK catalog, downloaded and visually inspected",
+      "manufacturer": "SYK",
+      "exact_model": "WBK17DF",
+      "url": "https://www.syk-tw.com/storage/%E5%9E%8B%E9%8C%84PDF/WBK-1.pdf",
+      "local_file": "SYK-WBK-heavy-load-catalog.pdf",
+      "local_page_images": [
+        "SYK-WBK-heavy-load-1.png",
+        "SYK-WBK-heavy-load-2.png"
+      ],
+      "printed_pages": [
+        61,
+        62
+      ],
+      "revision": null
+    },
+    "SYK_SHAFT": {
+      "authority": "manufacturer exact WBK17DF shaft-end drawing, downloaded and visually inspected",
+      "url": "https://www.syk-tw.com/storage/%E9%81%B8%E8%B3%BC%E5%B0%8E%E5%BC%95/%E8%BB%B8%E7%AB%AF%E5%8A%A0%E5%B7%A5/WBK%E8%BB%B8%E7%AB%AF%E5%8A%A0%E5%B7%A5-1.jpg",
+      "local_file": "SYK-WBK-shaft-end-manufacturer.jpg"
+    },
+    "SYK_RATING": {
+      "authority": "manufacturer exact model rating page",
+      "url": "https://www.syk-tw.com/en/product/201701120005/4/1195"
+    },
+    "HIWIN_CATALOG": {
+      "authority": "HIWIN-authored manufacturer catalog, distributor-hosted exact document; downloaded and visually inspected",
+      "url": "https://www.damencnc.com/userdata/file/3456-3_HIWIN_MGN_and_MGW_Product_Catalog_2023.pdf",
+      "local_file": "HIWIN-MGN-MGW-manufacturer-catalog.pdf",
+      "printed_pages": [
+        97,
+        99
+      ],
+      "pdf_pages_1_based": [
+        6,
+        8
+      ],
+      "local_page_images": [
+        "HIWIN-MGN12H-block-drawing.png",
+        "HIWIN-MGN12-rail-drawing.png"
+      ],
+      "document_code": "GW-11-5-EN-2207-K"
+    },
+    "USER_LAYOUT": {
+      "authority": "parent supplied current user layout/design parameters, not manufacturer",
+      "notes": "Latest parent selection: inline coaxial motor+MG5+directcoupling; nofoldedbelt.3030length700mm;overallmachineabout950mm.9.0+/-0.1mmCNCadaptercandidate.220rail,2blocks70centers,80mmstrokecandidate."
+    },
+    "SUNGIL_SJC_CURRENT": {
+      "authority": "manufacturer current published product table via search extraction; detailedPDFnotdownloaded",
+      "url": "https://www.sungilfa.co.kr/en/products/coupling/sjc/sjcc/",
+      "catalog_url": "https://www.sungilfa.co.kr/wp-content/uploads/2026/02/Catalogue_EN.pdf",
+      "exact_row": "SJCB-40C-GR |40|66|25|16.5|8.4|M5|8|17|34",
+      "local_file": null,
+      "notes": "Use currentGRrowonly.Do notmixRD/BLoroldcatalogratings.Exactboreandslipnotverified."
+    }
+  },
+  "components": {
+    "motor": {
+      "manufacturer": "STEPPERONLINE",
+      "part_number": "23HS45-4204D-E1000",
+      "source_ids": [
+        "MOTOR_DRAWING",
+        "MOTOR_PRODUCT"
+      ],
+      "dimensions_mm": {
+        "front_square_max": 57.3,
+        "front_pilot_diameter": 38.1,
+        "front_pilot_diameter_tolerance_plus": 0.05,
+        "front_pilot_diameter_tolerance_minus": 0.05,
+        "front_pilot_projection": 1.6,
+        "front_pilot_projection_tolerance": 0.2,
+        "shaft_diameter": 8,
+        "shaft_diameter_tolerance_plus": 0,
+        "shaft_diameter_tolerance_minus": 0.012,
+        "shaft_projection_nominal": 21,
+        "shaft_projection_tolerance": 1,
+        "shaft_D_flat_length_nominal": 15,
+        "shaft_D_flat_length_tolerance": 0.2,
+        "shaft_across_flat": 7.5,
+        "shaft_across_flat_tolerance": 0.1,
+        "body_with_encoder_total": null,
+        "motor_body_length_callout_max": 113,
+        "encoder_rear_length_callout_nominal": 22,
+        "encoder_rear_length_callout_tolerance": 1
+      },
+      "mounting_holes": {
+        "count": 4,
+        "type": "through",
+        "diameter_mm": 5.1,
+        "pattern": "square",
+        "pitch_y_mm": 47.14,
+        "pitch_z_mm": 47.14,
+        "pitch_tolerance_mm": 0.25,
+        "derived_centers_yz_mm": [
+          [
+            -23.57,
+            -23.57
+          ],
+          [
+            -23.57,
+            23.57
+          ],
+          [
+            23.57,
+            -23.57
+          ],
+          [
+            23.57,
+            23.57
+          ]
+        ],
+        "source_id": "MOTOR_DRAWING"
+      },
+      "dimensions_caveat": "113MAX and22+/-1 are exact printed axial callouts, but their datum segmentation was not visually verified. Total body_with_encoder remains null because product page conflicts135/138mm. Do not substitute23HS45-4204S drawing.",
+      "loads": {
+        "dynamic_axial_max_N": 15,
+        "dynamic_radial_max_N": 75,
+        "radial_load_point_shaft_distance_mm": 20,
+        "source_id": "MOTOR_DRAWING"
+      }
+    },
+    "gearbox": {
+      "manufacturer": "STEPPERONLINE",
+      "part_number": "MG23-G5-D8",
+      "source_ids": [
+        "GEAR_PRODUCT",
+        "GEAR_SERIES"
+      ],
+      "dimensions_mm": {
+        "frame_y": 57,
+        "frame_z": 57,
+        "body_axis_length": 55.5,
+        "input_bore_diameter": 8,
+        "input_motor_shaft_projection_min": 8,
+        "input_motor_shaft_projection_max": 14,
+        "output_shaft_diameter": 14,
+        "output_shaft_projection": 34,
+        "output_key_width": null,
+        "output_key_height": null,
+        "output_key_length": null,
+        "input_pilot_diameter": null,
+        "input_pilot_depth": null,
+        "output_pilot_diameter": null,
+        "output_pilot_projection": null
+      },
+      "input_mounting_holes": {
+        "count": null,
+        "type": null,
+        "diameter_or_thread": null,
+        "pattern": null,
+        "pitch_mm": null,
+        "thread_depth_mm": null
+      },
+      "output_mounting_holes": {
+        "count": null,
+        "type": null,
+        "diameter_or_thread": null,
+        "pattern": null,
+        "pitch_mm": null,
+        "thread_depth_mm": null
+      },
+      "unknown_reason": "No exact detailed MG23-G5-D8 drawing verified. Never copy theNEMA23motor47.14pattern to gearbox output or borrowMGL/PG drawing.",
+      "ratings": {
+        "ratio": 5,
+        "efficiency": 0.9,
+        "max_permissible_output_torque_Nm": 25,
+        "moment_permissible_output_torque_Nm": 50,
+        "max_radial_load_N": 300,
+        "max_axial_load_N": 100,
+        "radial_load_overhang_basis_mm": null
+      }
+    },
+    "motor_gear_adapter": {
+      "type": "owner CNC proposed spacer/centering adapter",
+      "source_ids": [
+        "USER_LAYOUT",
+        "MOTOR_DRAWING",
+        "GEAR_PRODUCT"
+      ],
+      "manufacturer_part_number": null,
+      "dimensions_mm": {
+        "thickness_proposed": 9,
+        "outer_y": null,
+        "outer_z": null,
+        "motor_side_pilot_bore": 38.1,
+        "motor_side_pilot_bore_tolerance": null,
+        "motor_side_pilot_depth": null,
+        "gear_side_pilot_diameter": null,
+        "gear_side_pilot_projection": null,
+        "center_through_bore_diameter": null,
+        "thickness_tolerance": 0.1
+      },
+      "motor_side_holes": {
+        "pattern_to_match_source": "MOTOR_DRAWING",
+        "pitch_y_mm": 47.14,
+        "pitch_z_mm": 47.14,
+        "diameter_or_thread": null
+      },
+      "gear_side_holes": {
+        "pattern": null,
+        "pitch_mm": null,
+        "diameter_or_thread": null
+      },
+      "fit_screen": {
+        "min_from_motor_tolerance_mm": 10.9,
+        "max_from_motor_tolerance_mm": 13.1,
+        "gear_allowed_max_mm": 14,
+        "worst_case_pass": true,
+        "simple_required_spacer_min_mm_without_spacer_tolerance": 8,
+        "approved_for_manufacturing": false,
+        "notes": "Latest9.0+/-0.1mmadapterwithmotor21+/-1mmshaftgives10.9~13.1mmprojection,inside8~14mmlengthwindow.Thischeckonlyvalidatesprojectionrange;gearboxpilot/mountpattern/couplerinsertion/boltengagementstillunverified.Notapprovedformachining.",
+        "nominal_motor_shaft_after9mm_adapter_mm": 12,
+        "adapter_tolerance_included": true
+      }
+    },
+    "ballscrew_nut": {
+      "manufacturer": "FON",
+      "part_number": "SFNU02505-4",
+      "source_ids": [
+        "FON_DRAWING"
+      ],
+      "dimensions_mm": {
+        "screw_nominal_diameter": 25,
+        "lead": 5,
+        "ball_diameter": 3.175,
+        "nut_body_diameter_D": 40,
+        "flange_outer_diameter_A": 62,
+        "flange_thickness_B": 10,
+        "nut_total_length_L": 51,
+        "flange_PCD_W": 51,
+        "flange_across_flats_H": 48,
+        "flange_hole_diameter_X": 6.6,
+        "oil_port_thread": "M6"
+      },
+      "flange_holes": {
+        "count": 6,
+        "type": "through",
+        "PCD_mm": 51,
+        "angles_deg": [
+          45,
+          90,
+          135,
+          225,
+          270,
+          315
+        ],
+        "derived_centers_yz_mm": [
+          {
+            "angle_deg": 45,
+            "y_mm": 18.031223,
+            "z_mm": 18.031223
+          },
+          {
+            "angle_deg": 90,
+            "y_mm": 0,
+            "z_mm": 25.5
+          },
+          {
+            "angle_deg": 135,
+            "y_mm": -18.031223,
+            "z_mm": 18.031223
+          },
+          {
+            "angle_deg": 225,
+            "y_mm": -18.031223,
+            "z_mm": -18.031223
+          },
+          {
+            "angle_deg": 270,
+            "y_mm": 0,
+            "z_mm": -25.5
+          },
+          {
+            "angle_deg": 315,
+            "y_mm": 18.031223,
+            "z_mm": -18.031223
+          }
+        ],
+        "notes": "Six holes in nonuniform45/90-degree-gap arrangement as manufacturer front view; not six equally spaced60deg holes. Centers are trigonometric derivation fromPCD51 anddrawnangles."
+      },
+      "shaft_root_diameter_mm": null,
+      "screw_total_length_mm": null,
+      "threaded_working_length_mm": null,
+      "free_end_geometry": null,
+      "fixed_end_ref": "wbk17_shaft_end",
+      "rating_reference": {
+        "Ca_N": 16906.6646,
+        "C0a_N": 48091.81159999999,
+        "source_table_units": "kgf"
+      },
+      "fabrication_note": "FON exact model only. NutL51/flangeOD62 must not be replaced with anotherSFU2505maker's42/51mm or62/63mm geometry."
+    },
+    "fixed_support": {
+      "manufacturer": "SYK",
+      "part_number": "WBK17DF",
+      "source_ids": [
+        "SYK_CATALOG",
+        "SYK_RATING"
+      ],
+      "bearing_option_required": "NSK17TAC47C per rating page",
+      "geometry_type": "round flanged heavy-load support with two side flats; no natural pedestal base",
+      "dimensions_mm": {
+        "shaft_bore_d": 17,
+        "rear_pilot_diameter_D": 70,
+        "rear_pilot_tolerance_class": "g6",
+        "flange_outer_diameter_D1": 106,
+        "front_housing_diameter_D2": 72,
+        "total_axis_length_L": 60,
+        "rear_face_to_flange_back_L1": 32,
+        "flange_thickness_L2": 15,
+        "front_extension_after_flange_derived": 13,
+        "flange_across_flats_A": 80,
+        "mounting_PCD_W": 88,
+        "main_through_diameter_X": 9,
+        "main_counterbore_diameter_Y": 14,
+        "main_counterbore_depth_Z": 8.5,
+        "inner_reference_diameter_d1": 45,
+        "accessory_recess_l": 3,
+        "accessory_tapped_PCD_V": 58,
+        "accessory_thread_P": "M5",
+        "accessory_thread_depth_Q": 10,
+        "optional_grease_port_H": "M6",
+        "width_y_with_flats": 80,
+        "height_z_max": 106,
+        "depth_x": 60,
+        "manufacturer_base_to_center_height": null
+      },
+      "main_mounting_holes": {
+        "count": 6,
+        "type": "through with counterbore",
+        "PCD_mm": 88,
+        "angles_deg": [
+          45,
+          90,
+          135,
+          225,
+          270,
+          315
+        ],
+        "derived_centers_yz_mm": [
+          {
+            "angle_deg": 45,
+            "y_mm": 31.112698,
+            "z_mm": 31.112698
+          },
+          {
+            "angle_deg": 90,
+            "y_mm": 0,
+            "z_mm": 44
+          },
+          {
+            "angle_deg": 135,
+            "y_mm": -31.112698,
+            "z_mm": 31.112698
+          },
+          {
+            "angle_deg": 225,
+            "y_mm": -31.112698,
+            "z_mm": -31.112698
+          },
+          {
+            "angle_deg": 270,
+            "y_mm": 0,
+            "z_mm": -44
+          },
+          {
+            "angle_deg": 315,
+            "y_mm": 31.112698,
+            "z_mm": -31.112698
+          }
+        ],
+        "through_diameter_mm": 9,
+        "counterbore_diameter_mm": 14,
+        "counterbore_depth_mm": 8.5
+      },
+      "accessory_holes": {
+        "count_per_face": 4,
+        "both_faces": true,
+        "thread": "M5",
+        "depth_mm": 10,
+        "PCD_mm": 58,
+        "angles_deg": [
+          45,
+          135,
+          225,
+          315
+        ],
+        "notes": "Manufacturer identifies these as dustcover/damper mounting features; do not substitute them for six structural flange bolts."
+      },
+      "local_datums": {
+        "rear_housing_face_x": 0,
+        "flange_back_x": 32,
+        "flange_front_x_derived": 47,
+        "front_housing_face_x": 60,
+        "center_y": 0,
+        "center_z": 0,
+        "outline_bottom_z_derived": -53,
+        "outline_top_z_derived": 53,
+        "notes": "53mm is geometric half of symmetricOD106 in this chosenorientation; not a manufacturerpedestalcenterheight. Parent supplies mounting bracket datum."
+      },
+      "ratings": {
+        "Ca_N": 23000,
+        "axial_limit_N": 26600,
+        "permissible_axial_factor": 0.7,
+        "permissible_axial_N": 18620
+      },
+      "optional_grease_port_included_by_default": false,
+      "unknowns": {
+        "front_rear_corner_fillet_radii": null,
+        "mounting_bolt_length": null,
+        "pilot_axis_fitting_hole_tolerance": null
+      }
+    },
+    "wbk17_shaft_end": {
+      "manufacturer_geometry": "SYK recommendedWBK17DF shaftend for20/25mm screw",
+      "source_ids": [
+        "SYK_SHAFT",
+        "SYK_CATALOG"
+      ],
+      "dimensions_mm": {
+        "screw_shaft_diameter_d_selected": 25,
+        "bearing_journal_diameter_D": 17,
+        "journal_tolerance_upper": -0.004,
+        "journal_tolerance_lower": -0.017,
+        "coupling_journal_diameter_B": 15,
+        "coupling_journal_tolerance_class": "h7",
+        "coupling_journal_length": null,
+        "thread_M": "M17x1",
+        "thread_length_S1": 23,
+        "E1_thread_start_to_screw_shoulder": 81,
+        "journal_length_between_thread_and_screw_shoulder_derived": 58,
+        "sleeve_length_C_each": 15,
+        "relief_width": null,
+        "relief_diameter": null,
+        "shoulder_fillet_radius": null,
+        "keyway_width": null,
+        "keyway_depth": null
+      },
+      "datum_definition": "LetX=0 attransition fromdiameter15couplingjournal toM17thread. M17thread spansX0..23;17mmjournal spansX23..81;25mmthreadedshaft startsaftershoulderX81. Diameter15couplingjournal extendsnegativeX byunverifiedlength.",
+      "locknut": {
+        "thread": "M17x1",
+        "outer_diameter_D3_mm": 36,
+        "axis_length_L3_mm": 18,
+        "source_id": "SYK_CATALOG"
+      },
+      "warning": "E1=81 excludes the left diameter15 couplingjournal length. Totalmachinedendlength isnull,not81. Do not infer standardBK20 machining."
+    },
+    "rail": {
+      "manufacturer": "HIWIN",
+      "part_number_family": "MGNR12R",
+      "ordered_length_mm": 220,
+      "source_ids": [
+        "HIWIN_CATALOG",
+        "USER_LAYOUT"
+      ],
+      "dimensions_mm": {
+        "width_WR": 12,
+        "height_HR": 8,
+        "mount_pitch_P": 25,
+        "through_hole_d": 3.5,
+        "counterbore_D": 6,
+        "counterbore_depth_h": 4.5,
+        "first_hole_end_distance_E1": 10,
+        "last_hole_end_distance_E2": 10
+      },
+      "mount_holes": {
+        "count": 9,
+        "axis_x_positions_mm": [
+          10,
+          35,
+          60,
+          85,
+          110,
+          135,
+          160,
+          185,
+          210
+        ],
+        "transverse_y_mm": 0,
+        "assembly_screw_catalog": "M3x10",
+        "end_pattern_authority": "derived manufacturerdefault maximumholecount/symmetricends forL220,P25,Emin5; matches seller220Loption. Final suppliedrail not physically measured."
+      },
+      "accuracy_class": null,
+      "preload_class": null,
+      "physical_lot_verified": false
+    },
+    "rail_blocks": {
+      "manufacturer": "HIWIN",
+      "part_number": "MGN12H",
+      "qty": 2,
+      "source_ids": [
+        "HIWIN_CATALOG",
+        "USER_LAYOUT"
+      ],
+      "dimensions_mm": {
+        "width_W": 27,
+        "total_length_L": 45.4,
+        "steel_body_length_L1": 32.4,
+        "assembly_height_H": 13,
+        "underside_clearance_H1": 3,
+        "block_body_height_derived": 10,
+        "side_offset_N": 7.5,
+        "side_mount_offset_B1": 3.5,
+        "side_lower_reference_H2": 2.5,
+        "lubrication_hole_Gn_diameter": 2
+      },
+      "top_mount_holes": {
+        "count_per_block": 4,
+        "thread": "M3",
+        "thread_depth_mm": 3.5,
+        "pitch_y_B_mm": 20,
+        "pitch_x_C_mm": 20,
+        "derived_centers_xy_mm": [
+          [
+            -10,
+            -10
+          ],
+          [
+            -10,
+            10
+          ],
+          [
+            10,
+            -10
+          ],
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "assembly": {
+        "block_center_separation_mm": 70,
+        "combined_end_to_end_length_mm": 115.4,
+        "end_clearance_each_mm": 10,
+        "geometric_available_travel_mm": 84.6,
+        "requested_travel_candidate_mm": 80,
+        "requested_travel_passes_this_geometry_only": true,
+        "unassigned_extra_travel_mm": 4.6
+      },
+      "load_reference": {
+        "C_N_per_block": 3720,
+        "C0_N_per_block": 5880,
+        "full_machine_capacity_verified": false
+      },
+      "notes": "HIWINauthored values only. Not valid for compatible genericMGN12Hrails. Motor/screwtestthrust must notbeinterpreted as guideaxisblockload withoutcombinedmomentanalysis."
+    },
+    "split_pull_sleeve": {
+      "type": "owner CNC layout candidate",
+      "source_ids": [
+        "USER_LAYOUT"
+      ],
+      "dimensions_mm": {
+        "axis_length": 100,
+        "outer_section_width": 56,
+        "outer_section_height": 40,
+        "inner_section_width": 28,
+        "inner_section_height": 28,
+        "split_plane_offset": null
+      },
+      "material": null,
+      "minimum_screw_front_clearance_mm": 15,
+      "minimum_nutflange_to_screw_free_end_recess_mm": 5,
+      "geometry_verified": false,
+      "notes": "Dimensions are explicit parentdesigninputs only. Exact endface/nutflange direction and80mmtravelclearance require parent's placementchecks; no machining geometryinvented."
+    },
+    "direct_coupling_candidate": {
+      "manufacturer": "SUNG-IL MACHINERY",
+      "part_number_candidate": "SJCB-40C-GR",
+      "bore_configuration_requested_mm": [
+        14,
+        15
+      ],
+      "source_ids": [
+        "SUNGIL_SJC_CURRENT"
+      ],
+      "dimensions_mm": {
+        "outer_diameter": 40,
+        "total_length": 66,
+        "printed_L1": 25,
+        "printed_L2": 16.5,
+        "printed_F": 8.4,
+        "shaft_insertion_depth": null,
+        "bore_14_actual_availability": null,
+        "bore_15_actual_availability": null,
+        "keyway_geometry": null
+      },
+      "clamp_screw": {
+        "thread": "M5",
+        "tightening_torque_Nm": 8
+      },
+      "rating": {
+        "rated_body_torque_Nm": 17,
+        "maximum_body_torque_Nm": 34,
+        "exact14mm_bore_slip_limit_Nm": null,
+        "exact15mm_bore_slip_limit_Nm": null,
+        "assembly15Nm_verified": false
+      },
+      "status": "One domesticmanufacturercatalogcandidateonly.Bodyrated17Nmclears15Nmrequest.Exact14/15bores,sliplimit,shaftinsertion,ordercodeandpriceunconfirmed.NointerpolationfromotherSJCspidergradesoroldcatalog."
+    }
+  },
+  "parent_layout_inputs": {
+    "source_id": "USER_LAYOUT",
+    "orientation": "horizontal",
+    "profile3030_length_mm": 700,
+    "profile_center_z": 0,
+    "profile_structural_load_credit": 0,
+    "reaction_spine_dimensions_as_given_mm": [
+      650,
+      20,
+      100
+    ],
+    "reaction_spine_dimensions_axis_mapping": null,
+    "reaction_spine_material": "steel",
+    "force_axis_z_mm": 157,
+    "fixed_bearing_approx_x_mm": 630,
+    "motor_folded_approx_y_mm": null,
+    "loadcell": {
+      "type": "CAS SBA2t",
+      "envelope_as_given_mm": [
+        77,
+        108,
+        25.4
+      ],
+      "maximum_thickness_as_given_mm": 33,
+      "thread_as_given": "M18x1.5",
+      "source_authority": "parent supplied; not revalidated in this dimension-only task"
+    },
+    "rail_travel_candidate_mm": 80,
+    "current_drive_layout": "inline coaxial motor+MG23-G5-D8+directcoupling; folded1:1beltrejected",
+    "approximate_overall_machine_length_mm": 950
+  },
+  "additional_belt_stage_review": {
+    "source_ids": [
+      "USER_LAYOUT",
+      "MOTOR_CURVE",
+      "MOTOR_DRAWING",
+      "GEAR_SERIES"
+    ],
+    "belt_ratio": 1,
+    "belt_efficiency_assumed": 0.95,
+    "force_N": 10000,
+    "lead_mm": 5,
+    "screw_efficiency_assumed": 0.9,
+    "gear_efficiency_published": 0.9,
+    "reduction": 5,
+    "required_screw_torque_Nm": 8.841941282883074,
+    "required_screw_torque_with20pct_resistance_allowance_Nm": 10.610329539459688,
+    "required_motor_torque_without_belt_with20pct_Nm": 2.3578510087688196,
+    "required_motor_torque_with_belt_with20pct_Nm": 2.4819484302829684,
+    "motor_speed_for_1_to_50mm_min_rpm": [
+      1,
+      50
+    ],
+    "curve_reference_approx_at30rpm_Nm": 2.75,
+    "curve_reference_over_required_ratio_at30rpm": 1.1080004590129502,
+    "continuous_fullspeedrange_validated": false,
+    "radial_load_screen": {
+      "formula": "Beltminimumtensiondifference = T/r. Actual radialshaftforcealsoincludespretension; belowvalues arelowerboundsonly.",
+      "output_belt_r20mm_force_for20pcttorque_N": 530.5164769729844,
+      "output_belt_r40mm_force_for20pcttorque_N": 265.2582384864922,
+      "MG23_series_radial_limit_N": 300,
+      "MG23_radial_limit_overhang_condition_mm": null,
+      "input_motor_belt_r20mm_force_for20pcttorque_N": 124.09742151414842,
+      "motor_radial_limit_N": 75,
+      "motor_radial_limit_point_mm": 20,
+      "output_belt_radius_min_only_from300N_no_pretension_mm": 35.367765131532295,
+      "input_motor_belt_radius_min_only_from75N_no_pretension_mm": 33.092645737106245,
+      "recommendation": "Provide an externally supportedbeltpulley/jackshaft orverifylargeradius/pretension/overhangwithmanufacturerbeforeapplyingbeltloadtomotororreduceroutputshaft. Bare1:1beltstage isnotapproved solelybyefficiencycalculation."
+    },
+    "notes": "1:1belt preservesratio/speed but consumes5.26%additionalinputtorqueateta0.95. At30rpmcurvereference2.75Nm,remainingratioover2.482Nmrequirementisabout1.108; this isnotproof at1~<30rpm,differentdriver,orthermalequilibrium.",
+    "status": "REJECTED layout alternative, preserved calculation only; do not apply0.95belt efficiency to currentinline drive",
+    "applies_to_current_layout": false
+  },
+  "current_inline_drive_review": {
+    "layout": "inline coaxial, no extra1:1belt",
+    "force_N": 10000,
+    "lead_mm": 5,
+    "screw_efficiency_assumed": 0.9,
+    "gear_efficiency_published": 0.9,
+    "gear_ratio": 5,
+    "additional_belt_stage_present": false,
+    "required_screw_torque_Nm": 8.841941282883074,
+    "required_screw_torque_with20pct_Nm": 10.610329539459688,
+    "required_motor_torque_with20pct_Nm": 2.3578510087688196,
+    "motor_speed_rpm_min": 1,
+    "motor_speed_rpm_max": 50,
+    "curve30rpm_reference_approx_Nm": 2.75,
+    "continuous_rating_verified": false
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "checked_on": "2026-11-29",
+  "status": "300mm selection withdrawn. Prefer195mm standard length as200mm-class candidate; actual requiredISO stroke and10kN offset load assessment pending.",
+  "brand_and_model": "HIWIN MGNR12R rail +2xMGN12H blocks. Seller explicitly brandsHIWIN/Taiwan; physical authenticity/lot verification not performed.",
+  "source": "https://www.wjbearingmall.com/goods/goods_view.php?goodsNo=1000001429",
+  "offer_evidence_file": "rail-wjbearing-product.html",
+  "base_price_KRW": 22300,
+  "items": [
+    {
+      "part": "MGN12H block",
+      "qty": 2,
+      "option_sno": 5043,
+      "option_surcharge_KRW": 2100,
+      "unit_price_KRW": 24400
+    },
+    {
+      "part": "MGN12-195L rail",
+      "qty": 1,
+      "option_sno": 5049,
+      "option_surcharge_KRW": 2600,
+      "unit_price_KRW": 24900
+    }
+  ],
+  "merchandise_subtotal_KRW": 73700,
+  "product_shipping_display_KRW": 3500,
+  "subtotal_plus_display_shipping_KRW": 77200,
+  "final_checkout_verified": false,
+  "stock_verified": false,
+  "VAT_explicitly_verified": false,
+  "shipping_discrepancy": "Product area3500KRW; general shipping policy5000KRW/LMguidescollect appears elsewhere. Final order cost unconfirmed.",
+  "other_available_length_options_mm": [
+    70,
+    95,
+    120,
+    145,
+    170,
+    195,
+    220,
+    245,
+    270,
+    320,
+    370,
+    470,
+    595,
+    670,
+    800,
+    1000,
+    1220,
+    1470,
+    1670,
+    2000
+  ],
+  "exact200_or300_option_present": false,
+  "geometry": {
+    "block_width_mm": 27,
+    "block_length_mm": 45.4,
+    "assembly_height_mm": 13,
+    "block_top_holes": "4-M3 x3.5 depth at20x20mm",
+    "rail_width_mm": 12,
+    "rail_height_mm": 8,
+    "rail_pitch_mm": 25,
+    "rail_through_dia_mm": 3.5,
+    "rail_counterbore_dia_mm": 6,
+    "rail_counterbore_depth_mm": 4.5,
+    "catalog_rail_screw": "M3x10",
+    "rail_enddistance_typical_mm": 10
+  },
+  "stroke_screening": {
+    "block_center_spacing_mm": 70,
+    "end_safety_clearance_each_mm": 10,
+    "assembly_end_to_end_mm": 115.4,
+    "formula": "stroke=Lrail-(block_center_spacing+block_length)-2*end_clearance",
+    "rail195_stroke_mm": 59.599999999999994,
+    "rail200_stroke_mm": 64.6,
+    "rail220_stroke_mm": 84.6,
+    "note": "Geometric available travel only; grip clearance, specimen extension, stops and ISO test method may reduce usable travel."
+  },
+  "ratings": {
+    "dynamic_C_per_block_N": 3720,
+    "static_C0_per_block_N": 5880,
+    "whole_machine10kN_accepted": false,
+    "note": "Rated values are HIWIN product values, cannot be applied to compatible genericrails; summing2xC0 does not verify combined moment load, bolts, base or10kNmachine."
+  },
+  "official_primary_source": "https://www.hiwin.de/medias/sys_master/hiwinDocumentMedia/h9e/h99/14745346342942/HIWIN%20ASSEMBLY%20INSTRUCTIONS%20LINEAR%20GUIDEWAY/HIWIN-ASSEMBLY-INSTRUCTIONS-LINEAR-GUIDEWAY.PDF?attachment=true",
+  "manufacturer_catalog_mirror": "https://www.damencnc.com/userdata/file/3456-3_HIWIN_MGN_and_MGW_Product_Catalog_2023.pdf",
+  "local_pdf": "HIWIN-MGN-MGW-manufacturer-catalog.pdf",
+  "local_drawings": [
+    "HIWIN-MGN12H-block-drawing.png",
+    "HIWIN-MGN12-rail-drawing.png"
+  ],
+  "notes": [
+    "No purchase/cart mutation or supplier inquiry.",
+    "Quote exactHIWINrail+2matchedblocks; preload/accuracyclass to be specified before purchase.",
+    "200mm exact rail can be custom-cut but price/endholepattern not closed.195/220 avoid assuming nonexistent200mm option."
+  ]
+}

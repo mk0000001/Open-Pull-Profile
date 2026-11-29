@@ -1,0 +1,87 @@
+{
+  "schema": "single3030.force-guard-tdd.v1",
+  "date": "2026-11-29",
+  "scope": "Executable pure-Python offline supervision state machine; not Klipper/ESP firmware, hardware interlock, or certification",
+  "owned_files": ["source/force_guard.py", "tests/test_force_guard.py", "validation/TDD_GUARD.json"],
+  "result": {
+    "software_simulation_pass": true,
+    "hardware_tested": false,
+    "firmware_integrated": false,
+    "physical_stop_latency_validated": false,
+    "ISO_compliance_validated": false
+  },
+  "api": {
+    "import": "from source.force_guard import ForceGuard, GuardInputs, GuardDecision",
+    "call": "decision = guard.step(now_ms, inputs, command=None)",
+    "states": ["DISARMED", "ARMED", "FAULT_LATCHED"],
+    "commands": ["ARM", "RESET", "DISARM", "HOME", "JOG", "RETURN", "TEST"],
+    "outputs": ["state", "motion_permit", "faults"],
+    "time_contract": "Caller supplies finite nonnegative monotonic milliseconds. Sample and heartbeat timestamps use the same clock domain. No sleep or external I/O.",
+    "input_contract": "GuardInputs is a real immutable data class. Force/timestamps must be finite int/float, excluding bool. Stop inputs must explicitly be False to count as released. Calibration/ADC connection flags come from the acquisition adapter.",
+    "evaluation_contract": "Caller evaluates every raw sample and before movement admission, and schedules supervision ticks before lease expiration. A caller that stops invoking this Python object cannot be stopped by this object.",
+    "decision_contract": "Fault detection precedes command processing and sticky causes accumulate. Immutable returned decisions are snapshots; an old ARMED snapshot must not be reused as a new movement decision."
+  },
+  "design_choices_not_hardware_validated": {
+    "force_limit_N": 10000,
+    "force_trip_boundary": "abs(force_N) >= force_limit_N",
+    "sample_timeout_ms": 50,
+    "heartbeat_timeout_ms": 250,
+    "expiration_boundary": "age >= configured timeout",
+    "reset_force_boundary": "abs(force_N) < 0.1 * force_limit_N; equality rejected",
+    "reset_policy": "Latched causes clear only on explicit RESET with no live fault and below the residual-force threshold. The result is DISARMED with no permit. A subsequent manual ARM is required. RESET of an already armed healthy state disarms.",
+    "boot_policy": "DISARMED; healthy data or a movement command alone cannot arm",
+    "movement_policy": "HOME/JOG/RETURN/TEST share the same gate; either limit and ESTOP inhibit every direction; no automatic reverse/escape",
+    "batching_limit": "A 50 ms ADC deadline cannot be claimed from a host path that only delivers 100 ms batches. This default is an offline design choice requiring an appropriate local raw-sample path or a validated revised timing budget."
+  },
+  "tdd": {
+    "method": "Tests written first, RED observed against missing or incomplete real implementation, then minimal implementation and GREEN. No mocks.",
+    "initial_runtime": "C:/Users/drdav/AppData/Roaming/uv/python/cpython-3.14-windows-x86_64-none/python.exe",
+    "final_runtime": "C:/Users/drdav/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe",
+    "final_runtime_version": "3.12.6",
+    "targeted_command": "python -m unittest discover -s tests -p test_force_guard.py -v",
+    "suite_command": "python -m unittest discover -s tests -v",
+    "cycles": [
+      {"id":1,"behavior":"Boot inhibits all four movement modes","red_tool_chunk":"c8f175","red_exit_code":1,"red_tests_run":1,"red_failure_count":4,"red_reason":"Required real guard module missing; test converts only that missing-module case to assertion failure","green_tool_chunk":"6685e7","green_exit_code":0,"green_tests_run":1},
+      {"id":2,"behavior":"Manual ARM enables healthy moves; DISARM removes permit","red_tool_chunk":"a8a4ac","red_exit_code":1,"red_failure_count":1,"red_reason":"ARM result remained DISARMED","green_tool_chunk":"90dbe1","green_exit_code":0,"green_tests_run":2},
+      {"id":3,"behavior":"Both force signs at and beyond 10 kN latch; healthy recovery/ARM/DISARM cannot bypass latch","red_tool_chunk":"47e792","red_exit_code":1,"red_failure_count":4,"red_reason":"Overforce result remained ARMED","green_tool_chunk":"249c1b","green_exit_code":0,"green_tests_run":4},
+      {"id":4,"behavior":"ADC NaN/Inf/None, disconnect and missing calibration fail closed","red_tool_chunk":"e68889","red_exit_code":1,"red_failure_count":6,"red_reason":"NaN admitted ARM; infinities misclassified; None threw instead of inhibit; health flags ignored","green_tool_chunk":"477f3b","green_exit_code":0,"green_tests_run":7},
+      {"id":5,"behavior":"ADC/heartbeat expiration boundaries and future/nonfinite timestamps","red_tool_chunk":"8c4d50","red_exit_code":1,"red_failure_count":10,"red_reason":"Expired or invalid timestamps retained motion permit","green_tool_chunk":"2f261f","green_exit_code":0,"green_tests_run":11},
+      {"id":6,"behavior":"ESTOP/either limit inhibit ARM and all movement modes; simultaneous causes preserved","red_tool_chunk":"16c07d","red_exit_code":1,"red_failure_count":16,"red_reason":"Stop inputs ignored and simultaneous fault causes discarded","green_tool_chunk":"d80b66","green_exit_code":0,"green_tests_run":14},
+      {"id":7,"behavior":"Explicit reset below 10 percent clears only to DISARMED; live faults/residual force prevent reset","red_tool_chunk":"a06715","red_exit_code":1,"red_failure_count":3,"red_reason":"Healthy low-force reset could not clear latch and armed RESET left permit enabled","green_tool_chunk":"4d90a3","green_exit_code":0,"green_tests_run":18},
+      {"id":8,"behavior":"Invalid/reversed caller clock and unconfirmed stop inputs cannot authorize motion","red_tool_chunk":"09f637","red_exit_code":1,"red_failure_count":10,"red_reason":"NaN caller clock retained ARMED and None/0 IO read as released; clock fault absent","green_tool_chunk":"75742c","green_exit_code":0,"green_tests_run":20,"note":"A misplaced test assertion from editing was corrected before this recorded RED and before production implementation."},
+      {"id":9,"behavior":"Configured limits/deadlines drive behavior; invalid configuration rejected","red_tool_chunk":"aa47d5","red_exit_code":1,"red_failure_count":14,"red_reason":"Configuration contract not implemented","green_tool_chunk":"af5ac6","green_exit_code":0,"green_tests_run":23},
+      {"id":10,"behavior":"Malformed numeric/clock input and unknown commands return latched inhibit","red_tool_chunk":"08c98e","red_exit_code":1,"red_failure_count":6,"red_reason":"Malformed input threw or bool bypassed checks; raw unknown command retained permit","green_tool_chunk":"13b01a","green_exit_code":0,"green_tests_run":26}
+    ],
+    "test_oracles": "Literal states, Boolean permits, fault-code sets, and hand-selected numeric boundaries; no expected results computed by the guard under test.",
+    "positive_boundary_tests": "9999/-9999 N remain permitted; ages49/249 ms permit ARM; configurable inside-deadline samples remain permitted. These counterexamples run beside the RED fault cases to prevent an always-deny implementation."
+  },
+  "final_verification": {
+    "targeted_tool_chunk": "13b01a",
+    "targeted_exit_code": 0,
+    "guard_tests_run": 26,
+    "guard_failures": 0,
+    "guard_errors": 0,
+    "suite_tool_chunk": "b44294",
+    "suite_exit_code": 0,
+    "suite_tests_run": 33,
+    "suite_failures": 0,
+    "suite_errors": 0,
+    "existing_physics_tests_included": 7,
+    "other_project_test_failures_observed": []
+  },
+  "research_case_relationship": {
+    "source": "artifacts/single3030-redesign-20261129/research/control-review.json",
+    "offline_aspects_exercised": ["CT01 boot inhibition", "CT02 missing calibration/invalid force", "CT05 signed force boundary", "CT07 freshness/future timestamps and caller clock, not complete sample sequence validation", "CT10 shared movement gate", "CT11 logical limit inputs only", "CT15 injected heartbeat expiry only", "CT17 sticky recovery latch", "CT18 reset residual-load rule only, no tare interface", "CT19 fresh object boot state only", "CT20 simultaneous causes"],
+    "all_27_research_cases_completed": false
+  },
+  "remaining_physical_or_integration_work": [
+    "No Klipper or ESP firmware integration, real ADC acquisition, queue purge, GPIO inhibit, watchdog, relay, brake or motor control",
+    "No physical ESTOP/NC wiring continuity or short-circuit diagnosis; Boolean inputs are adapter observations",
+    "No analog wire-open detection when a disconnected bridge produces a plausible finite value",
+    "No ADC error counter, overflow, saturation, sample sequence or full timestamp replay protocol implemented",
+    "No actual position/homing/soft-limit/motor direction/force sign commissioning implemented",
+    "No tare interface or calibration authenticity verification; adapter must supply validated calibration state and units in N",
+    "No hardware test of 50/250 ms timing, motion stop time/distance/force overshoot, stored energy or loss of power",
+    "No ISO force-system accuracy, calibration, extensometer or material-test compliance validation"
+  ]
+}

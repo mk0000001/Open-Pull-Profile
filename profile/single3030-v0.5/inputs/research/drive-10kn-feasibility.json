@@ -1,0 +1,140 @@
+{
+  "checked_on": "2026-11-29",
+  "scope": "10kN force-range drive feasibility following requested full-sizeISO specimen discussion. This does not establishISO compliance, entirematerialcoverage or machinecapacity.",
+  "preserved_2kN_files": [
+    "drive-sourcing.md",
+    "drive-sourcing.json"
+  ],
+  "recommendation": "One conditional topology:23HS45-4204D-E1000+CL57T-V41 externaldriver+MG23-G5-D8 with CNC shaft-length adapter+FON SFNU02505-4 custom-end screw+SYK WBK17-DF heavy-loadfixedsupport; matching free-end support andkeyedcoupling>=15Nm.",
+  "calculation": {
+    "force_N": 10000,
+    "lead_mm": 5,
+    "screw_efficiency_assumed": 0.9,
+    "screw_required_torque_Nm": 8.841941282883074,
+    "with20pct_resistance_allowance_Nm": 10.610329539459688,
+    "reduction": 5,
+    "reducer_efficiency_published": 0.9,
+    "motor_required_torque_Nm": 1.964875840640683,
+    "motor_required_with20pct_Nm": 2.3578510087688196,
+    "screw_speed_rpm_min": 0.2,
+    "screw_speed_rpm_max": 10,
+    "motor_speed_rpm_min": 1,
+    "motor_speed_rpm_max": 50,
+    "why3to1_rejected": "Even3Nm holding*3*0.9=8.1Nm <8.842Nm. Holding torque is not operating torque.",
+    "torque_at_13kN_Nm": 11.494523667747996
+  },
+  "motor": {
+    "part": "23HS45-4204D-E1000",
+    "base_USD": 36.02,
+    "observed_inventory": "China0/backorder; US/Germany in-stock displayed; Korean shipping from those warehouses unconfirmed",
+    "rated_phase_current_A": 4.2,
+    "shaft_mm": "8x21",
+    "holding_torque_Nm": 3,
+    "holding_as_running_rating": false,
+    "phase_resistance_ohm": 0.82,
+    "body_length_conflict_mm": [
+      135,
+      138
+    ],
+    "source": "https://www.omc-stepperonline.com/nema-23-closed-loop-stepper-motor-3-0nm-424oz-in-encoder-1000ppr-4000cpr-23hs45-4204d-e1000",
+    "curve_source": "https://www.omc-stepperonline.com/download/23HS45-4204D-E1000_Torque_Curve.pdf",
+    "curve_conditions": "DM556T,4.0A,36V,2000microsteps/rev;approx2.75Nm at30rpm,2.9Nm at90rpm. CL57T-V41 selectedforencoderfeedback differs fromcurve driver;1~<30rpm not plotted. No fullspeedrange torque guarantee."
+  },
+  "driver": {
+    "part": "CL57T-V41",
+    "base_USD": 36.39,
+    "peak_current_A_max": 8,
+    "RMS_current_A_max": 5,
+    "voltage_range_recommended_V": [
+      24,
+      48
+    ],
+    "voltage_for_curve_matching_V": 36,
+    "logic": "5V/24V selector,7~16mAoptoinput. SKR3.3VGPIO notdirectly guaranteed; require appropriate5Vline-driver/levelinterface andverifiedSTEP/DIR/ENA pins. NeverconnectSKRmotorpoweroutputstoSTEP/DIR.",
+    "source": "https://www.omc-stepperonline.com/closed-loop-stepper-driver-v4-1-0-8-0a-24-48vdc-for-nema-17-23-24-stepper-motor-cl57t-v41",
+    "note": "Encoder closesmotorloop, doesnotmeasuregripmotion/specimenstrain or certifyforceaccuracy; boardversionunconfirmed."
+  },
+  "reducer": {
+    "part": "MG23-G5-D8",
+    "base_USD": 19.19,
+    "max_permissible_Nm": 25,
+    "efficiency": 0.9,
+    "input_diameter_mm": 8,
+    "input_shaft_length_allowed_mm": [
+      8,
+      14
+    ],
+    "output_shaft_mm": "14x34keyed",
+    "source": "https://www.omc-stepperonline.com/mg-series-planetary-gearbox-gear-ratio-5-1-backlash-30arc-min-for-8mm-shaft-nema-23-stepper-motor-mg23-g5-d8",
+    "critical_fit": "Motor21mmlongshaftisnotdirectfit. CNC7mmcenteredadapterconceptreducesprojectionto14mm; finalpilots/boltengagement/strengthrequireapproveddrawings. Shaftnotcut.",
+    "longshaft_MGL5_warning": "SerieschartlistsMGL23ratio5 nominal10Nm;do notassumeMG25Nmratingtransfers."
+  },
+  "screw": {
+    "maker": "FON(AsiaFONTianjinTechnology)",
+    "exact_model": "SFNU02505-4",
+    "diameter_mm": 25,
+    "lead_mm": 5,
+    "dynamic_Ca_kgf": 1724,
+    "dynamic_Ca_N": 16906.6646,
+    "static_C0a_kgf": 4904,
+    "static_C0a_N": 48091.81159999999,
+    "dimensions_mm": {
+      "nut_OD": 40,
+      "flange_OD": 62,
+      "nut_length": 51,
+      "flange_thickness": 10,
+      "bolt_PCD": 51,
+      "flange_flatwidth": 48,
+      "hole_dia": 6.6,
+      "oil_port": "M6"
+    },
+    "source": "https://www.fonlinearguide.com/product/en/ballscrew.html",
+    "source_image": "https://www.fonlinearguide.com/Uploads/images/product/2021-02-05/en-SFU-2-145817.jpg",
+    "end_machining": "Orderraw/customshaftforWBK17DF17mmjournal/M17x1. StandardfinishedBK20endcannotbeassumedcompatible.",
+    "price_KRW": null,
+    "source_kind": "Manufacturerdirectquoteonly;noinquirysent;Koreashippingunknown"
+  },
+  "fixed_support": {
+    "maker": "SYK",
+    "part": "WBK17-DF heavy-load",
+    "bearing": "NSK17TAC47C",
+    "dynamic_Ca_N": 23000,
+    "load_limit_N": 26600,
+    "permissible_axial_N": 18620,
+    "minimum_requested_N": 13000,
+    "source": "https://www.syk-tw.com/en/product/201701120005/4/1195",
+    "shaft_end_source": "https://www.syk-tw.com/storage/%E5%9E%8B%E9%8C%84PDF/SYK%20Catalog.pdf",
+    "shaft_end_mm": {
+      "screw_ODs": [
+        20,
+        25
+      ],
+      "journal": 17,
+      "thread": "M17x1",
+      "end_length_E1": 81,
+      "thread_length_S1": 23,
+      "sleeve_length": 15
+    },
+    "price_KRW": null,
+    "note": "WBK17DFheavyloadisnotordinaryBK17/WBK17-01Alightload;do notmixratings."
+  },
+  "known_USD_base_subtotal": 91.6,
+  "budget_closed": false,
+  "unknown_costs": [
+    "FONcustom-endshaft+nut",
+    "SYKWBK17DF",
+    "freeendsupport",
+    "ratedkeyedcoupling",
+    "36Vpowersupply",
+    "logicinterface",
+    "cables/freight/VAT",
+    "newHIWINrail"
+  ],
+  "full10kN_machine_or_ISO_verified": false,
+  "scope_limits": [
+    "10kNmotor/screwfeasibilitydoesnotverifysingle3030frame,grips,guideoffsetmoments,orloadcellaccuracy.",
+    "2tloadcellnominal19613Nmaymeet13kNcapacitymarginbutCASmodel/accuracyandISOforceverificationhandledbyparent.",
+    "Aloadcell30%marginisnotanoverloadsetpoint;testforceceilingremains10kN.",
+    "Current/thermal/low-speedtestsandcomponenttraceabilityrequiredforratedfinalmachine."
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "schema": "engineering-3d-modeling.spec_coverage.v1",
+  "project": "D:\\Codex\\Projects\\3D_Printer\\Open-Pull-Profile-v0.3\\profile\\single3030-v0.5",
+  "generated_at": "2026-11-29T08:16:11.132952Z",
+  "status": "pass",
+  "checks": [
+    {
+      "check": "feature:left_reaction_adapter",
+      "status": "pass"
+    },
+    {
+      "check": "feature:right_reaction_adapter",
+      "status": "pass"
+    },
+    {
+      "check": "feature:pull_sleeve_lower",
+      "status": "pass"
+    },
+    {
+      "check": "feature:pull_sleeve_upper",
+      "status": "pass"
+    },
+    {
+      "check": "feature:fixed_grip_lower",
+      "status": "pass"
+    },
+    {
+      "check": "feature:moving_grip_lower",
+      "status": "pass"
+    },
+    {
+      "check": "feature:foot1",
+      "status": "pass"
+    },
+    {
+      "check": "feature:limit1",
+      "status": "pass"
+    },
+    {
+      "check": "feature:electronics_case",
+      "status": "pass"
+    },
+    {
+      "check": "placement:base3030",
+      "status": "pass"
+    },
+    {
+      "check": "placement:reaction_spine",
+      "status": "pass"
+    },
+    {
+      "check": "placement:rail",
+      "status": "pass"
+    },
+    {
+      "check": "placement:load_cell",
+      "status": "pass"
+    },
+    {
+      "check": "placement:lead_screw",
+      "status": "pass"
+    },
+    {
+      "check": "constraint:rail",
+      "status": "pass"
+    },
+    {
+      "check": "constraint:pull_sleeve_lower",
+      "status": "pass"
+    },
+    {
+      "check": "constraint:base3030",
+      "status": "pass"
+    },
+    {
+      "check": "parameter:base_length_mm",
+      "status": "pass"
+    },
+    {
+      "check": "parameter:spine_length_mm",
+      "status": "pass"
+    },
+    {
+      "check": "parameter:force_axis_z_mm",
+      "status": "pass"
+    },
+    {
+      "check": "parameter:rail_length_mm",
+      "status": "pass"
+    }
+  ],
+  "warnings": [],
+  "errors": [],
+  "feature_gaps": [],
+  "placement_gaps": [],
+  "constraint_gaps": [],
+  "validation_target_gaps": [],
+  "unused_geometry_parameters": [],
+  "waived_unused_geometry_parameters": []
+}

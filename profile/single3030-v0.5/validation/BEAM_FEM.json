@@ -1,0 +1,455 @@
+{
+  "schema": "single3030.independent-beam-fem.v1",
+  "generated_at_utc": "2026-11-29T08:04:11.710219+00:00",
+  "status": "design_screen_verified_against_independent_literal_fixtures",
+  "physical_test_performed": false,
+  "iso_compliance_demonstrated": false,
+  "model": {
+    "method": "genuine global stiffness matrix assembly of two-node axial and Euler-Bernoulli elements",
+    "dofs_per_node": [
+      "u",
+      "w",
+      "theta"
+    ],
+    "units": {
+      "force": "N",
+      "length": "mm",
+      "stress": "MPa=N/mm^2",
+      "moment": "N mm",
+      "rotation": "rad",
+      "energy": "N mm"
+    },
+    "linear_solver": "numpy.linalg.solve on the free-DOF stiffness submatrix",
+    "left_boundary": {
+      "u_mm": 0,
+      "w_mm": 0,
+      "theta_rad": 0
+    },
+    "right_loads": {
+      "axial_force": "F",
+      "transverse_force_N": 0,
+      "moment": "F*e"
+    },
+    "global_stiffness_and_vectors_available_from_api": true,
+    "geometry": {
+      "steel_spine_length_mm": 650,
+      "steel_spine_global_x_mm": [
+        20,
+        670
+      ],
+      "steel_spine_global_z_mm": [
+        15,
+        115
+      ],
+      "section_width_mm": 20,
+      "section_depth_mm": 100,
+      "section_centroid_global_z_mm": 65,
+      "force_axis_global_z_mm": 172,
+      "eccentricity_mm": 107,
+      "reaction_group_centres_global_x_mm": [
+        80,
+        620
+      ],
+      "analysed_span_mm": 540,
+      "area_mm2": 2000,
+      "I_mm4": 1666666.6666666667,
+      "extreme_fibre_mm": 50,
+      "E_MPa": 200000,
+      "3030_structural_load_credit": 0
+    },
+    "boundary_interpretation": "Relative response between ideal rigid reaction sections. Left fixation removes rigid-body motion; it is not a verified physical foundation or bolt-group stiffness.",
+    "unanalysed_overhangs": "The 60 mm left and 50 mm right of reaction-group centres are outside the 540 mm element domain.",
+    "force_point_opening": "u(L)+e*theta(L), signed work-conjugate to F and M=F*e",
+    "chord_bow": "max_x abs(w(x)-[w(0)+x/L*(w(L)-w(0))]); polynomial stationary points inside each element are included",
+    "end_transverse_deflection": "w(L)-w(0) in the fixed left-section coordinate frame; not the chord bow",
+    "stress": "Element displacement recovery: N/A +/- M*c/I, both element endpoints; local concentrations excluded",
+    "modal_analysis_performed": false
+  },
+  "independent_hand_calculation": {
+    "source": "Literal numerical fixtures in tests/test_beam_fem.py, independent of source.physics and the FE implementation",
+    "equations": {
+      "axial_extension": "F*L/(E*A)",
+      "end_rotation": "F*e*L/(E*I)",
+      "bending_force_point_opening": "F*e^2*L/(E*I)",
+      "force_point_opening": "F*L/(E*A)+F*e^2*L/(E*I)",
+      "end_transverse_deflection": "F*e*L^2/(2*E*I)",
+      "chord_bow": "abs(F*e)*L^2/(8*E*I)",
+      "normal_stress": "F/A +/- F*e*c/I",
+      "strain_energy": "F*force_point_opening/2"
+    },
+    "10kN_substitution": {
+      "M_N_mm": 1070000,
+      "EA_N": 400000000,
+      "EI_N_mm2": 333333333333.3333,
+      "axial_extension_mm": 0.0135,
+      "bending_force_point_opening_mm": 0.1854738,
+      "force_point_axial_opening_mm": 0.1989738
+    },
+    "single_element_interior_bow_fixture": {
+      "inputs": {
+        "F_N": 2,
+        "L_mm": 12,
+        "e_mm": 3,
+        "E_MPa": 100,
+        "A_mm2": 4,
+        "I_mm4": 18
+      },
+      "expected_opening_mm": 0.18,
+      "expected_chord_bow_mm": 0.06,
+      "expected_bow_at_mm": 6
+    }
+  },
+  "cases": [
+    {
+      "force_N": 10000,
+      "status": "linear_elastic_design_screen_only",
+      "independent_literal_fixture": {
+        "axial_extension_mm": 0.0135,
+        "end_rotation_rad": 0.0017334,
+        "bending_force_point_opening_mm": 0.1854738,
+        "force_point_axial_opening_mm": 0.1989738,
+        "end_transverse_deflection_mm": 0.468018,
+        "chord_bow_mm": 0.1170045,
+        "max_normal_stress_MPa": 37.1,
+        "min_normal_stress_MPa": -27.1,
+        "strain_energy_N_mm": 994.869
+      },
+      "meshes": [
+        {
+          "element_count": 8,
+          "dof_count": 27,
+          "axial_extension_mm": 0.013500000000000002,
+          "end_rotation_rad": 0.0017334000000001708,
+          "bending_force_point_opening_mm": 0.18547380000001829,
+          "force_point_axial_opening_mm": 0.1989738000000183,
+          "end_transverse_deflection_mm": 0.4680180000000745,
+          "chord_bow_mm": 0.11700450000000967,
+          "signed_chord_bow_mm": -0.11700450000000967,
+          "chord_bow_at_mm": 270.0,
+          "max_normal_stress_MPa": 37.1000000000122,
+          "min_normal_stress_MPa": -27.1000000000122,
+          "strain_energy_N_mm": 994.8690000000238,
+          "support_reactions": {
+            "axial_N": -9999.999999999996,
+            "transverse_N": -1.862645149230957e-09,
+            "moment_N_mm": -1070000.000000406
+          },
+          "axial_force_balance_N": -1.0913936421275139e-11,
+          "transverse_force_balance_N": -1.2223608791828156e-09,
+          "moment_balance_N_mm": -5.993933882564306e-07,
+          "absolute_error_against_independent_literal_fixture": {
+            "axial_extension_mm": 1.734723475976807e-18,
+            "end_rotation_rad": 1.708702623837155e-16,
+            "bending_force_point_opening_mm": 1.8290924330699454e-14,
+            "force_point_axial_opening_mm": 1.8290924330699454e-14,
+            "end_transverse_deflection_mm": 7.4495964952348e-14,
+            "chord_bow_mm": 9.672818102046676e-15,
+            "max_normal_stress_MPa": 1.220001877300092e-11,
+            "min_normal_stress_MPa": 1.220001877300092e-11,
+            "strain_energy_N_mm": 2.376054908381775e-11
+          },
+          "free_dof_residuals_by_units": {
+            "max_axial_N": 1.4551915228366852e-11,
+            "max_transverse_N": 1.862645149230957e-09,
+            "max_moment_N_mm": 2.9802322387695312e-08
+          },
+          "stiffness_symmetry_max_abs_error": 0.0
+        },
+        {
+          "element_count": 16,
+          "dof_count": 51,
+          "axial_extension_mm": 0.013500000000000035,
+          "end_rotation_rad": 0.0017333999999988136,
+          "bending_force_point_opening_mm": 0.18547379999987307,
+          "force_point_axial_opening_mm": 0.1989737999998731,
+          "end_transverse_deflection_mm": 0.46801799999956323,
+          "chord_bow_mm": 0.11700449999994644,
+          "signed_chord_bow_mm": -0.11700449999994644,
+          "chord_bow_at_mm": 270.0,
+          "max_normal_stress_MPa": 37.10000000000226,
+          "min_normal_stress_MPa": -27.100000000002233,
+          "strain_energy_N_mm": 994.8689999947871,
+          "support_reactions": {
+            "axial_N": -10000.000000000025,
+            "transverse_N": 1.0331859812140465e-08,
+            "moment_N_mm": -1069999.9999974687
+          },
+          "axial_force_balance_N": 3.637978807091713e-12,
+          "transverse_force_balance_N": -1.3998942449688911e-08,
+          "moment_balance_N_mm": -4.428409738466144e-06,
+          "absolute_error_against_independent_literal_fixture": {
+            "axial_extension_mm": 3.469446951953614e-17,
+            "end_rotation_rad": 1.186334017133639e-15,
+            "bending_force_point_opening_mm": 1.2692624729027102e-13,
+            "force_point_axial_opening_mm": 1.268984917146554e-13,
+            "end_transverse_deflection_mm": 4.367617378875366e-13,
+            "chord_bow_mm": 5.355438315035599e-14,
+            "max_normal_stress_MPa": 2.2595258997171186e-12,
+            "min_normal_stress_MPa": 2.2311041902867146e-12,
+            "strain_energy_N_mm": 5.21288257004926e-09
+          },
+          "free_dof_residuals_by_units": {
+            "max_axial_N": 2.9103830456733704e-11,
+            "max_transverse_N": 1.6763806343078613e-08,
+            "max_moment_N_mm": 2.9802322387695312e-08
+          },
+          "stiffness_symmetry_max_abs_error": 0.0
+        },
+        {
+          "element_count": 32,
+          "dof_count": 99,
+          "axial_extension_mm": 0.013499999999999967,
+          "end_rotation_rad": 0.0017333999999253442,
+          "bending_force_point_opening_mm": 0.18547379999201183,
+          "force_point_axial_opening_mm": 0.19897379999201179,
+          "end_transverse_deflection_mm": 0.4680179999714342,
+          "chord_bow_mm": 0.11700449999517765,
+          "signed_chord_bow_mm": -0.11700449999517765,
+          "chord_bow_at_mm": 270.0,
+          "max_normal_stress_MPa": 37.099999999989315,
+          "min_normal_stress_MPa": -27.099999999989343,
+          "strain_energy_N_mm": 994.8689999387371,
+          "support_reactions": {
+            "axial_N": -9999.999999999993,
+            "transverse_N": 2.3492611944675446e-07,
+            "moment_N_mm": -1069999.9998917412
+          },
+          "axial_force_balance_N": 2.1827872842550278e-11,
+          "transverse_force_balance_N": 3.725290298461914e-09,
+          "moment_balance_N_mm": 2.4214095901697874e-06,
+          "absolute_error_against_independent_literal_fixture": {
+            "axial_extension_mm": 3.2959746043559335e-17,
+            "end_rotation_rad": 7.465577635257237e-14,
+            "bending_force_point_opening_mm": 7.988165684480464e-12,
+            "force_point_axial_opening_mm": 7.988221195631695e-12,
+            "end_transverse_deflection_mm": 2.8565816379000353e-11,
+            "chord_bow_mm": 4.822350851974022e-12,
+            "max_normal_stress_MPa": 1.0686562745831907e-11,
+            "min_normal_stress_MPa": 1.0658141036401503e-11,
+            "strain_energy_N_mm": 6.126288099039812e-08
+          },
+          "free_dof_residuals_by_units": {
+            "max_axial_N": 1.1641532182693481e-10,
+            "max_transverse_N": 1.7881393432617188e-07,
+            "max_moment_N_mm": 4.470348358154297e-07
+          },
+          "stiffness_symmetry_max_abs_error": 0.0
+        }
+      ],
+      "opening_mesh_range_mm": 8.006512119962395e-12,
+      "chord_bow_mesh_range_mm": 4.832023670076069e-12
+    },
+    {
+      "force_N": 13000,
+      "status": "linear_elastic_design_screen_only",
+      "independent_literal_fixture": {
+        "axial_extension_mm": 0.01755,
+        "end_rotation_rad": 0.00225342,
+        "bending_force_point_opening_mm": 0.24111594,
+        "force_point_axial_opening_mm": 0.25866594,
+        "end_transverse_deflection_mm": 0.6084234,
+        "chord_bow_mm": 0.15210585,
+        "max_normal_stress_MPa": 48.23,
+        "min_normal_stress_MPa": -35.23,
+        "strain_energy_N_mm": 1681.32861
+      },
+      "meshes": [
+        {
+          "element_count": 8,
+          "dof_count": 27,
+          "axial_extension_mm": 0.017550000000000003,
+          "end_rotation_rad": 0.00225342000000022,
+          "bending_force_point_opening_mm": 0.24111594000002357,
+          "force_point_axial_opening_mm": 0.2586659400000236,
+          "end_transverse_deflection_mm": 0.6084234000000961,
+          "chord_bow_mm": 0.1521058500000134,
+          "signed_chord_bow_mm": -0.1521058500000134,
+          "chord_bow_at_mm": 270.0,
+          "max_normal_stress_MPa": 48.23000000001319,
+          "min_normal_stress_MPa": -35.23000000001319,
+          "strain_energy_N_mm": 1681.3286100001467,
+          "support_reactions": {
+            "axial_N": -13000.0,
+            "transverse_N": -1.5279510989785194e-09,
+            "moment_N_mm": -1391000.0000004396
+          },
+          "axial_force_balance_N": 0.0,
+          "transverse_force_balance_N": -2.86672729998827e-09,
+          "moment_balance_N_mm": -1.1796655599027872e-06,
+          "absolute_error_against_independent_literal_fixture": {
+            "axial_extension_mm": 3.469446951953614e-18,
+            "end_rotation_rad": 2.203098814490545e-16,
+            "bending_force_point_opening_mm": 2.3564483697668948e-14,
+            "force_point_axial_opening_mm": 2.3592239273284576e-14,
+            "end_transverse_deflection_mm": 9.614531393253856e-14,
+            "chord_bow_mm": 1.3405943022348765e-14,
+            "max_normal_stress_MPa": 1.319477860306506e-11,
+            "min_normal_stress_MPa": 1.319477860306506e-11,
+            "strain_energy_N_mm": 1.4665602066088468e-10
+          },
+          "free_dof_residuals_by_units": {
+            "max_axial_N": 1.4551915228366852e-11,
+            "max_transverse_N": 1.862645149230957e-09,
+            "max_moment_N_mm": 1.4901161193847656e-08
+          },
+          "stiffness_symmetry_max_abs_error": 0.0
+        },
+        {
+          "element_count": 16,
+          "dof_count": 51,
+          "axial_extension_mm": 0.017550000000000045,
+          "end_rotation_rad": 0.0022534199999984577,
+          "bending_force_point_opening_mm": 0.24111593999983497,
+          "force_point_axial_opening_mm": 0.258665939999835,
+          "end_transverse_deflection_mm": 0.6084233999994322,
+          "chord_bow_mm": 0.15210584999990162,
+          "signed_chord_bow_mm": -0.15210584999990162,
+          "chord_bow_at_mm": 270.0,
+          "max_normal_stress_MPa": 48.22999999999851,
+          "min_normal_stress_MPa": -35.22999999999851,
+          "strain_energy_N_mm": 1681.3286099944044,
+          "support_reactions": {
+            "axial_N": -13000.000000000031,
+            "transverse_N": 1.7462298274040222e-09,
+            "moment_N_mm": -1390999.9999980396
+          },
+          "axial_force_balance_N": -1.8189894035458565e-12,
+          "transverse_force_balance_N": -3.841705620288849e-09,
+          "moment_balance_N_mm": -2.3489119485020638e-06,
+          "absolute_error_against_independent_literal_fixture": {
+            "axial_extension_mm": 4.5102810375396984e-17,
+            "end_rotation_rad": 1.5421691701433815e-15,
+            "bending_force_point_opening_mm": 1.6503465261052952e-13,
+            "force_point_axial_opening_mm": 1.6497914145929826e-13,
+            "end_transverse_deflection_mm": 5.677680547933051e-13,
+            "chord_bow_mm": 9.836575998178887e-14,
+            "max_normal_stress_MPa": 1.4850343177386094e-12,
+            "min_normal_stress_MPa": 1.4850343177386094e-12,
+            "strain_energy_N_mm": 5.595666152657941e-09
+          },
+          "free_dof_residuals_by_units": {
+            "max_axial_N": 2.9103830456733704e-11,
+            "max_transverse_N": 7.450580596923828e-09,
+            "max_moment_N_mm": 1.1920928955078125e-07
+          },
+          "stiffness_symmetry_max_abs_error": 0.0
+        },
+        {
+          "element_count": 32,
+          "dof_count": 99,
+          "axial_extension_mm": 0.017549999999999958,
+          "end_rotation_rad": 0.0022534199999029473,
+          "bending_force_point_opening_mm": 0.24111593998961536,
+          "force_point_axial_opening_mm": 0.25866593998961535,
+          "end_transverse_deflection_mm": 0.6084233999628644,
+          "chord_bow_mm": 0.1521058499937352,
+          "signed_chord_bow_mm": -0.1521058499937352,
+          "chord_bow_at_mm": 270.0,
+          "max_normal_stress_MPa": 48.22999999999365,
+          "min_normal_stress_MPa": -35.22999999999361,
+          "strain_energy_N_mm": 1681.3286098101535,
+          "support_reactions": {
+            "axial_N": -12999.999999999993,
+            "transverse_N": 4.1117891669273376e-07,
+            "moment_N_mm": -1390999.9998529842
+          },
+          "axial_force_balance_N": -1.0913936421275139e-10,
+          "transverse_force_balance_N": 3.166496753692627e-08,
+          "moment_balance_N_mm": 1.721148146316409e-05,
+          "absolute_error_against_independent_literal_fixture": {
+            "axial_extension_mm": 4.163336342344337e-17,
+            "end_rotation_rad": 9.705257431047443e-14,
+            "bending_force_point_opening_mm": 1.0384637594285095e-11,
+            "force_point_axial_opening_mm": 1.0384637594285095e-11,
+            "end_transverse_deflection_mm": 3.7135516883779474e-11,
+            "chord_bow_mm": 6.264794238930449e-12,
+            "max_normal_stress_MPa": 6.345146630337695e-12,
+            "min_normal_stress_MPa": 6.387779194483301e-12,
+            "strain_energy_N_mm": 1.8984655980602838e-07
+          },
+          "free_dof_residuals_by_units": {
+            "max_axial_N": 1.1641532182693481e-10,
+            "max_transverse_N": 1.1920928955078125e-07,
+            "max_moment_N_mm": 4.76837158203125e-07
+          },
+          "stiffness_symmetry_max_abs_error": 0.0
+        }
+      ],
+      "opening_mesh_range_mm": 1.040822983355838e-11,
+      "chord_bow_mesh_range_mm": 6.278200181952798e-12
+    }
+  ],
+  "mesh_check_interpretation": "This end-force/end-moment load gives linear axial and quadratic bending fields. Cubic Hermite elements represent it exactly apart from roundoff, so n=8/16/32 agreement verifies assembly and polynomial reproduction. It is not a mesh-convergence demonstration for 3D joints, holes, contact or shear effects.",
+  "verification": {
+    "runtime": {
+      "python": "3.12.14",
+      "numpy": "2.3.5",
+      "executable": "C:\\Users\\drdav\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe"
+    },
+    "tdd_red": {
+      "command": "python -m unittest discover -s tests -p test_beam_fem.py -v",
+      "exit_code": 1,
+      "test_count": 9,
+      "failures": 9,
+      "errors": 0,
+      "reason": "Required assembled axial/bending FE solver was not implemented",
+      "evidence_tool_chunk": "653640"
+    },
+    "tdd_green": {
+      "command": "python -m unittest discover -s tests -p test_beam_fem.py -v",
+      "exit_code": 0,
+      "test_count": 9,
+      "failures": 0,
+      "errors": 0,
+      "evidence_tool_chunk": "19b779"
+    },
+    "full_applicable_suite": {
+      "command": "python -m unittest discover -s tests -v",
+      "exit_code": 0,
+      "test_count": 47,
+      "groups": {
+        "beam_fem": 9,
+        "force_guard": 26,
+        "model": 5,
+        "physics": 7
+      },
+      "elapsed_seconds": 12.229,
+      "evidence_tool_chunks": [
+        "a1c1aa",
+        "01d5b0"
+      ]
+    },
+    "test_coverage": [
+      "independent 10kN and 13kN literals",
+      "pure axial response",
+      "assembled global matrix symmetry and K*d-f reactions",
+      "force and moment equilibrium",
+      "negative eccentricity sign",
+      "within-element chord-bow extrema",
+      "n8/n16/n32 polynomial reproduction",
+      "zero-load response",
+      "invalid/nonfinite physical inputs"
+    ],
+    "sha256": {
+      "source/beam_fem.py": "8f37d53188ba3e98f375619e4bee9d0399e9c045b36c6aba6728c9cfb16f57b0",
+      "tests/test_beam_fem.py": "2ab3b62452aa509cc144c777f4def894d8bcf2c8879102d0fdc811c4adaab4c4"
+    }
+  },
+  "api": {
+    "function": "source.beam_fem.solve_eccentric_cantilever",
+    "signature": "solve_eccentric_cantilever(force_N, length_mm, eccentricity_mm, E_MPa, area_mm2, I_mm4, *, n_elements=16, extreme_fibre_mm=None)",
+    "example": "solve_eccentric_cantilever(10000, 540, 107, 200000, 2000, 1666666.6666666667, n_elements=16, extreme_fibre_mm=50)",
+    "dependency": "Existing numpy only; no new libraries, no external API or live device use",
+    "documentation": "Module docstring and function docstring in source/beam_fem.py"
+  },
+  "limitations": [
+    "No physical load test, proof load or calibration was performed.",
+    "No ISO conformity or metrological machine-class claim follows from this 1D model.",
+    "Elastic modulus is assumed; material grade and yield strength are not certified.",
+    "No fastener preload, bolt-group flexibility, joint slip or contact separation is modeled.",
+    "No local bracket, bearing, screw, load-cell or grip stresses are modeled.",
+    "No shear deformation, torsion, plasticity, geometric nonlinearity or dynamics is modeled.",
+    "10 kN and 13 kN are independent static design-screen cases, not measured capacities or approved operating limits.",
+    "The original unidentified 3030 section receives zero structural load credit."
+  ]
+}

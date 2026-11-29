@@ -1,0 +1,142 @@
+{
+  "method": "exact BRep boolean intersections at discrete positions; not a continuous collision proof",
+  "source_sha256": "fd3b567e9028b61023b773b79fd8bc103e7179a8d920ead8a26a4c2ccb08cca5",
+  "positions": [
+    {
+      "travel_mm": 0,
+      "parts": 56,
+      "intersections": [
+        {
+          "parts": [
+            "load_cell",
+            "cell_anchor_stud"
+          ],
+          "intersection_mm3": 494.8008429403934
+        },
+        {
+          "parts": [
+            "load_cell",
+            "cell_grip_stud"
+          ],
+          "intersection_mm3": 494.8008429403926
+        },
+        {
+          "parts": [
+            "lead_screw",
+            "shaft_locknut"
+          ],
+          "intersection_mm3": 283.30882550072783
+        }
+      ]
+    },
+    {
+      "travel_mm": 20,
+      "parts": 53,
+      "intersections": [
+        {
+          "parts": [
+            "load_cell",
+            "cell_anchor_stud"
+          ],
+          "intersection_mm3": 494.8008429403934
+        },
+        {
+          "parts": [
+            "load_cell",
+            "cell_grip_stud"
+          ],
+          "intersection_mm3": 494.8008429403926
+        },
+        {
+          "parts": [
+            "lead_screw",
+            "shaft_locknut"
+          ],
+          "intersection_mm3": 283.30882550072783
+        }
+      ]
+    },
+    {
+      "travel_mm": 40,
+      "parts": 53,
+      "intersections": [
+        {
+          "parts": [
+            "load_cell",
+            "cell_anchor_stud"
+          ],
+          "intersection_mm3": 494.8008429403934
+        },
+        {
+          "parts": [
+            "load_cell",
+            "cell_grip_stud"
+          ],
+          "intersection_mm3": 494.8008429403926
+        },
+        {
+          "parts": [
+            "lead_screw",
+            "shaft_locknut"
+          ],
+          "intersection_mm3": 283.30882550072783
+        }
+      ]
+    },
+    {
+      "travel_mm": 60,
+      "parts": 53,
+      "intersections": [
+        {
+          "parts": [
+            "load_cell",
+            "cell_anchor_stud"
+          ],
+          "intersection_mm3": 494.8008429403934
+        },
+        {
+          "parts": [
+            "load_cell",
+            "cell_grip_stud"
+          ],
+          "intersection_mm3": 494.8008429403926
+        },
+        {
+          "parts": [
+            "lead_screw",
+            "shaft_locknut"
+          ],
+          "intersection_mm3": 283.30882550072783
+        }
+      ]
+    },
+    {
+      "travel_mm": 80,
+      "parts": 53,
+      "intersections": [
+        {
+          "parts": [
+            "load_cell",
+            "cell_anchor_stud"
+          ],
+          "intersection_mm3": 494.8008429403934
+        },
+        {
+          "parts": [
+            "load_cell",
+            "cell_grip_stud"
+          ],
+          "intersection_mm3": 494.8008429403926
+        },
+        {
+          "parts": [
+            "lead_screw",
+            "shaft_locknut"
+          ],
+          "intersection_mm3": 283.30882550072783
+        }
+      ]
+    }
+  ],
+  "assembly_ready": false
+}

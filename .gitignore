@@ -7,3 +7,5 @@ __pycache__/
 profile/cad/*.log
 profile/build-v0.3/cad/*.step
 profile/study-v0.4/**/*.step
+# Native viewport screenshot can race the GUI; use the verified BRep-derived review image.
+profile/single3030-v0.5/review/isometric.png

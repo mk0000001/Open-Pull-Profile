@@ -1,0 +1,476 @@
+{
+  "schema_version": 1,
+  "latest_scope_note": "Preserved2kNpartial-rangeoptiononly.Followingfull-sizeISOdiscussion,10kNdrivefeasibilityisrecordedseparatelyindrive-10kn-feasibility.json;newshortrailsareinrail-sourcing.json.DoNOTusePG27/BK12for10kN.",
+  "checked_on": "2026-11-29",
+  "scope": "Single700mm3030 column tensile tester drive sourcing only; nominal2kN,23C,1~50mm/min. Existing3030profile0KRW; Q2rail excluded per latest user request, new short rail sourced separately; owner-machined CNC parts and prints excluded.",
+  "result": "Prefer PG27+SFU1605+traceably-rated BK12/BF12 support. Technical topology selected; screw brand, option prices, stock and delivered total still open. No purchase or contact performed.",
+  "configurations": [
+    {
+      "id": "A-preferred",
+      "recommended_rank": 1,
+      "motor": "17HS19-1684S-PG27",
+      "screw": "SFU1605 C7, exact manufacturer and shaft length not yet frozen",
+      "lead_mm": 5,
+      "efficiency_assumption": 0.9,
+      "work_axial_force_N": 2000,
+      "required_screw_torque_Nm": 1.768388256576615,
+      "required_screw_torque_with_20pct_allowance_Nm": 2.1220659078919377,
+      "required_torque_at_2600N_Nm": 2.2989047335495996,
+      "gearbox_max_permissible_output_Nm": 3,
+      "gearbox_torque_limit_over_work_torque": 1.6964600329384882,
+      "support": {
+        "preferred": "THK BK12+BF12",
+        "dynamic_axial_rating_N": 6660,
+        "permissible_axial_N": 3250,
+        "permissible_to_work_ratio": 1.625,
+        "alternate": "SYK BK12 limit3040N; separate approved drawing required"
+      },
+      "coupling": "SUNG-IL SDWA31C nominal8x10 bores,4Nm permissible; exact bore/slip check pending",
+      "speed_points": [
+        {
+          "travel_mm_min": 1,
+          "screw_rpm": 0.2,
+          "motor_rpm": 5.370000000000001
+        },
+        {
+          "travel_mm_min": 5,
+          "screw_rpm": 1,
+          "motor_rpm": 26.85
+        },
+        {
+          "travel_mm_min": 10,
+          "screw_rpm": 2,
+          "motor_rpm": 53.7
+        },
+        {
+          "travel_mm_min": 20,
+          "screw_rpm": 4,
+          "motor_rpm": 107.4
+        },
+        {
+          "travel_mm_min": 50,
+          "screw_rpm": 10,
+          "motor_rpm": 268.5
+        }
+      ],
+      "screw_and_nut_2kN_rating_verified_for_actual_procurement": false,
+      "continuous_2kN_machine_validated": false,
+      "procurement_ready": false
+    },
+    {
+      "id": "B-conditional-compact",
+      "recommended_rank": 2,
+      "motor": "17HS19-1684S-PG27",
+      "screw": "SFU1204 C7, conditional alternative only",
+      "lead_mm": 4,
+      "efficiency_assumption": 0.9,
+      "work_axial_force_N": 2000,
+      "required_screw_torque_Nm": 1.4147106052612919,
+      "required_screw_torque_with_20pct_allowance_Nm": 1.6976527263135504,
+      "required_torque_at_2600N_Nm": 1.8391237868396795,
+      "gearbox_max_permissible_output_Nm": 3,
+      "gearbox_torque_limit_over_work_torque": 2.1205750411731104,
+      "support": {
+        "preferred": "THK BK10+BF10",
+        "dynamic_axial_rating_N": 6080,
+        "permissible_axial_N": 3100,
+        "permissible_to_work_ratio": 1.55
+      },
+      "coupling": "Same motor8mm to typical SFU1204 coupling end8mm; check selected shaft drawing; do not buy8x10 blindly",
+      "speed_points": [
+        {
+          "travel_mm_min": 1,
+          "screw_rpm": 0.25,
+          "motor_rpm": 6.7125
+        },
+        {
+          "travel_mm_min": 5,
+          "screw_rpm": 1.25,
+          "motor_rpm": 33.5625
+        },
+        {
+          "travel_mm_min": 10,
+          "screw_rpm": 2.5,
+          "motor_rpm": 67.125
+        },
+        {
+          "travel_mm_min": 20,
+          "screw_rpm": 5,
+          "motor_rpm": 134.25
+        },
+        {
+          "travel_mm_min": 50,
+          "screw_rpm": 12.5,
+          "motor_rpm": 335.625
+        }
+      ],
+      "screw_and_nut_2kN_rating_verified_for_actual_procurement": false,
+      "continuous_2kN_machine_validated": false,
+      "procurement_ready": false
+    }
+  ],
+  "formulas": {
+    "torque": "T=F*p/(2*pi*eta), p in metres/rev",
+    "screw_rpm": "n=v_mm_per_min/lead_mm",
+    "motor_rpm": "n_motor=gear_ratio*n_screw",
+    "copper_heat": "Pcu=2*I_RMS^2*R_phase under sinusoidal two-phase drive; approximate only",
+    "margin": "Permissible support load/work load; not whole-machine safety factor"
+  },
+  "motor_evidence": {
+    "product_current_A_phase": 1.68,
+    "current_page_phase_resistance_ohm": 1.8,
+    "gearbox_efficiency": 0.8,
+    "gear_ratio": 26.85,
+    "shaft_axial_limit_N": 50,
+    "shaft_radial_limit_N": 100,
+    "holding_torque_without_gearbox_Nm": 0.52,
+    "holding_torque_used_as_running_rating": false,
+    "curve_limits": "Published PG27 curve at24V/1.68A/half-step has output axis3~28rpm. 0.2~<3rpm not directly represented. Actual TMC2209 current convention and driver waveform differ; do not certify torque from this chart.",
+    "gearbox_continuous_rating_note": "Manufacturer states maximum permissible3Nm, transient5Nm. Continuous duty service life/thermal data not supplied;3Nm is a ceiling, not tested full-machine continuous rating."
+  },
+  "current_plan": {
+    "status": "Provisional commissioning recommendation only",
+    "run_current_A_RMS_initial": 1,
+    "run_current_A_RMS_conservative_ceiling_until_current_definition_confirmed": 1.18,
+    "reason": "Legacy motor sheet labels1.68A DC/phase. Treat1.68A as peak conservative ceiling, 1.68/sqrt(2)=1.188A RMS. New electrical revision may differ. Never set Klipper1.68 blindly.",
+    "Pcu_W_at_1A_RMS": 3.6,
+    "Pcu_W_at_1_18A_RMS": 5.012639999999999,
+    "driver": "Actual SKR Mini E3 revision and cooling must be confirmed. Fan/heatsink and temperature/status monitoring; spreadCycle preferred; no blanket2A board guarantee.",
+    "hold_current": "Do not automatically reduce/disable while specimen remains loaded. Define controlled unloading/hold strategy with machine-level control."
+  },
+  "cad_interfaces_mm": {
+    "motor": {
+      "status": "Legacy drawing visually verified; current revision not approved",
+      "body_max_square": 42.3,
+      "body_length": 48,
+      "gearbox_diameter": 36,
+      "gearbox_length": 35,
+      "total_body_length": 83,
+      "shaft_diameter": 8,
+      "shaft_projection": 20,
+      "shaft_flat_length": 15,
+      "pilot_diameter": 22,
+      "pilot_projection": 2,
+      "mounting": "4-M3 on PCD28; cardinal axis locations [(14,0),(0,14),(-14,0),(0,-14)] around shaft; thread depth not specified. Do not substitute31x31NEMA17 hole pattern.",
+      "local_drawing": "PG27-manufacturer-legacy-drawing-mirror.pdf"
+    },
+    "THK_BK12": {
+      "shaft_bore": 12,
+      "width": 60,
+      "height": 43,
+      "axis_height": 25,
+      "body_axis_length": 25,
+      "overall_axis_length_with_locknut": 29,
+      "mount_holes": "4x6.6 through,46mm transverse x13mm axial;10.8 counterbore depth1.5",
+      "source_pdf_pages_1_based": [
+        14,
+        15
+      ]
+    },
+    "THK_BF12": {
+      "shaft_bore": 10,
+      "width": 60,
+      "height": 43,
+      "axis_height": 25,
+      "axis_length": 20,
+      "mount_holes": "2x6.6 through,46mm spacing transverse;10.8 counterbore depth1.5",
+      "source_pdf_pages_1_based": [
+        22,
+        23
+      ]
+    },
+    "screw1605_reference": {
+      "status": "Envelope only; actual seller's nut/shaft drawing must replace this before machining",
+      "nominal_diameter": 16,
+      "lead": 5,
+      "nut_body_diameter": 28,
+      "flange_diameter": 48,
+      "flange_PCD": 38,
+      "flange_hole_diameter": 5.5,
+      "nut_length_reference": 50,
+      "flange_thickness": 10,
+      "fix_bearing_journal": 12,
+      "lock_thread": "M12x1",
+      "coupling_journal_reference": 10,
+      "supported_journal": 10,
+      "warning": "SFU1605 vendors have42/44/50mm nut lengths and differing hole angular patterns. Current reference is Mecheltron1001-605-xxxx, not a promise of MIZO interchangeability."
+    },
+    "coupling": {
+      "model": "SDWA31C",
+      "outer_diameter": 31.8,
+      "length": 33.5,
+      "shaft_insert_length_each": 11.6,
+      "bore_target": "8x10 if standard selected1605shaft; final slip torque and bore availability pending"
+    }
+  },
+  "procurement": [
+    {
+      "part": "PG27 motor",
+      "qty": 1,
+      "source_id": "MOTOR",
+      "display_price": 30.17,
+      "currency": "USD",
+      "shipping_final": null,
+      "stock": "China in-stock displayed; Korea checkout not run",
+      "rating_status": "Official specs and torque curve found; motor duty/thermal performance on actual SKR not measured"
+    },
+    {
+      "part": "SFU1605 screw+nut",
+      "qty": 1,
+      "source_id": "MIZO1605",
+      "base_display_price_KRW": 50000,
+      "length_option": "300/350mm candidates per latest layout; actual seller supports300mm and400mm options,350mm custom machining or alternate supplier may be required; exact shaft overall and stroke set by parentCAD",
+      "option_total_KRW": null,
+      "shipping_display_KRW": 3300,
+      "stock": "Sold-out text visible; option stock unverified",
+      "rating_status": "Actual manufacturer/Ca/C0a unknown. Budget reference only, not approved2kN procurement"
+    },
+    {
+      "part": "THK BK12 fixed support including rated bearing set+locknut",
+      "qty": 1,
+      "source_id": "THK",
+      "final_price_KRW": null,
+      "stock": "domestic exact-brand price and delivery quotation required; no inquiry sent",
+      "rating_status": "Ca6660N/permissible3250N"
+    },
+    {
+      "part": "THK BF12 supported unit+snapring",
+      "qty": 1,
+      "source_id": "THK",
+      "final_price_KRW": null,
+      "rating_status": "Radial support only, not2kN thrust path"
+    },
+    {
+      "part": "SUNG-IL SDWA31C8x10 coupling",
+      "qty": 1,
+      "source_id": "COUPLING_OFFER",
+      "base_display_price_KRW": 24000,
+      "shipping_display_KRW": 3500,
+      "option_total_KRW": null,
+      "stock": "Sold-out text visible; exact bores and stock unverified",
+      "rating_status": "Body permissible4Nm; exact-bore slip capacity/shaft tolerance pending"
+    },
+    {
+      "part": "Traceable SFU1605 manufacturer/own-brand alternative",
+      "qty": 1,
+      "source_id": "SCREW_REFERENCE",
+      "price": null,
+      "shipping": null,
+      "rating_status": "Mecheltron1001-605-xxxx Ca7.6kN/C0a17.5kN; Korean delivery and exact length quote unresolved"
+    },
+    {
+      "part": "Generic domestic BK12 price reference, not substitution",
+      "qty": 0,
+      "source_id": "DOMESTIC_BK12",
+      "display_price_KRW": 50000,
+      "shipping_display_KRW": 3000,
+      "rating_status": "No traceable manufacturer; must not attach THK/SYK ratings"
+    }
+  ],
+  "budget": {
+    "target_full_machine_KRW": 600000,
+    "hard_full_machine_limit_exclusive_KRW": 800000,
+    "drive_planning_cap_KRW": 300000,
+    "cap_is": "Internal allocation proposed for motor+screw/nut+fixed/free supports+coupling+shipping, not vendor quote",
+    "delivered_total_confirmed": false,
+    "known_price_sum_warning": "Do not sum the foreignUSD motor base and sold-out/base-option domestic listings into a final purchasable total. Supports with verified brand rating remain unpriced.",
+    "KRW_foreign_exchange_used": null
+  },
+  "screened_out": [
+    {
+      "option": "PG5+SFU1605",
+      "reason": "At2kN eta0.9 nominal1.768Nm;20%allowance2.122Nm exceeds conservative2Nm PDF cap. Published page/PDF rating conflicts and lower-current real torque not demonstrated."
+    },
+    {
+      "option": "PG5+SFU1204",
+      "reason": "Theoretical1.415Nm,20%allowance1.698Nm under2Nm, but torque-speed/current margin and exact nut rating weaker thanPG27; not shortlisted for continuous2kN."
+    },
+    {
+      "option": "TR12 lead2+PG27",
+      "reason": "At assumedeta0.25~0.4 needs1.59~2.55Nm before seal/preload/start friction. Exact lead/thread/nut material and PV/axial rating not sourced. GenericT12nut is not accepted for2kN continuous load."
+    }
+  ],
+  "load_path_constraints": [
+    "Route2kN through ballnut->screw->fixed angular-contact bearing assembly->CNC metal bracket->structure. Motor/coupling transmit torsion only; motor axial50N must not see test thrust.",
+    "Prefer loaded screw span in tension; otherwise check buckling using actual root diameter and free span before acceptance.",
+    "BF side must permit axial thermal float. Do not clamp bothends accidentally.",
+    "CNC/rail/frame/grips/loadcell capacity and machine physical validation belong to parent design; no entire machine rating established."
+  ],
+  "sources": [
+    {
+      "id": "MOTOR",
+      "title": "STEPPERONLINE 17HS19-1684S-PG27 product",
+      "url": "https://www.omc-stepperonline.com/nema-17-stepper-motor-bipolar-l-48mm-w-gear-ratio-27-1-planetary-gearbox-17hs19-1684s-pg27",
+      "kind": "manufacturer product and price",
+      "checked_on": "2026-11-29",
+      "notes": "USD30.17; China inventory displayed. Korean shipping, checkout total and current revision drawing unconfirmed."
+    },
+    {
+      "id": "MOTOR_DE",
+      "title": "Same motor official specification page",
+      "url": "https://www.omc-stepperonline.com/de/nema-17-schrittmotor-bipolar-l-48mm-w-uebersetzungsverhaeltnis-27-1-planetengetriebe-17hs19-1684s-pg27",
+      "kind": "manufacturer specifications",
+      "checked_on": "2026-11-29"
+    },
+    {
+      "id": "PG27_CURVE",
+      "title": "PG27 official pull-out torque curve",
+      "url": "https://www.omc-stepperonline.com/download/17HS19-1684S-PG27_Torque_Curve.pdf",
+      "kind": "manufacturer torque-speed curve",
+      "checked_on": "2026-11-29",
+      "notes": "1.68A/24V/half step; output speed axis3~28rpm; maximum permissible output torque3Nm overrides higher plotted pull-out torque."
+    },
+    {
+      "id": "PG27_CURRENT_DRAWING",
+      "title": "PG27 current linked full datasheet",
+      "url": "https://files.omc-stepperonline.com/17HS19-1684S-PG27_Full_Datasheet.pdf",
+      "kind": "manufacturer current drawing link",
+      "checked_on": "2026-11-29",
+      "notes": "Official link resolved; graphic dimensions not extracted. Direct local download encountered remote website challenge. Do not treat legacy hole geometry as current approved manufacturing drawing."
+    },
+    {
+      "id": "PG27_LEGACY_DRAWING",
+      "title": "STEPPERONLINE Rev A PG27 drawing, manufacturer document hosted as product attachment",
+      "url": "https://m.media-amazon.com/images/I/A1pRS5UMyWL.pdf",
+      "kind": "manufacturer legacy drawing",
+      "checked_on": "2026-11-29",
+      "notes": "Downloaded and visually checked. Current electrical page differs; geometry is preliminary until revision confirmed."
+    },
+    {
+      "id": "PG5_PRODUCT",
+      "title": "STEPPERONLINE PG5 official product",
+      "url": "https://www.omc-stepperonline.com/nema-17-stepper-motor-bipolar-l-48mm-w-gear-ratio-5-1-planetary-gearbox-17hs19-1684s-pg5",
+      "kind": "manufacturer product",
+      "checked_on": "2026-11-29"
+    },
+    {
+      "id": "PG5_CURVE",
+      "title": "PG5 official torque curve",
+      "url": "https://www.omc-stepperonline.com/download/17HS19-1684S-PG5_Torque_Curve.pdf",
+      "kind": "manufacturer curve",
+      "checked_on": "2026-11-29",
+      "notes": "PDF max permissible2Nm conflicts with product page3Nm; use2Nm conservatively until manufacturer resolves."
+    },
+    {
+      "id": "THK",
+      "title": "THK support unit official catalog",
+      "url": "https://tech.thk.com/en/products/pdf/en_a15_319.pdf",
+      "kind": "manufacturer ratings and drawings",
+      "checked_on": "2026-11-29",
+      "notes": "PDF index5 ratings;13/14 BK dimensions;21/22 BF dimensions. Downloaded and four dimension pages visually verified."
+    },
+    {
+      "id": "SYK",
+      "title": "SYK BK12",
+      "url": "https://www.syk-tw.com/en/product/201701110002/4/1185",
+      "kind": "manufacturer rated alternative support",
+      "checked_on": "2026-11-29"
+    },
+    {
+      "id": "SRTECH",
+      "title": "SR TECH BK support units",
+      "url": "https://srfa.kr/product/support-unit-bk/",
+      "kind": "domestic supplier ratings and drawings",
+      "checked_on": "2026-11-29",
+      "notes": "BK12 dynamic725kgf/limit310kgf. Quote-only; no verified checkout price."
+    },
+    {
+      "id": "SCREW_REFERENCE",
+      "title": "Mecheltron ball screw product datasheet dated2025-02-05",
+      "url": "https://www.mecheltron.info/uploads/doku/Kugelumlaufspindeln/Datasheet_Ball_Spindles_en.pdf",
+      "kind": "supplier primary own product data",
+      "checked_on": "2026-11-29",
+      "notes": "SFU1605 model1001-605-xxxx has Ca7.6kN/C0a17.5kN; not20.1kN, which belongs to SFU2010. These ratings cannot transfer to another vendor's genericSFU1605."
+    },
+    {
+      "id": "MIZO1605",
+      "title": "MIZO domestic SFU1605 screw with nut",
+      "url": "https://mizo.kr/product/sfu1605-%EB%B3%BC%EC%8A%A4%ED%81%AC%EB%A5%98-2001000mm-c7%EA%B8%89-%EC%99%B8%EA%B2%BD16-%EB%A6%AC%EB%93%9C5/109/",
+      "kind": "domestic seller offer",
+      "checked_on": "2026-11-29",
+      "notes": "Base50000KRW, length option surcharge unknown; delivery3300KRW, free above100000; sold-out text present. Manufacturer and Ca/C0a not disclosed in readable page."
+    },
+    {
+      "id": "MIZO1204",
+      "title": "MIZO domestic SFU1204 screw with nut",
+      "url": "https://mizo.kr/product/sfu1204-%EB%B3%BC%EC%8A%A4%ED%81%AC%EB%A5%98-2001200mm-c7%EA%B8%89-%EC%99%B8%EA%B2%BD12-%EB%A6%AC%EB%93%9C4/97/",
+      "kind": "domestic seller offer",
+      "checked_on": "2026-11-29",
+      "notes": "Base42000KRW, option total and stock unverified; sold-out text present; no traceable load ratings."
+    },
+    {
+      "id": "DOMESTIC_BK12",
+      "title": "Bearingstore domestic BK12",
+      "url": "https://bearingstore.co.kr/product/%EA%B5%AD%EC%82%B0-%EC%84%9C%ED%8F%AC%ED%8A%B8-%EC%9C%A0%EB%8B%88%ED%8A%B8-%EB%B3%BC%EC%8A%A4%ED%81%AC%EB%A5%98-bk-%ED%83%80%EC%9E%85-bk12/4725/",
+      "kind": "domestic seller price reference only",
+      "checked_on": "2026-11-29",
+      "notes": "50000KRW+3000delivery; sold-out text present; manufacturer not tied to THK/SYK/SR TECH rating."
+    },
+    {
+      "id": "COUPLING",
+      "title": "SUNG-IL SDW-C coupling official",
+      "url": "https://www.sungilfa.co.kr/en/products/coupling/sd/sdwc/",
+      "kind": "manufacturer ratings and geometry",
+      "checked_on": "2026-11-29",
+      "notes": "SDWA31C permissible4Nm, OD31.8,L33.5,L1 11.6. Exact8/10mm bore configuration/slip limit must be confirmed."
+    },
+    {
+      "id": "COUPLING_OFFER",
+      "title": "MTBmall SDWA31C",
+      "url": "https://mtbmall.co.kr/product/sdwa-31c-%EC%84%B1%EC%9D%BC%EA%B8%B0%EA%B3%B5-%EC%BB%A4%ED%94%8C%EB%A7%81/3726/",
+      "kind": "domestic seller offer",
+      "checked_on": "2026-11-29",
+      "notes": "24000KRW+3500delivery; bore machining/keyway option price and stock unconfirmed; sold-out text visible."
+    },
+    {
+      "id": "NBK",
+      "title": "NBK MJC30CSRD8-10 official",
+      "url": "https://www.nbk1560.com/en/products/coupling/couplicon/jaw_type/MJC-CS-RD/MJC-30CS-RD/MJC-30CS-RD-8-10/?SelectedLanguage=en",
+      "kind": "manufacturer rated coupling alternative",
+      "checked_on": "2026-11-29",
+      "notes": "Rated12.5Nm/slip9.3Nm at exact8/10 bore. Domestic final price not checked; not added as third drive configuration."
+    },
+    {
+      "id": "KLIPPER_CURRENT",
+      "title": "Klipper config reference",
+      "url": "https://www.klipper3d.org/Config_Reference.html#tmc2209",
+      "kind": "firmware official",
+      "checked_on": "2026-11-29"
+    },
+    {
+      "id": "KLIPPER_TMC",
+      "title": "Klipper TMC driver tuning",
+      "url": "https://www.klipper3d.org/TMC_Drivers.html",
+      "kind": "firmware official",
+      "checked_on": "2026-11-29"
+    },
+    {
+      "id": "BTT",
+      "title": "BTT SKR Mini E3 V3 manual",
+      "url": "https://raw.githubusercontent.com/bigtreetech/BIGTREETECH-SKR-mini-E3/master/hardware/BTT%20SKR%20MINI%20E3%20V3.0/Hardware/BTT%20SKR%20MINI%20E3%20V3.0%20user%20manual.pdf",
+      "kind": "board manufacturer official",
+      "checked_on": "2026-11-29",
+      "notes": "12/24V onboardTMC2209; actual user's board version unknown."
+    },
+    {
+      "id": "TMC",
+      "title": "Analog Devices TMC2209 datasheet rev1.09",
+      "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/TMC2209_datasheet_rev1.09.pdf",
+      "kind": "IC manufacturer official",
+      "checked_on": "2026-11-29",
+      "notes": "IC limits do not prove actual SKR board continuous thermal capability."
+    }
+  ],
+  "memory_used": [
+    {
+      "file": "MEMORY.md",
+      "lines": "705-731",
+      "purpose": "Recover legacy tester and avoid silently reusing ambiguous T12lead or under1kN design rating"
+    },
+    {
+      "file": "rollout_summaries/2026-10-29T16-02-17-3U6Z-hackaday_tensile_tester_and_aliexpress_access_diagnosis.md",
+      "lines": "17-39",
+      "rollout_id": "01a18865-d5df-71a2-b540-c5598f9da5a9"
+    }
+  ]
+}

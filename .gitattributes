@@ -6,4 +6,12 @@
 *.png binary
 *.xlsx binary
 *.zip binary
+*.brep binary
+*.msh binary
+*.npz binary
+*.vtu binary
 LICENSE -text
+# Byte-preserve signed CAD/analysis evidence and its source hashes across platforms.
+profile/single3030-v0.5/** -text whitespace=cr-at-eol
+docs/superpowers/plans/2026-11-29-single3030-iso.md -text whitespace=cr-at-eol
+docs/superpowers/specs/2026-11-29-single3030-iso-design.md -text whitespace=cr-at-eol

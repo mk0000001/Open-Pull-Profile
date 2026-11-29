@@ -13,5 +13,13 @@ jobs:
           fetch-depth: 0
       - name: Check versions, hashes, CAD containers and preserved upstream
         run: python3 profile/check_release.py
+  single3030-model:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Install pinned CAD authoring dependencies
+        run: python3 -m pip install -r profile/single3030-v0.5/requirements-model.txt
+      - name: Check physics, guard state and actual CAD geometry
+        run: python3 -m unittest discover -s profile/single3030-v0.5/tests
       # Actual solid/travel checks require FreeCAD; VALIDATION.json records the
       # checked local model. This workflow does not establish a load rating.

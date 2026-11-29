@@ -1,0 +1,217 @@
+{
+  "schema": "engineering-3d-modeling.export_step_result.v1",
+  "project": "D:\\Codex\\Projects\\3D_Printer\\Open-Pull-Profile-v0.3\\profile\\single3030-v0.5",
+  "status": "pass",
+  "steps": [
+    {
+      "step": "pending-review",
+      "status": "pass",
+      "parameter_patch_count": 0,
+      "annotation_count": 0
+    },
+    {
+      "step": "spec-coverage-audit",
+      "status": "pass",
+      "feature_gap_count": 0,
+      "unused_geometry_parameter_count": 0
+    },
+    {
+      "step": "build-and-export-step",
+      "status": "pass",
+      "source": "source\\model.py",
+      "output": "outputs\\step\\single3030-iso-tensile-tester.step",
+      "model_type": "Compound",
+      "step_files": [
+        "outputs\\step\\single3030-iso-tensile-tester.step"
+      ]
+    },
+    {
+      "step": "update-review-manifest-step",
+      "status": "pass",
+      "step_path": "../outputs\\step\\single3030-iso-tensile-tester.step"
+    },
+    {
+      "step": "write-step-manifest",
+      "status": "pass",
+      "manifest": {
+        "schema": "engineering-3d-modeling.step_manifest.v1",
+        "state": "exported",
+        "generated_for_phase": "draft_review",
+        "generated_at": "2026-11-29T08:16:04.332016Z",
+        "updated_at": "2026-11-29T08:16:04.332016Z",
+        "generated_by": "scripts/export_step.py",
+        "promoted_by": null,
+        "stale": false,
+        "stale_reason": "",
+        "previous_state": "exported",
+        "source_hash": "fd3b567e9028b61023b773b79fd8bc103e7179a8d920ead8a26a4c2ccb08cca5",
+        "parameters_hash": "0c66f3b81ff0e2390d7b4ca6d2858f4f95eb464302211380524b775bf11fe345",
+        "spec_hash": "94f62660aa6fec00d520affff5c1e3800d7b4a9a1e6a7e404f92dda26442a3ca",
+        "review_mesh_hash": "d813083cc630f494c93e59e2c5cbfbcd6b13b8e0bd403d798a13fe9e745bdc4f",
+        "step_files": [
+          {
+            "path": "outputs\\step\\single3030-iso-tensile-tester.step",
+            "sha256": "d1f30e2398ec789dbc8dbdd19f9fc91ac9facce61a4cc6edfc2b22ca79b326d8"
+          }
+        ],
+        "export_kind": "direct_step",
+        "script_version": "export_step.v1",
+        "validation_summary": {
+          "step_files": [
+            {
+              "path": "outputs\\step\\single3030-iso-tensile-tester.step",
+              "sha256": "d1f30e2398ec789dbc8dbdd19f9fc91ac9facce61a4cc6edfc2b22ca79b326d8",
+              "bytes": 2650623,
+              "readable": true,
+              "looks_like_step": true
+            }
+          ],
+          "geometry": {
+            "status": "pass",
+            "signature": [
+              [
+                -10.0,
+                -80.0,
+                -27.0
+              ],
+              [
+                1000.0,
+                190.0,
+                235.0
+              ],
+              [
+                1010.0,
+                270.0,
+                262.0
+              ],
+              7009445.974439,
+              1339192.630929
+            ],
+            "bbox_min": [
+              -10.0,
+              -80.0,
+              -27.0
+            ],
+            "bbox_max": [
+              1000.0,
+              190.0,
+              235.0
+            ],
+            "bbox_size": [
+              1010.0,
+              270.0,
+              262.0
+            ],
+            "volume": 7009445.974439,
+            "area": 1339192.630929
+          }
+        }
+      }
+    },
+    {
+      "step": "validate-export",
+      "status": "pass",
+      "error_count": 0,
+      "warning_count": 3
+    },
+    {
+      "step": "export-consistency-audit",
+      "status": "warn",
+      "error_count": 0,
+      "warning_count": 2
+    },
+    {
+      "step": "write-current-context",
+      "status": "pass",
+      "step_state": "exported",
+      "step_stale": false
+    }
+  ],
+  "warnings": [
+    "validation: review preview preview_mesh_nonmanifold_edges: preview mesh has 3609 non-manifold edges by coordinate-key topology",
+    "validation: review preview assembly_rendering_bbox_overlap: assembly preview has overlapping part bounding boxes; this is rendering risk, not proof of CAD collision",
+    "validation: review preview assembly_rendering_large_reference_group: large imported/reference preview groups may skip detailed edge sorting"
+  ],
+  "errors": [],
+  "written": [
+    "validation/spec_coverage.json",
+    "review/manifest.json",
+    "outputs/step/manifest.json",
+    "validation/report.json",
+    "validation/current_context.json"
+  ],
+  "manifest": {
+    "schema": "engineering-3d-modeling.step_manifest.v1",
+    "state": "exported",
+    "generated_for_phase": "draft_review",
+    "generated_at": "2026-11-29T08:16:04.332016Z",
+    "updated_at": "2026-11-29T08:16:04.332016Z",
+    "generated_by": "scripts/export_step.py",
+    "promoted_by": null,
+    "stale": false,
+    "stale_reason": "",
+    "previous_state": "exported",
+    "source_hash": "fd3b567e9028b61023b773b79fd8bc103e7179a8d920ead8a26a4c2ccb08cca5",
+    "parameters_hash": "0c66f3b81ff0e2390d7b4ca6d2858f4f95eb464302211380524b775bf11fe345",
+    "spec_hash": "94f62660aa6fec00d520affff5c1e3800d7b4a9a1e6a7e404f92dda26442a3ca",
+    "review_mesh_hash": "d813083cc630f494c93e59e2c5cbfbcd6b13b8e0bd403d798a13fe9e745bdc4f",
+    "step_files": [
+      {
+        "path": "outputs\\step\\single3030-iso-tensile-tester.step",
+        "sha256": "d1f30e2398ec789dbc8dbdd19f9fc91ac9facce61a4cc6edfc2b22ca79b326d8"
+      }
+    ],
+    "export_kind": "direct_step",
+    "script_version": "export_step.v1",
+    "validation_summary": {
+      "step_files": [
+        {
+          "path": "outputs\\step\\single3030-iso-tensile-tester.step",
+          "sha256": "d1f30e2398ec789dbc8dbdd19f9fc91ac9facce61a4cc6edfc2b22ca79b326d8",
+          "bytes": 2650623,
+          "readable": true,
+          "looks_like_step": true
+        }
+      ],
+      "geometry": {
+        "status": "pass",
+        "signature": [
+          [
+            -10.0,
+            -80.0,
+            -27.0
+          ],
+          [
+            1000.0,
+            190.0,
+            235.0
+          ],
+          [
+            1010.0,
+            270.0,
+            262.0
+          ],
+          7009445.974439,
+          1339192.630929
+        ],
+        "bbox_min": [
+          -10.0,
+          -80.0,
+          -27.0
+        ],
+        "bbox_max": [
+          1000.0,
+          190.0,
+          235.0
+        ],
+        "bbox_size": [
+          1010.0,
+          270.0,
+          262.0
+        ],
+        "volume": 7009445.974439,
+        "area": 1339192.630929
+      }
+    }
+  }
+}
