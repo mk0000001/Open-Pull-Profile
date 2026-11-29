@@ -9,7 +9,7 @@
 | 구분 | 확인값 | 포함하지 않은 비용 |
 |---|---:|---|
 
-| 220L 레일+MGN12H 2개 상품 부분합 | **76,300원** | 최종 배송·VAT·재고 확인 |
+| 220L 레일+MGN12H 2개 상품 부분합 | **76,300원** | 판매사이트 부가세 포함 표기; 최종 배송·재고 확인 |
 
 | 모터+CL57T+MG5 해외 기본가 | **US$91.60** | 환율·한국 배송·세금·결제/수입 비용 |
 
@@ -40,7 +40,7 @@
 
 | D07 | [SUNG-IL SJCB-40C-GR 커플링, Ø14↔Ø15 후보](https://www.sungilfa.co.kr/en/products/coupling/sjc/sjcc/) × 1개 | null | 본체 정격 17 N·m. Ø14/15 보어·키·삽입·슬립 정격과 주문코드 미확정. |
 
-| G01 | [신품 HIWIN MGN12-220L 레일](https://www.wjbearingmall.com/goods/goods_view.php?goodsNo=1000001429) × 1개 | 27,500원 | 옵션 5050: 22,300+5,200원. 220 mm 신품; 등급·재고·VAT·배송 미확인. |
+| G01 | [신품 HIWIN MGN12-220L 레일](https://www.wjbearingmall.com/goods/goods_view.php?goodsNo=1000001429) × 1개 | 27,500원 | 옵션 5050: 22,300+5,200원. 220 mm 신품; 판매사이트 부가세 포함 표기; 등급·재고·배송 미확인. |
 
 | G02 | [HIWIN MGN12H 블록](https://www.wjbearingmall.com/goods/goods_view.php?goodsNo=1000001429) × 2개 | 48,800원 | 옵션 5043: 24,400원/개. 두 블록 합산 C0만으로 10 kN 승인 금지. |
 

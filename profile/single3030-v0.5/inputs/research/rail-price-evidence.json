@@ -8,6 +8,7 @@
   "block_surcharge_KRW": 2100,
   "source_observed_date": "2026-11-29",
   "final_checkout_verified": false,
-  "VAT_verified": false,
-  "stock_verified": false
+  "VAT_verified": true,
+  "stock_verified": false,
+  "VAT_verification_scope": "Seller page header states all items include VAT; checkout and invoice not verified"
 }

@@ -175,7 +175,7 @@
       "supplier_url": "https://www.wjbearingmall.com/goods/goods_view.php?goodsNo=1000001429",
       "source_verified_fact": "저장된2026-11-29판매HTML: base22300+옵션5050추가5200=27500원",
       "engineering_selection_status": "conditional_not_released_for_purchase",
-      "open_requirements": "정확220L·정밀도/예압·실물 HIWIN 이력·재고/VAT/최종 배송 확인; Q2 재사용안 철회"
+      "open_requirements": "정확220L·정밀도/예압·실물 HIWIN 이력·판매사이트 부가세 포함 표기·재고/최종 배송 확인; Q2 재사용안 철회"
     },
     {
       "id": "G02",
@@ -804,8 +804,9 @@
     "block_surcharge_KRW": 2100,
     "source_observed_date": "2026-11-29",
     "final_checkout_verified": false,
-    "VAT_verified": false,
-    "stock_verified": false
+    "VAT_verified": true,
+    "stock_verified": false,
+    "VAT_verification_scope": "Seller page header states all items include VAT; checkout and invoice not verified"
   },
   "sources": {
     "motor": "https://www.omc-stepperonline.com/nema-23-closed-loop-stepper-motor-3-0nm-424oz-in-encoder-1000ppr-4000cpr-23hs45-4204d-e1000",
